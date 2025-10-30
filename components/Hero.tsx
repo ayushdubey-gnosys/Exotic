@@ -8,14 +8,14 @@ const BrandsBar = () => (
         <h3 className="text-sm font-semibold tracking-wider text-brand-light-gray flex-shrink-0">BRANDS WE'VE PROTECTED:</h3>
         <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-gray-500">
             {/* Staggered animation for brand icons */}
-            <BmwIcon className="h-8 animate-fade-in-up" style={{ animationDelay: '0.5s' }} />
-            <MclarenIcon className="h-6 animate-fade-in-up" style={{ animationDelay: '0.6s' }} />
-            <MaseratiIcon className="h-8 animate-fade-in-up" style={{ animationDelay: '0.7s' }} />
-            <MercedesIcon className="h-8 animate-fade-in-up" style={{ animationDelay: '0.8s' }} />
-            <AudiIcon className="h-7 animate-fade-in-up" style={{ animationDelay: '0.9s' }} />
-            <BentleyIcon className="h-8 animate-fade-in-up" style={{ animationDelay: '1s' }} />
-            <MustangIcon className="h-10 animate-fade-in-up" style={{ animationDelay: '1.1s' }} />
-            <KiaIcon className="h-5 animate-fade-in-up" style={{ animationDelay: '1.2s' }} />
+            <BmwIcon className="h-8 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '0.5s' }} />
+            <MclarenIcon className="h-6 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '0.6s' }} />
+            <MaseratiIcon className="h-8 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '0.7s' }} />
+            <MercedesIcon className="h-8 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '0.8s' }} />
+            <AudiIcon className="h-7 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '0.9s' }} />
+            <BentleyIcon className="h-8 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '1s' }} />
+            <MustangIcon className="h-10 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '1.1s' }} />
+            <KiaIcon className="h-5 animate-fade-in-up filter grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100" style={{ animationDelay: '1.2s' }} />
         </div>
       </div>
     </div>
@@ -29,7 +29,7 @@ const Hero: React.FC = () => {
       <section className="relative min-h-[80vh] flex items-center justify-center text-center overflow-hidden">
          <div 
           className="absolute inset-0 bg-cover bg-center z-0 ken-burns" 
-          style={{backgroundImage: "url('https://images.unsplash.com/photo-1541443131876-44b73de101c5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"}}
+          style={{backgroundImage: "url('https://images.unsplash.com/photo-1617083222379-92a8848d8b67?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"}}
         >
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
         </div>
