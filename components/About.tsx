@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import CarSilhouette from './CarSilhouette';
 
 const useCountUp = (end: number, duration = 2000) => {
     const [count, setCount] = useState(0);
@@ -38,40 +39,60 @@ const useCountUp = (end: number, duration = 2000) => {
     return { count, ref };
 };
 
-
 const About: React.FC = () => {
   const studiosCount = useCountUp(125);
   const carsCount = useCountUp(25);
 
   return (
-    <section className="py-20 sm:py-24 lg:py-32 bg-brand-dark">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 sm:py-24 lg:py-32 relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-brand-bronze/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-bronze/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl text-brand-bronze">
+        <CarSilhouette className="w-full h-auto opacity-5" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl sm:text-5xl font-cinzel font-bold text-white tracking-tight mb-6">
-                <span className="border-b-4 border-brand-gold pb-2">INDIA'S BEST CAR</span> DETAILING COMPANY
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white tracking-tight mb-6">
+                <span className="inline-block border-b-4 border-brand-bronze pb-2">INDIA'S BEST CAR</span>
+                <br />
+                <span className="text-brand-gold">DETAILING COMPANY</span>
             </h2>
-            <p className="text-brand-light-gray mb-12">
-                At Exotic Car Detailing Studio, we get cars! While it is our core business to provide high-end detailing and car paint protection services in India, at our core, we remain a bunch of car nerds with a passion for all things automobile. We get it when you say things do not look good until they are perfect; whether it is our shoes, clothes or car!
+            <p className="text-brand-light-gray text-lg mb-12 leading-relaxed">
+                At Exotic Cars, we get cars! We're passionate automotive enthusiasts dedicated to providing premium car care products and services. From luxury fragrances to professional-grade detailing, we deliver excellence in every detail.
             </p>
             
             <div className="grid md:grid-cols-2 gap-12 text-left items-center">
-                <div>
-                    <div className="mb-8">
-                        <p ref={studiosCount.ref} className="text-6xl font-cinzel font-bold text-brand-gold">{studiosCount.count}+</p>
-                        <p className="text-xl text-white mt-1">Studios In India and Abroad</p>
+                <div className="space-y-8">
+                    <div className="p-6 bg-gradient-to-br from-brand-bronze/10 to-transparent border border-brand-bronze/20 rounded-2xl backdrop-blur-xl transition-all duration-300 hover:border-brand-bronze/50 hover:transform hover:scale-105">
+                        <p ref={studiosCount.ref} className="text-6xl font-cinzel font-bold text-brand-gold">
+                            {studiosCount.count}+
+                        </p>
+                        <p className="text-xl text-white mt-2">Studios In India and Abroad</p>
                     </div>
-                     <div>
-                        <p ref={carsCount.ref} className="text-6xl font-cinzel font-bold text-brand-gold">{carsCount.count} Lakh+</p>
-                        <p className="text-xl text-white mt-1">Cars Detailed</p>
+                    <div className="p-6 bg-gradient-to-br from-brand-bronze/10 to-transparent border border-brand-bronze/20 rounded-2xl backdrop-blur-xl transition-all duration-300 hover:border-brand-bronze/50 hover:transform hover:scale-105">
+                        <p ref={carsCount.ref} className="text-6xl font-cinzel font-bold text-brand-gold">
+                            {carsCount.count} Lakh+
+                        </p>
+                        <p className="text-xl text-white mt-2">Cars Detailed</p>
                     </div>
                 </div>
-                 <div>
-                    <p className="text-brand-light-gray mb-6">
-                        Started in 2006 as a single studio, our family of studios has now expanded to multiple cities in India and abroad, making it one of the oldest & most trusted brands in car paint protection in India.
+                <div className="space-y-6">
+                    <p className="text-brand-light-gray leading-relaxed">
+                        We specialize in premium car care products including our exclusive Exotic Perfume collection, professional-grade 500ml car care range, and advanced ceramic coating solutions.
                     </p>
-                     <p className="text-brand-light-gray">
-                        Our studio has spearheaded the Detailing & Car Paint Protection industry with our services and products such as CrystalShield Ceramic Coating and Graphene ceramic coatings and Aegis Paint Protection Film (PPF).
+                    <p className="text-brand-light-gray leading-relaxed">
+                        Our commitment to quality means every product is designed for enthusiasts who demand showroom results. From luxury air fresheners to professional detailing chemicals and ceramic protection—we deliver excellence.
                     </p>
+                    <a 
+                        href="#services" 
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold hover:bg-brand-gold/90 text-black font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
+                    >
+                        Learn More
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>

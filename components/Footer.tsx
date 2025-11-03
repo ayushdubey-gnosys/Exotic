@@ -1,28 +1,49 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { MailIcon, PhoneIcon, MapPinIcon, FacebookIcon, TwitterIcon, InstagramIcon } from './icons';
 
 const Footer: React.FC = () => {
-    const quickLinks = ['Home', 'About Us', 'Services', 'Gallery', 'Pricing', 'Contact Us'];
-    const serviceLinks = ['Paint Protection', 'Ceramic Coating', 'Enhancement Detail', 'Interior Restoration', 'Wheels & Brakes', 'Bespoke Services'];
+    const quickLinks = [
+        { name: 'Home', href: '/' },
+        { name: 'Products', href: '/products' },
+        { name: 'Services', href: '/services' },
+        { name: 'Gallery', href: '/gallery' },
+        { name: 'Franchise', href: '/franchise' },
+        { name: 'Contact', href: '/contact' }
+    ];
+    const serviceLinks = [
+        { name: 'Ceramic Coating', href: '/services#ceramic' },
+        { name: 'Paint Protection Film', href: '/services#ppf' },
+        { name: 'Graphene Coating', href: '/services#graphene' },
+        { name: 'Premium Detailing', href: '/services#detailing' },
+        { name: 'Interior Protection', href: '/services#interior' },
+        { name: 'Maintenance Wash', href: '/services#wash' }
+    ];
 
     return (
-        <footer className="bg-black border-t border-gray-800">
+        <footer className="relative border-t border-brand-bronze/20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                     <div className="lg:col-span-4">
-                        <a href="#" className="flex items-center gap-2 text-white mb-6">
-                            <div className="flex flex-col items-start leading-none border-l-2 border-r-2 border-brand-gold px-2">
+                        <Link to="/" className="flex items-center gap-2 text-white mb-6">
+                            <div className="flex flex-col items-start leading-none">
                                 <span className="font-cinzel font-bold text-2xl tracking-[0.2em] text-brand-gold">EXOTIC CAR</span>
                                 <span className="text-xs tracking-[0.1em] text-brand-silver -mt-1">DETAILING STUDIO</span>
                             </div>
-                        </a>
+                        </Link>
                         <p className="text-brand-light-gray pr-8">
                            The pinnacle of automotive care, dedicated to preserving and enhancing the world's most exceptional vehicles through meticulous craftsmanship and cutting-edge technology.
                         </p>
                         <div className="flex items-center gap-4 mt-6">
-                            <a href="#" className="text-brand-light-gray hover:text-white transition-colors"><FacebookIcon className="h-5 w-5" /></a>
-                            <a href="#" className="text-brand-light-gray hover:text-white transition-colors"><TwitterIcon className="h-5 w-5" /></a>
-                            <a href="#" className="text-brand-light-gray hover:text-white transition-colors"><InstagramIcon className="h-5 w-5" /></a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="p-3 bg-brand-gray/50 rounded-full border border-brand-bronze/20 text-brand-light-gray hover:text-brand-gold hover:border-brand-bronze transition-all duration-300 hover:scale-110">
+                                <FacebookIcon className="h-5 w-5" />
+                            </a>
+                            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-3 bg-brand-gray/50 rounded-full border border-brand-bronze/20 text-brand-light-gray hover:text-brand-gold hover:border-brand-bronze transition-all duration-300 hover:scale-110">
+                                <TwitterIcon className="h-5 w-5" />
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-3 bg-brand-gray/50 rounded-full border border-brand-bronze/20 text-brand-light-gray hover:text-brand-gold hover:border-brand-bronze transition-all duration-300 hover:scale-110">
+                                <InstagramIcon className="h-5 w-5" />
+                            </a>
                         </div>
                     </div>
 
@@ -30,8 +51,8 @@ const Footer: React.FC = () => {
                         <h3 className="text-lg font-semibold text-white mb-4 font-cinzel">QUICK LINKS</h3>
                         <ul className="space-y-3">
                             {quickLinks.map(link => (
-                                <li key={link}>
-                                    <a href="#" className="text-brand-light-gray hover:text-white transition-colors text-sm">{link}</a>
+                                <li key={link.name}>
+                                    <Link to={link.href} className="text-brand-light-gray hover:text-brand-gold transition-colors text-sm">{link.name}</Link>
                                 </li>
                             ))}
                         </ul>
@@ -41,8 +62,8 @@ const Footer: React.FC = () => {
                         <h3 className="text-lg font-semibold text-white mb-4 font-cinzel">SERVICES</h3>
                          <ul className="space-y-3">
                             {serviceLinks.map(link => (
-                                <li key={link}>
-                                    <a href="#" className="text-brand-light-gray hover:text-white transition-colors text-sm">{link}</a>
+                                <li key={link.name}>
+                                    <a href={link.href} className="text-brand-light-gray hover:text-brand-gold transition-colors text-sm">{link.name}</a>
                                 </li>
                             ))}
                         </ul>

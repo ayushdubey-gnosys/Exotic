@@ -144,16 +144,46 @@ export const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-// Brand Icons
-// Fix: Change prop type from SVGProps to ImgHTMLAttributes for img-based components
-export const BmwIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/BMW-logo-2020-blue-white-2560x1440.png" alt="BMW" {...props} />;
-export const MclarenIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/McLaren-logo-1997-1920x1080.png" alt="Mclaren" {...props} />;
-export const MaseratiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Maserati-logo-black-1920x1080.png" alt="Maserati" {...props} />;
-export const MercedesIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Mercedes-Benz-logo-2011-1920x1080.png" alt="Mercedes" {...props} />;
-export const AudiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Audi-logo-2016-1920x1080.png" alt="Audi" {...props} />;
-export const BentleyIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Bentley-logo-1920x1080.png" alt="Bentley" {...props} />;
-export const MustangIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Ford-Mustang-logo-2010-1920x1080.png" alt="Mustang" {...props} />;
-export const KiaIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => <img src="https://www.carlogos.org/logo/Kia-logo-2560x1440.png" alt="Kia" {...props} />;
+// Brand Icons - Using car-logos-dataset (https://github.com/filippofilip95/car-logos-dataset)
+export const BmwIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/bmw.png" alt="BMW" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const MercedesIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/mercedes.png" alt="Mercedes" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const AudiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/audi.png" alt="Audi" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const PorscheIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/porsche.png" alt="Porsche" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const BentleyIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/bentley.png" alt="Bentley" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const MclarenIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/mclaren.png" alt="McLaren" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const MaseratiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/maserati.png" alt="Maserati" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const TeslaIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/tesla.png" alt="Tesla" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const MustangIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/mustang.png" alt="Mustang" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
+
+export const KiaIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/logos/kia.png" alt="Kia" {...props} style={{objectFit: 'contain', ...props.style}} />
+);
 
 
 // Service Icons

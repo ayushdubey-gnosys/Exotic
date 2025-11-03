@@ -1,39 +1,52 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import About from './components/About';
-import OurServices from './components/OurServices';
-import VideoSection from './components/VideoSection';
-import Testimonials from './components/Testimonials';
-import Newsletter from './components/Newsletter';
-import Process from './components/Process';
-import Pricing from './components/Pricing';
-import InstagramFeed from './components/InstagramFeed';
 import Footer from './components/Footer';
-import ProjectShowcase from './components/ProjectShowcase';
-import Blog from './components/Blog';
+import ModernBackground from './components/ModernBackground';
+import ScrollNavigation from './components/ScrollNavigation';
+import CookieConsent from './components/CookieConsent';
+import HomePage from './pages/HomePage';
+import ProductsPage from './pages/ProductsPage';
+import ServicesPage from './pages/ServicesPage';
+import GalleryPage from './pages/GalleryPage';
+import ContactPage from './pages/ContactPage';
+import FranchisePage from './pages/FranchisePage';
+import CeramicCoatingPage from './pages/services/CeramicCoatingPage';
+import PPFPage from './pages/services/PPFPage';
+import PremiumDetailingPage from './pages/services/PremiumDetailingPage';
+import GrapheneCoatingPage from './pages/services/GrapheneCoatingPage';
+import InteriorProtectionPage from './pages/services/InteriorProtectionPage';
+import MaintenanceWashPage from './pages/services/MaintenanceWashPage';
 
 const App: React.FC = () => {
   return (
-    <div className="bg-black text-white overflow-x-hidden font-sans">
-      <Header />
-      <main>
-        <Hero />
-        <Features />
-        <About />
-        <VideoSection />
-        <OurServices />
-        <ProjectShowcase />
-        <Testimonials />
-        <Pricing />
-        <Process />
-        <InstagramFeed />
-        <Blog />
-        <Newsletter />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="bg-black text-white overflow-x-hidden font-sans relative">
+        <ModernBackground />
+        <div className="relative z-10">
+          <Header />
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
+              <Route path="/services/ppf" element={<PPFPage />} />
+              <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
+              <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
+              <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
+              <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/franchise" element={<FranchisePage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+        <ScrollNavigation />
+        <CookieConsent />
+      </div>
+    </Router>
   );
 };
 

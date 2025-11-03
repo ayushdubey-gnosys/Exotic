@@ -1,0 +1,284 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { GrapheneCoatingIcon } from '../../components/icons';
+
+const GrapheneCoatingPage: React.FC = () => {
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative py-20 sm:py-32 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-bronze/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-3 mb-6">
+              <GrapheneCoatingIcon className="h-16 w-16 text-brand-gold" />
+            </div>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white mb-6">
+              Graphene <span className="text-brand-gold">Coating</span>
+            </h1>
+            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
+              Next-gen graphene technology for superior heat resistance and durability
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/contact"
+                className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
+              >
+                Book Now
+              </Link>
+              <a
+                href="#features"
+                className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
+              >
+                Learn More
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-gradient-to-b from-zinc-950 to-black">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">
+              The Future of <span className="text-brand-gold">Protection</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Advanced graphene technology outperforms traditional ceramic coatings
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            {[
+              {
+                title: 'Heat Resistant',
+                description: 'Superior thermal conductivity dissipates heat faster than ceramic',
+                icon: '🔥'
+              },
+              {
+                title: 'Water Repellent',
+                description: 'Enhanced hydrophobic properties with extreme water beading',
+                icon: '💧'
+              },
+              {
+                title: 'Enhanced Gloss',
+                description: 'Deeper, richer shine with incredible depth and clarity',
+                icon: '✨'
+              },
+              {
+                title: 'Anti-Static',
+                description: 'Reduces dust and dirt attraction keeping car cleaner longer',
+                icon: '⚡'
+              },
+              {
+                title: 'Flexibility',
+                description: 'More flexible than ceramic, reducing risk of cracking',
+                icon: '🌊'
+              },
+              {
+                title: '7+ Years',
+                description: 'Extended durability outlasting traditional ceramic coatings',
+                icon: '⏳'
+              }
+            ].map((feature, index) => (
+              <div
+                key={index}
+                className="p-8 bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl hover:border-brand-gold/50 transition-all duration-300 group"
+              >
+                <div className="text-4xl mb-4">{feature.icon}</div>
+                <h3 className="font-cinzel font-bold text-xl text-white mb-3 group-hover:text-brand-gold transition-colors">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-400 leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="py-20 bg-gradient-to-b from-black to-zinc-950">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">
+              Graphene vs <span className="text-brand-gold">Ceramic</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              See why graphene is the superior choice
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b-2 border-brand-gold/30">
+                  <th className="text-left py-4 px-6 text-white font-cinzel">Feature</th>
+                  <th className="text-center py-4 px-6 text-brand-gold font-cinzel">Graphene</th>
+                  <th className="text-center py-4 px-6 text-gray-400 font-cinzel">Ceramic</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: 'Durability', graphene: '7+ Years', ceramic: '3-5 Years' },
+                  { feature: 'Heat Resistance', graphene: 'Excellent', ceramic: 'Good' },
+                  { feature: 'Water Beading', graphene: '120°+', ceramic: '110°' },
+                  { feature: 'Flexibility', graphene: 'High', ceramic: 'Medium' },
+                  { feature: 'Gloss Enhancement', graphene: 'Superior', ceramic: 'Very Good' },
+                  { feature: 'Anti-Static', graphene: 'Yes', ceramic: 'No' }
+                ].map((row, index) => (
+                  <tr key={index} className="border-b border-brand-bronze/10 hover:bg-brand-gold/5 transition-colors">
+                    <td className="py-4 px-6 text-white">{row.feature}</td>
+                    <td className="py-4 px-6 text-center text-brand-gold font-bold">{row.graphene}</td>
+                    <td className="py-4 px-6 text-center text-gray-400">{row.ceramic}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="py-20 bg-gradient-to-b from-zinc-950 to-black">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">
+              Investment <span className="text-brand-gold">Plans</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Premium protection for discerning owners
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {[
+              {
+                name: 'Premium',
+                duration: '5 Years',
+                price: '₹35,999',
+                features: [
+                  'Single layer graphene coating',
+                  'Complete paint correction',
+                  'Exterior protection',
+                  '5-year warranty',
+                  'Enhanced water beading',
+                  'Anti-static properties'
+                ]
+              },
+              {
+                name: 'Elite',
+                duration: '7 Years',
+                price: '₹52,999',
+                features: [
+                  'Multi-layer graphene coating',
+                  'Advanced paint correction',
+                  'Full exterior + wheels',
+                  '7-year warranty',
+                  'Maximum hydrophobic effect',
+                  'Quarterly maintenance wash',
+                  'Annual inspection'
+                ],
+                popular: true
+              },
+              {
+                name: 'Ultimate',
+                duration: '10 Years',
+                price: '₹75,999',
+                features: [
+                  'Premium multi-layer graphene',
+                  'Complete restoration',
+                  'Full vehicle protection',
+                  '10-year warranty',
+                  'Ultimate performance',
+                  'Unlimited maintenance washes',
+                  'Bi-annual inspection',
+                  'Priority service'
+                ]
+              }
+            ].map((plan, index) => (
+              <div
+                key={index}
+                className={`relative p-8 rounded-2xl transition-all duration-300 hover:scale-105 ${
+                  plan.popular
+                    ? 'bg-gradient-to-br from-brand-gold/20 to-brand-bronze/10 border-2 border-brand-gold'
+                    : 'bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 border border-brand-bronze/20'
+                }`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="px-4 py-1 bg-brand-gold text-black text-sm font-bold rounded-full">
+                      Most Popular
+                    </span>
+                  </div>
+                )}
+                <div className="text-center mb-6">
+                  <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
+                  <p className="text-brand-bronze text-sm mb-4">{plan.duration} Protection</p>
+                  <div className="text-4xl font-bold text-brand-gold mb-2">{plan.price}</div>
+                  <p className="text-sm text-gray-400">Starting price</p>
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-gray-300">
+                      <svg className="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                      <span className="text-sm">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/contact"
+                  className={`block text-center px-6 py-3 rounded-full font-bold transition-all duration-300 ${
+                    plan.popular
+                      ? 'bg-brand-gold text-black hover:bg-brand-gold/90'
+                      : 'bg-transparent border-2 border-brand-bronze/50 text-white hover:border-brand-gold hover:bg-brand-gold/10'
+                  }`}
+                >
+                  Book Now
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-b from-black to-zinc-950">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-6">
+              Experience the <span className="text-brand-gold">Future</span>
+            </h2>
+            <p className="text-xl text-gray-400 mb-8">
+              Upgrade to graphene coating and enjoy superior protection
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/contact"
+                className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
+              >
+                Schedule Appointment
+              </Link>
+              <Link
+                to="/services"
+                className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
+              >
+                View All Services
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default GrapheneCoatingPage;

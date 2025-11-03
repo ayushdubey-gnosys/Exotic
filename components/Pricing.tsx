@@ -3,22 +3,22 @@ import { CarIcon, CheckIcon, ArrowRightIcon } from './icons';
 
 const pricingPlans = [
     {
-        name: "PROTECTION DETAIL",
-        price: 499,
-        description: "Ideal for new or well-maintained vehicles to protect their finish.",
-        features: ["Multi-Stage Hand Wash", "Chemical Decontamination", "Light Interior Detail", "Tire & Wheel Deep Clean", "1-Year Graphene Sealant", "Glass Coating"]
+        name: "ESSENTIAL CARE",
+        price: 2999,
+        description: "Perfect starter package for maintaining your vehicle's appearance.",
+        features: ["Premium Wash & Wax", "Interior Vacuum & Wipe", "Tire Shine Application", "Glass Cleaning", "1 Exotic Air Freshener", "Basic Protection"]
     },
     {
-        name: "ENHANCEMENT DETAIL",
-        price: 1299,
-        description: "A comprehensive service to restore gloss and remove minor imperfections.",
-        features: ["All Protection Services", "Single-Stage Machine Polish", "Full Interior Deep Clean", "Leather Conditioning", "Engine Bay Detail", "3-Year Ceramic Coating"]
+        name: "PREMIUM PROTECTION",
+        price: 8999,
+        description: "Comprehensive protection package with ceramic coating.",
+        features: ["Complete Detailing", "Paint Decontamination", "Single-Stage Polish", "1-Year Ceramic Coating", "Interior Deep Clean", "Leather Treatment", "2 Exotic Products"]
     },
     {
-        name: "SIGNATURE DETAIL",
-        price: 2499,
-        description: "The ultimate package for a flawless, concours-level finish.",
-        features: ["All Enhancement Services", "Multi-Stage Paint Correction", "Wheels-Off Ceramic Coat", "Full Interior Restoration", "Headlight Restoration", "5-Year Graphene Coating"]
+        name: "ULTIMATE LUXURY",
+        price: 18999,
+        description: "The ultimate package for show-car finish and maximum protection.",
+        features: ["Multi-Stage Correction", "5-Year Ceramic Coating", "PPF Installation", "Complete Interior Detail", "Engine Bay Detailing", "Premium Product Bundle", "Lifetime Support"]
     }
 ];
 
@@ -45,7 +45,7 @@ const Pricing: React.FC = () => {
                             <div className="flex-grow">
                                 <h3 className="text-2xl font-cinzel font-bold text-white">{plan.name}</h3>
                                 <p className="text-5xl font-cinzel font-bold text-white my-4">
-                                    <span className="text-lg text-brand-light-gray align-top">From </span>${plan.price}
+                                    <span className="text-lg text-brand-light-gray align-top">₹</span>{plan.price}
                                 </p>
                                 <p className="text-brand-light-gray mb-6 h-12">{plan.description}</p>
                                 <ul className="space-y-3">

@@ -30,7 +30,7 @@ const blogPosts = [
 
 const Blog: React.FC = () => {
     return (
-        <section className="py-20 sm:py-24 lg:py-32 bg-brand-gray">
+        <section id="blog" className="py-20 sm:py-24 lg:py-32 bg-brand-gray">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-4xl mx-auto mb-16">
                      <div className="flex items-center justify-center gap-3 text-brand-gold mb-4">
