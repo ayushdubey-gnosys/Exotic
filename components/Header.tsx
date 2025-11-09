@@ -1,12 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneIcon, MailIcon, ClockIcon, FacebookIcon, TwitterIcon, InstagramIcon } from './icons';
+import { useBookingModal } from '../contexts/BookingModalContext';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { openModal } = useBookingModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,16 +51,16 @@ const Header: React.FC = () => {
     { name: 'Services', href: '/services', hasDropdown: true },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Franchise', href: '/franchise' },
-    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
 
   const serviceDropdownLinks = [
-    { name: 'Ceramic Coating', href: '/services#ceramic' },
-    { name: 'Paint Protection Film', href: '/services#ppf' },
-    { name: 'Graphene Coating', href: '/services#graphene' },
-    { name: 'Premium Detailing', href: '/services#detailing' },
-    { name: 'Interior Protection', href: '/services#interior' }
+    { name: 'Ceramic Coating', href: '/services/ceramic-coating' },
+    { name: 'Paint Protection Film', href: '/services/ppf' },
+    { name: 'Graphene Coating', href: '/services/graphene-coating' },
+    { name: 'Premium Detailing', href: '/services/premium-detailing' },
+    { name: 'Interior Protection', href: '/services/interior-protection' },
+    { name: 'Maintenance Wash', href: '/services/maintenance-wash' }
   ];
 
   return (
@@ -104,9 +106,9 @@ const Header: React.FC = () => {
                     onMouseEnter={() => setIsServicesOpen(true)}
                     onMouseLeave={() => setIsServicesOpen(false)}
                   >
-                    <button
-                      className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors flex items-center"
-                      onClick={() => setIsServicesOpen(!isServicesOpen)}
+                    <Link
+                      to={link.href}
+                      className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors flex items-center relative group"
                       onKeyDown={handleKeyDown}
                       aria-expanded={isServicesOpen}
                       aria-haspopup="true"
@@ -121,20 +123,21 @@ const Header: React.FC = () => {
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                       </svg>
-                    </button>
+                      <span className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-gold transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                    </Link>
                     <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-brand-dark/95 backdrop-blur-xl rounded-lg shadow-2xl border border-brand-bronze/20 transition-all duration-300 ${
                       isServicesOpen ? 'opacity-100 translate-y-0 visible' : 'opacity-0 -translate-y-2 invisible'
                     }`}>
                       <div className="py-2">
                         {serviceDropdownLinks.map(serviceLink => (
-                          <a 
-                            key={serviceLink.name} 
-                            href={serviceLink.href}
+                          <Link
+                            key={serviceLink.name}
+                            to={serviceLink.href}
                             onClick={() => setIsServicesOpen(false)}
                             className="block px-4 py-3 text-sm text-gray-300 hover:bg-brand-bronze/10 hover:text-brand-gold transition-colors"
                           >
                             {serviceLink.name}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -153,12 +156,12 @@ const Header: React.FC = () => {
             </nav>
 
             <div className="flex items-center gap-4">
-              <a 
-                href="#contact" 
+              <button
+                onClick={() => openModal()}
                 className="hidden md:block px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg transform hover:scale-105 hover:shadow-lg hover:shadow-brand-gold/50"
               >
                 Book Your Service
-              </a>
+              </button>
 
               <button 
                 className="md:hidden text-white"
@@ -179,22 +182,48 @@ const Header: React.FC = () => {
             <div className="md:hidden py-4 border-t border-brand-gold/10">
               <div className="flex flex-col space-y-4">
                 {navLinks.map((link) => (
-                  <Link 
-                    key={link.name}
-                    to={link.href}
-                    className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
+                  link.hasDropdown ? (
+                    <div key={link.name} className="flex flex-col space-y-2">
+                      <Link
+                        to={link.href}
+                        className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.name}
+                      </Link>
+                      <div className="pl-4 flex flex-col space-y-2 border-l-2 border-brand-gold/20">
+                        {serviceDropdownLinks.map(serviceLink => (
+                          <Link
+                            key={serviceLink.name}
+                            to={serviceLink.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="text-sm text-gray-400 hover:text-brand-gold transition-colors"
+                          >
+                            {serviceLink.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  )
                 ))}
-                <a 
-                  href="#contact" 
-                  className="px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg text-center"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                <button
+                  onClick={() => {
+                    openModal();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg text-center w-full"
                 >
                   Book Your Service
-                </a>
+                </button>
               </div>
             </div>
           )}

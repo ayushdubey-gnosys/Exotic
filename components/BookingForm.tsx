@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import DOMPurify from 'dompurify';
-import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Loader2, CheckCircle, AlertCircle, User, Mail, Phone, Calendar, Clock, Car, MessageSquare, Wrench } from 'lucide-react';
 
 const bookingSchema = z.object({
   name: z.string()
@@ -131,199 +131,285 @@ const BookingForm: React.FC<BookingFormProps> = ({ preselectedService, onSuccess
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Name */}
-        <div>
-          <label htmlFor="name" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Full Name <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="name" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Full Name <span className="text-red-400">*</span>
           </label>
-          <input
-            type="text"
-            id="name"
-            {...register('name')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.name ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-            placeholder="John Doe"
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+              <User className="w-5 h-5" />
+            </div>
+            <input
+              type="text"
+              id="name"
+              {...register('name')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.name ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm`}
+              placeholder="John Doe"
+            />
+          </div>
           {errors.name && (
-            <p className="mt-1 text-sm text-red-500">{errors.name.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.name.message}
+            </p>
           )}
         </div>
 
         {/* Email */}
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Email Address <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="email" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Email Address <span className="text-red-400">*</span>
           </label>
-          <input
-            type="email"
-            id="email"
-            {...register('email')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.email ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-            placeholder="john@example.com"
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+              <Mail className="w-5 h-5" />
+            </div>
+            <input
+              type="email"
+              id="email"
+              {...register('email')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.email ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm`}
+              placeholder="john@example.com"
+            />
+          </div>
           {errors.email && (
-            <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.email.message}
+            </p>
           )}
         </div>
 
         {/* Phone */}
-        <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Phone Number <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="phone" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Phone Number <span className="text-red-400">*</span>
           </label>
-          <input
-            type="tel"
-            id="phone"
-            {...register('phone')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.phone ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-            placeholder="+1 (555) 123-4567"
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+              <Phone className="w-5 h-5" />
+            </div>
+            <input
+              type="tel"
+              id="phone"
+              {...register('phone')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.phone ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm`}
+              placeholder="+91 98765 43210"
+            />
+          </div>
           {errors.phone && (
-            <p className="mt-1 text-sm text-red-500">{errors.phone.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.phone.message}
+            </p>
           )}
         </div>
 
         {/* Service */}
-        <div>
-          <label htmlFor="service" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Service <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="service" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Service <span className="text-red-400">*</span>
           </label>
-          <select
-            id="service"
-            {...register('service')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.service ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-          >
-            <option value="">Select a service</option>
-            {services.map((service) => (
-              <option key={service} value={service}>
-                {service}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors pointer-events-none">
+              <Wrench className="w-5 h-5" />
+            </div>
+            <select
+              id="service"
+              {...register('service')}
+              className={`w-full pl-12 pr-10 py-3.5 bg-zinc-900/50 border ${
+                errors.service ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm appearance-none cursor-pointer`}
+            >
+              <option value="" className="bg-zinc-900">Select a service</option>
+              {services.map((service) => (
+                <option key={service} value={service} className="bg-zinc-900">
+                  {service}
+                </option>
+              ))}
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
           {errors.service && (
-            <p className="mt-1 text-sm text-red-500">{errors.service.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.service.message}
+            </p>
           )}
         </div>
 
         {/* Preferred Date */}
-        <div>
-          <label htmlFor="preferredDate" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Preferred Date <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="preferredDate" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Preferred Date <span className="text-red-400">*</span>
           </label>
-          <input
-            type="date"
-            id="preferredDate"
-            min={minDate}
-            {...register('preferredDate')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.preferredDate ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors pointer-events-none">
+              <Calendar className="w-5 h-5" />
+            </div>
+            <input
+              type="date"
+              id="preferredDate"
+              min={minDate}
+              {...register('preferredDate')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.preferredDate ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm cursor-pointer`}
+            />
+          </div>
           {errors.preferredDate && (
-            <p className="mt-1 text-sm text-red-500">{errors.preferredDate.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.preferredDate.message}
+            </p>
           )}
         </div>
 
         {/* Preferred Time */}
-        <div>
-          <label htmlFor="preferredTime" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Preferred Time <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="preferredTime" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Preferred Time <span className="text-red-400">*</span>
           </label>
-          <select
-            id="preferredTime"
-            {...register('preferredTime')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.preferredTime ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-          >
-            <option value="">Select a time</option>
-            {timeSlots.map((time) => (
-              <option key={time} value={time}>
-                {time}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors pointer-events-none">
+              <Clock className="w-5 h-5" />
+            </div>
+            <select
+              id="preferredTime"
+              {...register('preferredTime')}
+              className={`w-full pl-12 pr-10 py-3.5 bg-zinc-900/50 border ${
+                errors.preferredTime ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm appearance-none cursor-pointer`}
+            >
+              <option value="" className="bg-zinc-900">Select a time</option>
+              {timeSlots.map((time) => (
+                <option key={time} value={time} className="bg-zinc-900">
+                  {time}
+                </option>
+              ))}
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
           {errors.preferredTime && (
-            <p className="mt-1 text-sm text-red-500">{errors.preferredTime.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.preferredTime.message}
+            </p>
           )}
         </div>
 
         {/* Car Make */}
-        <div>
-          <label htmlFor="carMake" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Car Make <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="carMake" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Car Make <span className="text-red-400">*</span>
           </label>
-          <input
-            type="text"
-            id="carMake"
-            {...register('carMake')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.carMake ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-            placeholder="Ferrari"
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+              <Car className="w-5 h-5" />
+            </div>
+            <input
+              type="text"
+              id="carMake"
+              {...register('carMake')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.carMake ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm`}
+              placeholder="Ferrari"
+            />
+          </div>
           {errors.carMake && (
-            <p className="mt-1 text-sm text-red-500">{errors.carMake.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.carMake.message}
+            </p>
           )}
         </div>
 
         {/* Car Model */}
-        <div>
-          <label htmlFor="carModel" className="block text-sm font-medium text-brand-light-gray mb-2">
-            Car Model <span className="text-red-500">*</span>
+        <div className="group">
+          <label htmlFor="carModel" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
+            Car Model <span className="text-red-400">*</span>
           </label>
-          <input
-            type="text"
-            id="carModel"
-            {...register('carModel')}
-            className={`w-full px-4 py-3 bg-brand-dark border ${
-              errors.carModel ? 'border-red-500' : 'border-brand-gold/30'
-            } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors`}
-            placeholder="488 GTB"
-          />
+          <div className="relative">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+              <Car className="w-5 h-5" />
+            </div>
+            <input
+              type="text"
+              id="carModel"
+              {...register('carModel')}
+              className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+                errors.carModel ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+              } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm`}
+              placeholder="488 GTB"
+            />
+          </div>
           {errors.carModel && (
-            <p className="mt-1 text-sm text-red-500">{errors.carModel.message}</p>
+            <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              {errors.carModel.message}
+            </p>
           )}
         </div>
       </div>
 
       {/* Message */}
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-brand-light-gray mb-2">
+      <div className="group">
+        <label htmlFor="message" className="block text-sm font-semibold text-gray-400 mb-2 group-focus-within:text-brand-gold transition-colors">
           Additional Notes (Optional)
         </label>
-        <textarea
-          id="message"
-          rows={4}
-          {...register('message')}
-          className={`w-full px-4 py-3 bg-brand-dark border ${
-            errors.message ? 'border-red-500' : 'border-brand-gold/30'
-          } rounded-lg text-white focus:outline-none focus:border-brand-gold transition-colors resize-none`}
-          placeholder="Any special requests or details about your vehicle..."
-        />
+        <div className="relative">
+          <div className="absolute left-4 top-4 text-gray-500 group-focus-within:text-brand-gold transition-colors">
+            <MessageSquare className="w-5 h-5" />
+          </div>
+          <textarea
+            id="message"
+            rows={4}
+            {...register('message')}
+            className={`w-full pl-12 pr-4 py-3.5 bg-zinc-900/50 border ${
+              errors.message ? 'border-red-500/50 focus:border-red-500' : 'border-brand-gold/20 focus:border-brand-gold/60'
+            } rounded-xl text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all duration-300 backdrop-blur-sm resize-none`}
+            placeholder="Any special requests or details about your vehicle..."
+          />
+        </div>
         {errors.message && (
-          <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>
+          <p className="mt-2 text-sm text-red-400 flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5" />
+            {errors.message.message}
+          </p>
         )}
       </div>
 
       {/* Status Messages */}
       {submitStatus === 'success' && (
-        <div className="flex items-center gap-2 p-4 bg-green-500/10 border border-green-500/50 rounded-lg text-green-500">
-          <CheckCircle className="w-5 h-5" />
-          <p>Booking submitted successfully! We'll contact you soon.</p>
+        <div className="flex items-center gap-3 p-4 bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/40 rounded-xl text-green-400 backdrop-blur-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="p-2 bg-green-500/20 rounded-lg">
+            <CheckCircle className="w-5 h-5" />
+          </div>
+          <p className="font-medium">Booking submitted successfully! We'll contact you soon.</p>
         </div>
       )}
 
       {submitStatus === 'error' && (
-        <div className="flex items-center gap-2 p-4 bg-red-500/10 border border-red-500/50 rounded-lg text-red-500">
-          <AlertCircle className="w-5 h-5" />
-          <p>{errorMessage}</p>
+        <div className="flex items-center gap-3 p-4 bg-gradient-to-r from-red-500/10 to-rose-500/10 border border-red-500/40 rounded-xl text-red-400 backdrop-blur-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="p-2 bg-red-500/20 rounded-lg">
+            <AlertCircle className="w-5 h-5" />
+          </div>
+          <p className="font-medium">{errorMessage}</p>
         </div>
       )}
 
@@ -331,15 +417,23 @@ const BookingForm: React.FC<BookingFormProps> = ({ preselectedService, onSuccess
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full px-8 py-4 bg-brand-gold text-brand-dark font-semibold rounded-lg hover:bg-brand-bronze transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="group relative w-full px-8 py-4 bg-gradient-to-r from-brand-gold via-brand-bronze to-brand-gold bg-size-200 bg-pos-0 hover:bg-pos-100 text-black font-bold rounded-xl transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-lg shadow-brand-gold/20 hover:shadow-xl hover:shadow-brand-gold/30 hover:scale-[1.02] disabled:hover:scale-100 overflow-hidden"
       >
+        {/* Shimmer effect */}
+        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
         {isSubmitting ? (
           <>
             <Loader2 className="w-5 h-5 animate-spin" />
-            Submitting...
+            <span>Processing Your Booking...</span>
           </>
         ) : (
-          'Book Appointment'
+          <>
+            <span className="relative z-10">Book Your Appointment</span>
+            <svg className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </>
         )}
       </button>
     </form>

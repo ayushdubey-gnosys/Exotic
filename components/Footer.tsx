@@ -74,11 +74,16 @@ const Footer: React.FC = () => {
                          <ul className="space-y-4 text-brand-light-gray text-sm">
                              <li className="flex items-start">
                                  <MapPinIcon className="h-5 w-5 mt-1 mr-3 flex-shrink-0 text-brand-gold"/>
-                                 <span>123 Luxe Ave, New York, NY</span>
+                                 <span>Exotic Car Detailing Studio, near Bopal, opposite Kia Showroom, Jaldhara1, Bopal, Ahmedabad, Gujarat 380058</span>
                              </li>
-                             <li className="flex items-center">
-                                 <PhoneIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>
-                                 <a href="tel:+18001234567" className="hover:text-white transition-colors">+1(800)123-4567</a>
+                             <li className="flex flex-col gap-2">
+                                 <div className="flex items-center">
+                                     <PhoneIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>
+                                     <a href="tel:+919104910050" className="hover:text-white transition-colors">+91 91049 10050</a>
+                                 </div>
+                                 <div className="flex items-center ml-8">
+                                     <a href="tel:+918511196964" className="hover:text-white transition-colors">+91 85111 96964</a>
+                                 </div>
                              </li>
                               <li className="flex items-center">
                                  <MailIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>
@@ -88,9 +93,33 @@ const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="mt-16 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center text-gray-500 text-sm">
+                <div className="mt-16 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
                     <p>&copy; {new Date().getFullYear()} Exotic Car Detailing Studio. All Rights Reserved.</p>
-                     <p>Terms & Conditions | Privacy Policy</p>
+                    <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+                        <div className="flex items-center gap-2">
+                            <Link to="/terms" className="hover:text-brand-gold transition-colors">
+                                Terms & Conditions
+                            </Link>
+                            <span>|</span>
+                            <Link to="/privacy" className="hover:text-brand-gold transition-colors">
+                                Privacy Policy
+                            </Link>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <span className="text-gray-500">|</span>
+                            <p className="text-gray-400">
+                                Developed by{' '}
+                                <a
+                                    href="https://www.linkedin.com/in/harsh-surela-2b73aa21a/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-brand-gold hover:text-brand-bronze transition-colors font-semibold"
+                                >
+                                    Harsh Surela
+                                </a>
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </footer>

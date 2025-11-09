@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Trophy, BookOpen, Briefcase, Wrench, Rocket } from 'lucide-react';
 
 const FranchiseOpportunity: React.FC = () => {
   const benefits = [
-    { icon: '🏆', title: 'Proven Business Model', desc: 'Join India\'s largest detailing chain' },
-    { icon: '📚', title: 'Complete Training', desc: 'Academy-certified training program' },
-    { icon: '💼', title: 'Marketing Support', desc: 'Full marketing & branding assistance' },
-    { icon: '🔧', title: 'Technical Support', desc: '24/7 operational guidance' },
+    { Icon: Trophy, title: 'Proven Business Model', desc: 'Join India\'s largest detailing chain' },
+    { Icon: BookOpen, title: 'Complete Training', desc: 'Academy-certified training program' },
+    { Icon: Briefcase, title: 'Marketing Support', desc: 'Full marketing & branding assistance' },
+    { Icon: Wrench, title: 'Technical Support', desc: '24/7 operational guidance' },
   ];
 
   return (
@@ -21,7 +22,10 @@ const FranchiseOpportunity: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div>
             <div className="inline-block px-6 py-2 bg-gradient-to-r from-brand-bronze/20 to-brand-bronze/10 border border-brand-bronze/30 rounded-full mb-6">
-              <span className="text-brand-gold font-semibold">🚀 Become a Passionpreneur</span>
+              <span className="text-brand-gold font-semibold flex items-center gap-2">
+                <Rocket className="w-4 h-4" />
+                Become a Passionpreneur
+              </span>
             </div>
             
             <h2 className="text-5xl md:text-6xl font-cinzel font-bold mb-6 text-brand-bronze leading-tight">
@@ -33,16 +37,19 @@ const FranchiseOpportunity: React.FC = () => {
             </p>
 
             <div className="grid sm:grid-cols-2 gap-6 mb-12">
-              {benefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="p-6 bg-gradient-to-br from-brand-gray/80 to-brand-gray/50 backdrop-blur-xl border border-brand-bronze/10 rounded-2xl hover:border-brand-bronze/30 transition-all duration-300 hover:transform hover:scale-105"
-                >
-                  <div className="text-4xl mb-3">{benefit.icon}</div>
-                  <h3 className="text-lg font-bold text-white mb-2">{benefit.title}</h3>
-                  <p className="text-sm text-brand-light-gray">{benefit.desc}</p>
-                </div>
-              ))}
+              {benefits.map((benefit) => {
+                const Icon = benefit.Icon;
+                return (
+                  <div
+                    key={benefit.title}
+                    className="p-6 bg-gradient-to-br from-brand-gray/80 to-brand-gray/50 backdrop-blur-xl border border-brand-bronze/10 rounded-2xl hover:border-brand-bronze/30 transition-all duration-300 hover:transform hover:scale-105"
+                  >
+                    <Icon className="w-10 h-10 text-brand-gold mb-3" />
+                    <h3 className="text-lg font-bold text-white mb-2">{benefit.title}</h3>
+                    <p className="text-sm text-brand-light-gray">{benefit.desc}</p>
+                  </div>
+                );
+              })}
             </div>
 
             <Link

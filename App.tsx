@@ -19,6 +19,8 @@ import PremiumDetailingPage from './pages/services/PremiumDetailingPage';
 import GrapheneCoatingPage from './pages/services/GrapheneCoatingPage';
 import InteriorProtectionPage from './pages/services/InteriorProtectionPage';
 import MaintenanceWashPage from './pages/services/MaintenanceWashPage';
+import TermsPage from './pages/TermsPage';
+import PrivacyPage from './pages/PrivacyPage';
 
 const App: React.FC = () => {
   return (
@@ -42,6 +44,8 @@ const App: React.FC = () => {
                 <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/franchise" element={<FranchisePage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
               </Routes>
             </main>
             <Footer />

@@ -100,8 +100,12 @@ const Contact: React.FC = () => {
                 <PhoneIcon className="h-6 w-6 text-brand-gold mt-1" />
                 <div>
                   <h3 className="text-xl font-bold text-white mb-2">Phone</h3>
-                  <p className="text-brand-light-gray">+1 800 123 4567</p>
-                  <p className="text-brand-light-gray">+91 98765 43210</p>
+                  <p className="text-brand-light-gray">
+                    <a href="tel:+919104910050" className="hover:text-brand-gold transition-colors">+91 91049 10050</a>
+                  </p>
+                  <p className="text-brand-light-gray">
+                    <a href="tel:+918511196964" className="hover:text-brand-gold transition-colors">+91 85111 96964</a>
+                  </p>
                 </div>
               </div>
             </div>

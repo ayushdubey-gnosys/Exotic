@@ -5,10 +5,15 @@ const StudioLocator: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState('');
 
   const studios = [
-    { city: 'Mumbai', address: '123 Marine Drive, Mumbai 400001', phone: '+91 98765 43210' },
-    { city: 'Delhi', address: '456 Connaught Place, Delhi 110001', phone: '+91 98765 43211' },
-    { city: 'Bangalore', address: '789 MG Road, Bangalore 560001', phone: '+91 98765 43212' },
-    { city: 'Pune', address: '321 FC Road, Pune 411004', phone: '+91 98765 43213' },
+    {
+      city: 'Ahmedabad (Bopal)',
+      address: 'Exotic Car Detailing Studio, near Bopal, opposite Kia Showroom, Jaldhara1, Bopal, Ahmedabad, Gujarat 380058',
+      phone: '+91 91049 10050'
+    },
+    { city: 'Mumbai', address: '123 Marine Drive, Mumbai 400001', phone: '+91 85111 96964' },
+    { city: 'Delhi', address: '456 Connaught Place, Delhi 110001', phone: '+91 85111 96964' },
+    { city: 'Bangalore', address: '789 MG Road, Bangalore 560001', phone: '+91 85111 96964' },
+    { city: 'Pune', address: '321 FC Road, Pune 411004', phone: '+91 85111 96964' },
   ];
 
   // Filter studios based on search query
