@@ -35,7 +35,7 @@ const CeramicCoatingPage: React.FC = () => {
                 href="#features"
                 className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
               >
-                Learn More
+                Get Details
               </a>
             </div>
           </div>

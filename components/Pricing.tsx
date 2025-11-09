@@ -1,5 +1,6 @@
 import React from 'react';
 import { CarIcon, CheckIcon, ArrowRightIcon } from './icons';
+import { useBookingModal } from '../contexts/BookingModalContext';
 
 const pricingPlans = [
     {
@@ -23,6 +24,8 @@ const pricingPlans = [
 ];
 
 const Pricing: React.FC = () => {
+    const { openModal } = useBookingModal();
+
     return (
         <section className="py-20 sm:py-24 lg:py-32 bg-brand-dark">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,10 +61,13 @@ const Pricing: React.FC = () => {
                                 </ul>
                             </div>
                             <div className="mt-8">
-                                <a href="#" className="w-full relative group overflow-hidden inline-flex items-center justify-center bg-brand-gold text-black font-semibold py-3 rounded-md hover:bg-brand-gold/80 transition-colors duration-300">
+                                <button
+                                    onClick={() => openModal(plan.name)}
+                                    className="w-full relative group overflow-hidden inline-flex items-center justify-center bg-brand-gold text-black font-semibold py-3 rounded-md hover:bg-brand-gold/80 transition-colors duration-300"
+                                >
                                     <span className="transition-transform duration-300 group-hover:-translate-x-3">Book This Service</span>
                                     <ArrowRightIcon className="h-5 w-5 absolute right-4 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 translate-x-4" />
-                                </a>
+                                </button>
                             </div>
                         </div>
                     ))}

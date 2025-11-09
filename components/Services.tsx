@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const ServiceCard = ({ title, description, image, cta, bgColor, textColor, large = false }: { title: string, description: string, image?: string, cta: string, bgColor: string, textColor: string, large?: boolean }) => (
   <div className={`rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 hover:scale-105 group ${large ? 'md:col-span-2' : ''}`}>
@@ -7,9 +8,9 @@ const ServiceCard = ({ title, description, image, cta, bgColor, textColor, large
       <div className="md:w-1/2 flex-shrink-0">
         <h3 className="font-orbitron text-3xl sm:text-4xl font-bold leading-tight">{title}</h3>
         <p className="mt-4 text-base sm:text-lg opacity-80">{description}</p>
-        <button className={`mt-8 px-6 py-3 font-semibold rounded-lg transition-colors duration-300 ${textColor === 'text-white' ? 'bg-white/10 hover:bg-white/20' : 'bg-black/10 hover:bg-black/20'}`}>
+        <Link to="/contact" className={`inline-block mt-8 px-6 py-3 font-semibold rounded-lg transition-colors duration-300 ${textColor === 'text-white' ? 'bg-white/10 hover:bg-white/20' : 'bg-black/10 hover:bg-black/20'}`}>
           {cta}
-        </button>
+        </Link>
       </div>
       {image && <div className="md:w-1/2 h-64 md:h-auto self-stretch">
         <img src={image} alt={title} className="w-full h-full object-cover rounded-2xl"/>
@@ -38,9 +39,9 @@ const Services: React.FC = () => {
                         <div className="md:w-1/2">
                             <h3 className="font-orbitron text-2xl sm:text-3xl font-bold text-white">Exterior Hand Wash & Wax</h3>
                             <p className="mt-4 text-gray-300">Bring back that dazzling showroom shine with our premium detailing services. We specialize in rejuvenating your vehicle's appearance, ensuring it looks as good as new.</p>
-                            <button className="mt-6 px-5 py-2.5 text-sm font-semibold text-white bg-black hover:bg-gray-900 transition-all duration-300 rounded-lg border border-gray-700">
+                            <Link to="/contact" className="inline-block mt-6 px-5 py-2.5 text-sm font-semibold text-white bg-black hover:bg-gray-900 transition-all duration-300 rounded-lg border border-gray-700">
                                 Book Now
-                            </button>
+                            </Link>
                         </div>
                     </div>
                     

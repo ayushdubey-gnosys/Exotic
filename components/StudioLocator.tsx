@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import { X } from 'lucide-react';
 
 const StudioLocator: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState('');
@@ -9,6 +10,21 @@ const StudioLocator: React.FC = () => {
     { city: 'Bangalore', address: '789 MG Road, Bangalore 560001', phone: '+91 98765 43212' },
     { city: 'Pune', address: '321 FC Road, Pune 411004', phone: '+91 98765 43213' },
   ];
+
+  // Filter studios based on search query
+  const filteredStudios = useMemo(() => {
+    if (!selectedCity.trim()) return studios;
+
+    const searchTerm = selectedCity.toLowerCase();
+    return studios.filter(studio =>
+      studio.city.toLowerCase().includes(searchTerm) ||
+      studio.address.toLowerCase().includes(searchTerm)
+    );
+  }, [selectedCity]);
+
+  const handleClearSearch = () => {
+    setSelectedCity('');
+  };
 
   return (
     <section id="studio-locator" className="relative py-24 overflow-hidden bg-black">
@@ -33,8 +49,17 @@ const StudioLocator: React.FC = () => {
                 placeholder="Enter your city"
                 value={selectedCity}
                 onChange={(e) => setSelectedCity(e.target.value)}
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
+                className="w-full px-6 py-4 pr-20 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
               />
+              {selectedCity && (
+                <button
+                  onClick={handleClearSearch}
+                  className="absolute right-12 top-1/2 -translate-y-1/2 p-1 text-brand-light-gray hover:text-brand-gold transition-colors"
+                  aria-label="Clear search"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              )}
               <div className="absolute right-4 top-1/2 -translate-y-1/2">
                 <svg className="w-6 h-6 text-brand-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -43,7 +68,8 @@ const StudioLocator: React.FC = () => {
             </div>
 
             <div className="space-y-4">
-              {studios.map((studio) => (
+              {filteredStudios.length > 0 ? (
+                filteredStudios.map((studio) => (
                 <div
                   key={studio.city}
                   className="group p-6 bg-gradient-to-br from-brand-gray/80 to-brand-gray/50 backdrop-blur-xl border border-brand-bronze/10 rounded-2xl cursor-pointer hover:border-brand-bronze/30 transition-all duration-300 hover:transform hover:scale-105"
@@ -61,7 +87,14 @@ const StudioLocator: React.FC = () => {
                     </svg>
                   </div>
                 </div>
-              ))}
+              ))
+              ) : (
+                <div className="p-8 bg-brand-gray/30 backdrop-blur-xl border border-brand-bronze/10 rounded-2xl text-center">
+                  <p className="text-brand-light-gray">
+                    No studios found matching "{selectedCity}". Try a different search.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 

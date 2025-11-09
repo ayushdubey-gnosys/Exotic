@@ -1,12 +1,14 @@
-
 import React from 'react';
 import { ArrowRightIcon } from './icons';
+import { useBookingModal } from '../contexts/BookingModalContext';
 
 const CallToAction: React.FC = () => {
+  const { openModal } = useBookingModal();
+
   return (
     <section className="relative py-20 sm:py-24 lg:py-32">
-      <div 
-        className="absolute inset-0 bg-cover bg-center opacity-30" 
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-30"
         style={{backgroundImage: "url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"}}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black"></div>
@@ -20,13 +22,13 @@ const CallToAction: React.FC = () => {
             Give your car the elite treatment it needs. From deep cleaning and paint correction to long-lasting ceramic coatings, we deliver showroom results that last.
           </p>
           <div className="mt-10">
-            <a
-              href="#"
+            <button
+              onClick={() => openModal()}
               className="group inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-brand-red bg-white rounded-full transition-all duration-300 hover:bg-gray-200 hover:scale-105"
             >
               Book An Appointment
               <ArrowRightIcon className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" />
-            </a>
+            </button>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CarDetailingIcon } from '../../components/icons';
+import { Car, Armchair } from 'lucide-react';
 
 const PremiumDetailingPage: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const PremiumDetailingPage: React.FC = () => {
                 href="#services"
                 className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
               >
-                Learn More
+                Get Details
               </a>
             </div>
           </div>
@@ -57,7 +58,7 @@ const PremiumDetailingPage: React.FC = () => {
             {/* Exterior Services */}
             <div className="space-y-6">
               <h3 className="text-2xl font-cinzel font-bold text-brand-gold mb-6 flex items-center gap-3">
-                <span className="text-3xl">🚗</span>
+                <Car className="w-8 h-8" />
                 Exterior Detailing
               </h3>
               {[
@@ -85,7 +86,7 @@ const PremiumDetailingPage: React.FC = () => {
             {/* Interior Services */}
             <div className="space-y-6">
               <h3 className="text-2xl font-cinzel font-bold text-brand-gold mb-6 flex items-center gap-3">
-                <span className="text-3xl">🪑</span>
+                <Armchair className="w-8 h-8" />
                 Interior Detailing
               </h3>
               {[

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const FranchiseOpportunity: React.FC = () => {
   const benefits = [
@@ -44,14 +45,17 @@ const FranchiseOpportunity: React.FC = () => {
               ))}
             </div>
 
-            <button className="group px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-black transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-brand-gold/50">
+            <Link
+              to="/franchise"
+              className="inline-block group px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-black transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-brand-gold/50"
+            >
               <span className="flex items-center gap-2">
-                Learn More About Franchise
+                Explore Franchise Opportunities
                 <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </span>
-            </button>
+            </Link>
           </div>
 
           <div className="relative">

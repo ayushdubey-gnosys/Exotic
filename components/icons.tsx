@@ -144,48 +144,6 @@ export const CalendarIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-// Brand Icons - Using car-logos-dataset (https://github.com/filippofilip95/car-logos-dataset)
-export const BmwIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/bmw.png" alt="BMW" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const MercedesIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/mercedes.png" alt="Mercedes" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const AudiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/audi.png" alt="Audi" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const PorscheIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/porsche.png" alt="Porsche" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const BentleyIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/bentley.png" alt="Bentley" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const MclarenIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/mclaren.png" alt="McLaren" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const MaseratiIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/maserati.png" alt="Maserati" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const TeslaIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/tesla.png" alt="Tesla" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const MustangIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/mustang.png" alt="Mustang" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-export const KiaIcon = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img src="/logos/kia.png" alt="Kia" {...props} style={{objectFit: 'contain', ...props.style}} />
-);
-
-
 // Service Icons
 export const CarWashIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h12A2.25 2.25 0 0020.25 14.25V3M3.75 21h16.5M3.75 3h16.5M3.75 9h16.5" /></svg>

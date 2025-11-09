@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { InteriorCleaningIcon } from '../../components/icons';
+import { Sparkles, Armchair, Wind, Gauge, Shield, WandSparkles } from 'lucide-react';
 
 const InteriorProtectionPage: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const InteriorProtectionPage: React.FC = () => {
                 href="#services"
                 className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
               >
-                Learn More
+                Get Details
               </a>
             </div>
           </div>
@@ -58,45 +59,47 @@ const InteriorProtectionPage: React.FC = () => {
               {
                 title: 'Deep Clean',
                 description: 'Thorough vacuuming and steam cleaning of all surfaces',
-                icon: '🧹',
+                Icon: Sparkles,
                 features: ['Complete vacuuming', 'Steam cleaning', 'Stain removal', 'Carpet shampooing']
               },
               {
                 title: 'Leather Care',
                 description: 'Professional cleaning, conditioning, and protection',
-                icon: '🪑',
+                Icon: Armchair,
                 features: ['pH-balanced cleaning', 'Deep conditioning', 'UV protection', 'Color restoration']
               },
               {
                 title: 'Odor Removal',
                 description: 'Eliminate unwanted smells with ozone treatment',
-                icon: '🌬️',
+                Icon: Wind,
                 features: ['Ozone treatment', 'Air vent cleaning', 'Fabric deodorizing', 'Long-lasting freshness']
               },
               {
                 title: 'Dashboard Protection',
                 description: 'Clean and protect all plastic and vinyl surfaces',
-                icon: '🎛️',
+                Icon: Gauge,
                 features: ['Deep cleaning', 'UV protectant', 'Anti-static coating', 'Matte/gloss finish']
               },
               {
                 title: 'Fabric Protection',
                 description: 'Guard against stains and spills on fabric surfaces',
-                icon: '🛡️',
+                Icon: Shield,
                 features: ['Scotchgard treatment', 'Stain resistance', 'Water repellent', '1-year protection']
               },
               {
                 title: 'Trim Restoration',
                 description: 'Restore and protect interior trim pieces',
-                icon: '✨',
+                Icon: WandSparkles,
                 features: ['Cleaning', 'Color restoration', 'Protection coating', 'Scratch removal']
               }
-            ].map((service, index) => (
+            ].map((service, index) => {
+              const Icon = service.Icon;
+              return (
               <div
                 key={index}
                 className="p-8 bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl hover:border-brand-gold/50 transition-all duration-300 group"
               >
-                <div className="text-4xl mb-4">{service.icon}</div>
+                <Icon className="w-12 h-12 text-brand-gold mb-4" />
                 <h3 className="font-cinzel font-bold text-xl text-white mb-3 group-hover:text-brand-gold transition-colors">
                   {service.title}
                 </h3>
@@ -114,7 +117,8 @@ const InteriorProtectionPage: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            ))}
+            );
+            })}
           </div>
         </div>
       </section>

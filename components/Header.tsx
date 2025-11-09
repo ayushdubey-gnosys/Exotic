@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneIcon, MailIcon, ClockIcon, FacebookIcon, TwitterIcon, InstagramIcon } from './icons';
 
@@ -6,6 +6,7 @@ const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,12 +16,40 @@ const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Handle outside click to close dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsServicesOpen(false);
+      }
+    };
+
+    if (isServicesOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isServicesOpen]);
+
+  // Handle keyboard navigation
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      setIsServicesOpen(false);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setIsServicesOpen(!isServicesOpen);
+    }
+  };
+
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
     { name: 'Services', href: '/services', hasDropdown: true },
     { name: 'Gallery', href: '/gallery' },
     { name: 'Franchise', href: '/franchise' },
+    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -34,35 +63,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <div className="bg-black/80 text-brand-light-gray text-xs hidden lg:block">
-        <div className="container mx-auto px-8 flex justify-between items-center py-2">
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
-              <PhoneIcon className="h-4 w-4 text-brand-gold"/>
-              <span>+1 800 123 4567</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MailIcon className="h-4 w-4 text-brand-gold"/>
-              <span>contact@exoticcarstudio.com</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ClockIcon className="h-4 w-4 text-brand-gold"/>
-              <span>Mon - Sat: 09.00 - 18.00 (By Appointment)</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-brand-gold transition-colors">
-              <FacebookIcon className="h-4 w-4" />
-            </a>
-            <a href="#" className="hover:text-brand-gold transition-colors">
-              <TwitterIcon className="h-4 w-4" />
-            </a>
-            <a href="#" className="hover:text-brand-gold transition-colors">
-              <InstagramIcon className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </div>
+    
 
       <header className={`sticky top-0 z-50 transition-all duration-300 animate-slide-down ${
         isScrolled 
@@ -96,19 +97,27 @@ const Header: React.FC = () => {
             <nav className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
                 link.hasDropdown ? (
-                  <div 
-                    key={link.name} 
-                    className="relative" 
-                    onMouseEnter={() => setIsServicesOpen(true)} 
+                  <div
+                    key={link.name}
+                    ref={dropdownRef}
+                    className="relative"
+                    onMouseEnter={() => setIsServicesOpen(true)}
                     onMouseLeave={() => setIsServicesOpen(false)}
                   >
-                    <button className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors flex items-center">
+                    <button
+                      className="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors flex items-center"
+                      onClick={() => setIsServicesOpen(!isServicesOpen)}
+                      onKeyDown={handleKeyDown}
+                      aria-expanded={isServicesOpen}
+                      aria-haspopup="true"
+                    >
                       {link.name}
-                      <svg 
-                        className={`w-4 h-4 ml-1 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} 
-                        fill="none" 
-                        stroke="currentColor" 
+                      <svg
+                        className={`w-4 h-4 ml-1 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`}
+                        fill="none"
+                        stroke="currentColor"
                         viewBox="0 0 24 24"
+                        aria-hidden="true"
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                       </svg>

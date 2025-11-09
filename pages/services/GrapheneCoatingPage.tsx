@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { GrapheneCoatingIcon } from '../../components/icons';
+import { Flame, Droplets, Sparkles, Zap, Waves, Clock } from 'lucide-react';
 
 const GrapheneCoatingPage: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const GrapheneCoatingPage: React.FC = () => {
                 href="#features"
                 className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
               >
-                Learn More
+                Get Details
               </a>
             </div>
           </div>
@@ -58,39 +59,41 @@ const GrapheneCoatingPage: React.FC = () => {
               {
                 title: 'Heat Resistant',
                 description: 'Superior thermal conductivity dissipates heat faster than ceramic',
-                icon: '🔥'
+                Icon: Flame
               },
               {
                 title: 'Water Repellent',
                 description: 'Enhanced hydrophobic properties with extreme water beading',
-                icon: '💧'
+                Icon: Droplets
               },
               {
                 title: 'Enhanced Gloss',
                 description: 'Deeper, richer shine with incredible depth and clarity',
-                icon: '✨'
+                Icon: Sparkles
               },
               {
                 title: 'Anti-Static',
                 description: 'Reduces dust and dirt attraction keeping car cleaner longer',
-                icon: '⚡'
+                Icon: Zap
               },
               {
                 title: 'Flexibility',
                 description: 'More flexible than ceramic, reducing risk of cracking',
-                icon: '🌊'
+                Icon: Waves
               },
               {
                 title: '7+ Years',
                 description: 'Extended durability outlasting traditional ceramic coatings',
-                icon: '⏳'
+                Icon: Clock
               }
-            ].map((feature, index) => (
+            ].map((feature, index) => {
+              const Icon = feature.Icon;
+              return (
               <div
                 key={index}
                 className="p-8 bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl hover:border-brand-gold/50 transition-all duration-300 group"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <Icon className="w-12 h-12 text-brand-gold mb-4" />
                 <h3 className="font-cinzel font-bold text-xl text-white mb-3 group-hover:text-brand-gold transition-colors">
                   {feature.title}
                 </h3>
@@ -98,7 +101,8 @@ const GrapheneCoatingPage: React.FC = () => {
                   {feature.description}
                 </p>
               </div>
-            ))}
+            );
+            })}
           </div>
         </div>
       </section>

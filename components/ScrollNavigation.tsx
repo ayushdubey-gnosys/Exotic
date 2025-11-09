@@ -35,59 +35,62 @@ const ScrollNavigation: React.FC = () => {
     });
   };
 
+  const circumference = 2 * Math.PI * 24;
+  const offset = circumference - (scrollProgress / 100) * circumference;
+
   return (
     <>
       {isVisible && (
         <div className="fixed bottom-8 right-6 md:right-8 z-50">
-          {/* Single elegant scroll button */}
+          {/* Elegant scroll button with progress */}
           <button
             onClick={scrollToTop}
-            className="group relative p-4 bg-gradient-to-br from-zinc-900/90 to-black/90 backdrop-blur-xl border border-brand-gold/30 rounded-2xl transition-all duration-300 hover:scale-105 hover:border-brand-gold hover:shadow-2xl hover:shadow-brand-gold/30"
+            className="group relative w-14 h-14 bg-gradient-to-br from-zinc-900/95 to-zinc-800/95 backdrop-blur-xl border-2 border-brand-bronze/40 rounded-full transition-all duration-300 hover:scale-110 hover:border-brand-gold hover:shadow-xl hover:shadow-brand-gold/30 flex items-center justify-center"
             aria-label="Scroll to top"
           >
             {/* Progress ring */}
-            <svg className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] transform -rotate-90">
+            <svg className="absolute inset-0 w-full h-full -rotate-90">
               <circle
-                cx="50%"
-                cy="50%"
-                r="calc(50% - 4px)"
+                cx="28"
+                cy="28"
+                r="24"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="3"
                 fill="none"
                 className="text-brand-bronze/20"
               />
               <circle
-                cx="50%"
-                cy="50%"
-                r="calc(50% - 4px)"
+                cx="28"
+                cy="28"
+                r="24"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="3"
                 fill="none"
-                strokeDasharray={`${2 * Math.PI * 28}`}
-                strokeDashoffset={`${2 * Math.PI * 28 * (1 - scrollProgress / 100)}`}
+                strokeDasharray={circumference}
+                strokeDashoffset={offset}
                 className="text-brand-gold transition-all duration-300"
                 strokeLinecap="round"
               />
             </svg>
-            
+
             {/* Icon */}
             <svg
-              className="w-6 h-6 text-brand-gold transition-all duration-300 group-hover:-translate-y-1 group-hover:scale-110 relative z-10"
+              className="w-5 h-5 text-brand-gold transition-all duration-300 group-hover:-translate-y-0.5 relative z-10"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              strokeWidth={2.5}
             >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2.5}
-                d="M5 10l7-7m0 0l7 7m-7-7v18"
+                d="M5 15l7-7 7 7"
               />
             </svg>
-            
+
             {/* Tooltip */}
             <div className="absolute right-full mr-3 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-              <div className="bg-zinc-900 px-3 py-1.5 rounded-lg border border-brand-gold/30 whitespace-nowrap">
+              <div className="bg-zinc-900/95 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-brand-gold/30 whitespace-nowrap">
                 <span className="text-xs text-brand-gold font-semibold">Back to top</span>
               </div>
             </div>

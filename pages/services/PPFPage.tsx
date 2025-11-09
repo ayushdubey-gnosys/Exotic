@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PpfIcon } from '../../components/icons';
+import { RotateCcw, Eye, Shield, Mountain, Droplets, Sun } from 'lucide-react';
 
 const PPFPage: React.FC = () => {
   return (
@@ -34,7 +35,7 @@ const PPFPage: React.FC = () => {
                 href="#features"
                 className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
               >
-                Learn More
+                Get Details
               </a>
             </div>
           </div>
@@ -58,39 +59,41 @@ const PPFPage: React.FC = () => {
               {
                 title: 'Self-Healing',
                 description: 'Minor scratches and swirl marks disappear with heat exposure automatically',
-                icon: '🔄'
+                Icon: RotateCcw
               },
               {
                 title: 'Invisible Protection',
                 description: 'Crystal clear film preserves your original paint color perfectly',
-                icon: '👁️'
+                Icon: Eye
               },
               {
                 title: '10 Year Warranty',
                 description: 'Industry-leading warranty coverage for complete peace of mind',
-                icon: '🛡️'
+                Icon: Shield
               },
               {
                 title: 'Rock Chip Protection',
                 description: 'Absorbs impact from road debris and prevents paint damage',
-                icon: '🪨'
+                Icon: Mountain
               },
               {
                 title: 'Stain Resistant',
                 description: 'Protects against bird droppings, tree sap, and other contaminants',
-                icon: '🌳'
+                Icon: Droplets
               },
               {
                 title: 'UV Resistant',
                 description: 'Blocks harmful UV rays to prevent paint fading and oxidation',
-                icon: '☀️'
+                Icon: Sun
               }
-            ].map((feature, index) => (
+            ].map((feature, index) => {
+              const Icon = feature.Icon;
+              return (
               <div
                 key={index}
                 className="p-8 bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl hover:border-brand-gold/50 transition-all duration-300 group"
               >
-                <div className="text-4xl mb-4">{feature.icon}</div>
+                <Icon className="w-12 h-12 text-brand-gold mb-4" />
                 <h3 className="font-cinzel font-bold text-xl text-white mb-3 group-hover:text-brand-gold transition-colors">
                   {feature.title}
                 </h3>
@@ -98,7 +101,8 @@ const PPFPage: React.FC = () => {
                   {feature.description}
                 </p>
               </div>
-            ))}
+            );
+            })}
           </div>
         </div>
       </section>

@@ -84,11 +84,11 @@ const About: React.FC = () => {
                     <p className="text-brand-light-gray leading-relaxed">
                         Our commitment to quality means every product is designed for enthusiasts who demand showroom results. From luxury air fresheners to professional detailing chemicals and ceramic protection—we deliver excellence.
                     </p>
-                    <a 
-                        href="#services" 
+                    <a
+                        href="#services"
                         className="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold hover:bg-brand-gold/90 text-black font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
                     >
-                        Learn More
+                        View Our Services
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>

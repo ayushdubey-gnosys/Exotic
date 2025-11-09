@@ -1,23 +1,81 @@
 import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import DOMPurify from 'dompurify';
+import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { PhoneIcon, MailIcon, ClockIcon } from './icons';
 
+const contactSchema = z.object({
+  name: z.string()
+    .min(2, 'Name must be at least 2 characters')
+    .max(100, 'Name must be less than 100 characters')
+    .regex(/^[a-zA-Z\s]+$/, 'Name can only contain letters and spaces'),
+  email: z.string()
+    .email('Please enter a valid email address')
+    .max(100, 'Email must be less than 100 characters'),
+  phone: z.string()
+    .regex(/^[\d\s\-\+\(\)]{10,}$/, 'Please enter a valid phone number'),
+  service: z.string().min(1, 'Please select a service'),
+  message: z.string()
+    .min(10, 'Message must be at least 10 characters')
+    .max(1000, 'Message must be less than 1000 characters'),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
+
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: ''
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    alert('Thank you! We will contact you soon.');
-  };
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+    setErrorMessage('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    try {
+      // Sanitize all string inputs
+      const sanitizedData = {
+        name: DOMPurify.sanitize(data.name.trim()),
+        email: DOMPurify.sanitize(data.email.trim()),
+        phone: DOMPurify.sanitize(data.phone.trim()),
+        service: DOMPurify.sanitize(data.service),
+        message: DOMPurify.sanitize(data.message.trim()),
+        type: 'contact',
+      };
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(sanitizedData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setSubmitStatus('success');
+      reset();
+      setTimeout(() => setSubmitStatus('idle'), 5000);
+    } catch (error) {
+      setSubmitStatus('error');
+      setErrorMessage('Failed to send message. Please try again.');
+      console.error('Contact form submission error:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -71,50 +129,55 @@ const Contact: React.FC = () => {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div>
               <input
                 type="text"
-                name="name"
                 placeholder="Your Name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
+                {...register('name')}
+                className={`w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border ${
+                  errors.name ? 'border-red-500' : 'border-brand-bronze/20'
+                } rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300`}
               />
+              {errors.name && (
+                <p className="mt-1 text-sm text-red-500">{errors.name.message}</p>
+              )}
             </div>
 
             <div>
               <input
                 type="email"
-                name="email"
                 placeholder="Your Email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
+                {...register('email')}
+                className={`w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border ${
+                  errors.email ? 'border-red-500' : 'border-brand-bronze/20'
+                } rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300`}
               />
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
+              )}
             </div>
 
             <div>
               <input
                 type="tel"
-                name="phone"
                 placeholder="Your Phone"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
+                {...register('phone')}
+                className={`w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border ${
+                  errors.phone ? 'border-red-500' : 'border-brand-bronze/20'
+                } rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300`}
               />
+              {errors.phone && (
+                <p className="mt-1 text-sm text-red-500">{errors.phone.message}</p>
+              )}
             </div>
 
             <div>
               <select
-                name="service"
-                value={formData.service}
-                onChange={handleChange}
-                required
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white focus:outline-none focus:border-brand-bronze/50 transition-all duration-300"
+                {...register('service')}
+                className={`w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border ${
+                  errors.service ? 'border-red-500' : 'border-brand-bronze/20'
+                } rounded-2xl text-white focus:outline-none focus:border-brand-bronze/50 transition-all duration-300`}
               >
                 <option value="">Select Service</option>
                 <option value="ceramic">Ceramic Coating</option>
@@ -122,25 +185,52 @@ const Contact: React.FC = () => {
                 <option value="detailing">Full Detailing</option>
                 <option value="washing">Car Washing</option>
               </select>
+              {errors.service && (
+                <p className="mt-1 text-sm text-red-500">{errors.service.message}</p>
+              )}
             </div>
 
             <div>
               <textarea
-                name="message"
                 placeholder="Your Message"
-                value={formData.message}
-                onChange={handleChange}
                 rows={4}
-                required
-                className="w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300 resize-none"
+                {...register('message')}
+                className={`w-full px-6 py-4 bg-brand-gray/50 backdrop-blur-xl border ${
+                  errors.message ? 'border-red-500' : 'border-brand-bronze/20'
+                } rounded-2xl text-white placeholder-gray-500 focus:outline-none focus:border-brand-bronze/50 transition-all duration-300 resize-none`}
               />
+              {errors.message && (
+                <p className="mt-1 text-sm text-red-500">{errors.message.message}</p>
+              )}
             </div>
+
+            {submitStatus === 'success' && (
+              <div className="flex items-center gap-2 p-4 bg-green-500/10 border border-green-500/50 rounded-2xl text-green-500">
+                <CheckCircle className="w-5 h-5" />
+                <p>Message sent successfully! We'll contact you soon.</p>
+              </div>
+            )}
+
+            {submitStatus === 'error' && (
+              <div className="flex items-center gap-2 p-4 bg-red-500/10 border border-red-500/50 rounded-2xl text-red-500">
+                <AlertCircle className="w-5 h-5" />
+                <p>{errorMessage}</p>
+              </div>
+            )}
 
             <button
               type="submit"
-              className="w-full px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-black transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-brand-gold/50"
+              disabled={isSubmitting}
+              className="w-full px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-black transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-brand-gold/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
             >
-              Send Message
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                'Send Message'
+              )}
             </button>
           </form>
         </div>

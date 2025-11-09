@@ -1,10 +1,12 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BookingModalProvider } from './contexts/BookingModalContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ModernBackground from './components/ModernBackground';
 import ScrollNavigation from './components/ScrollNavigation';
 import CookieConsent from './components/CookieConsent';
+import BookingModalManager from './components/BookingModalManager';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ServicesPage from './pages/ServicesPage';
@@ -21,31 +23,34 @@ import MaintenanceWashPage from './pages/services/MaintenanceWashPage';
 const App: React.FC = () => {
   return (
     <Router>
-      <div className="bg-black text-white overflow-x-hidden font-sans relative">
-        <ModernBackground />
-        <div className="relative z-10">
-          <Header />
-          <main>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
-              <Route path="/services/ppf" element={<PPFPage />} />
-              <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
-              <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
-              <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
-              <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/franchise" element={<FranchisePage />} />
-            </Routes>
-          </main>
-          <Footer />
+      <BookingModalProvider>
+        <div className="bg-black text-white overflow-x-hidden font-sans relative">
+          <ModernBackground />
+          <div className="relative z-10">
+            <Header />
+            <main>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
+                <Route path="/services/ppf" element={<PPFPage />} />
+                <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
+                <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
+                <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
+                <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/franchise" element={<FranchisePage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+          <ScrollNavigation />
+          <CookieConsent />
+          <BookingModalManager />
         </div>
-        <ScrollNavigation />
-        <CookieConsent />
-      </div>
+      </BookingModalProvider>
     </Router>
   );
 };

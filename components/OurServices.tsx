@@ -106,7 +106,7 @@ const OurServices: React.FC = () => {
                                     to={service.link}
                                     className="mt-6 inline-flex items-center gap-2 font-semibold text-sm text-brand-bronze group-hover:text-brand-gold group-hover:gap-3 transition-all duration-300"
                                 >
-                                    Learn More
+                                    Read More
                                     <span className="transition-transform group-hover:translate-x-1">→</span>
                                 </Link>
                             </div>

@@ -20,7 +20,7 @@ const ServiceGrid: React.FC = () => {
                     <div className="relative h-full flex flex-col justify-end p-8 text-white">
                         <h3 className="text-2xl font-cinzel font-bold">{service.name}</h3>
                         <p className="mt-2 text-sm text-brand-light-gray max-w-xs">Our meticulous process restores and protects every surface of your vehicle.</p>
-                        <a href="#" className="mt-4 font-semibold text-brand-gold">Learn More →</a>
+                        <a href="#" className="mt-4 font-semibold text-brand-gold">View Details →</a>
                     </div>
                 </div>
             ))}
