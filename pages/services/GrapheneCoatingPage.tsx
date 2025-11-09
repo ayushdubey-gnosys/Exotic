@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { GrapheneCoatingIcon } from '../../components/icons';
 import { Flame, Droplets, Sparkles, Zap, Waves, Clock } from 'lucide-react';
 
 const GrapheneCoatingPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Graphene Coating Service"
+        description="Next-generation graphene coating with superior heat resistance and 7-10 years durability. Enhanced hydrophobic properties, anti-static, and better flexibility than ceramic coating. Premium graphene coating packages from ₹35,999."
+        keywords="graphene coating, graphene car coating, heat resistant coating, advanced coating technology, graphene vs ceramic, car coating Ahmedabad, nano graphene"
+        url="https://exoticcarstudio.com/services/graphene-coating"
+        type="product"
+        product={{
+          price: "35999",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -281,7 +295,8 @@ const GrapheneCoatingPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

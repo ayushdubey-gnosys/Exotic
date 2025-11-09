@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { InteriorCleaningIcon } from '../../components/icons';
 import { Sparkles, Armchair, Wind, Gauge, Shield, WandSparkles } from 'lucide-react';
 
 const InteriorProtectionPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Interior Protection Service"
+        description="Comprehensive interior cleaning and protection including leather care, fabric protection, steam cleaning, and odor removal. Professional interior detailing with Scotchgard treatment. Packages starting from ₹3,999."
+        keywords="interior protection, car interior cleaning, leather conditioning, fabric protection, Scotchgard, interior detailing, odor removal, steam cleaning, car interior care"
+        url="https://exoticcarstudio.com/services/interior-protection"
+        type="product"
+        product={{
+          price: "3999",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -254,7 +268,8 @@ const InteriorProtectionPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

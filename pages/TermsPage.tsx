@@ -1,8 +1,16 @@
 import React from 'react';
+import SEO from '../components/SEO';
 
 const TermsPage: React.FC = () => {
   return (
-    <div className="pt-20 min-h-screen">
+    <>
+      <SEO
+        title="Terms & Conditions"
+        description="Read the terms and conditions for using Exotic Car Detailing Studio services. Information about bookings, payments, warranties, liability, and policies."
+        keywords="terms and conditions, service terms, car detailing policies, warranty terms, booking policies"
+        url="https://exoticcarstudio.com/terms"
+      />
+      <div className="pt-20 min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-4xl">
         <h1 className="text-4xl sm:text-5xl font-cinzel font-bold text-white mb-8">
           Terms & <span className="text-brand-gold">Conditions</span>
@@ -129,7 +137,8 @@ const TermsPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

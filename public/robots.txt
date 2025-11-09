@@ -1,0 +1,12 @@
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Disallow admin or private routes
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://exoticcarstudio.com/sitemap.xml
+
+# Crawl delay (polite crawling)
+Crawl-delay: 1

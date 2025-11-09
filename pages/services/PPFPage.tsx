@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { PpfIcon } from '../../components/icons';
 import { RotateCcw, Eye, Shield, Mountain, Droplets, Sun } from 'lucide-react';
 
 const PPFPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Paint Protection Film (PPF)"
+        description="Self-healing PPF installation with 10-year warranty. Protect against rock chips, scratches, and environmental damage. Invisible paint protection film for front, premium, or full body coverage. Professional PPF installation Ahmedabad."
+        keywords="PPF, paint protection film, self healing film, rock chip protection, clear bra, PPF installation, paint protection Ahmedabad, car wrap"
+        url="https://exoticcarstudio.com/services/ppf"
+        type="product"
+        product={{
+          price: "Variable",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -262,7 +276,8 @@ const PPFPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

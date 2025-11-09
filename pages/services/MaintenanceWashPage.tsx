@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { CarWashIcon } from '../../components/icons';
 import { Scale, CheckCircle, Sparkles, Droplets, Leaf, Clock } from 'lucide-react';
 
 const MaintenanceWashPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Maintenance Wash Service"
+        description="pH-balanced maintenance wash to preserve your ceramic or graphene coating. Safe two-bucket method, scratch-free washing, and protection maintenance. Wash subscription plans from ₹999 per wash. Best car wash Ahmedabad."
+        keywords="maintenance wash, car wash, pH balanced wash, coating maintenance, ceramic coating wash, safe car wash, car wash subscription, regular car wash Ahmedabad"
+        url="https://exoticcarstudio.com/services/maintenance-wash"
+        type="product"
+        product={{
+          price: "999",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -315,7 +329,8 @@ const MaintenanceWashPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

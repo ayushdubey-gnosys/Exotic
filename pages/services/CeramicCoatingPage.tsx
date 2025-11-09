@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { CeramicCoatingIcon } from '../../components/icons';
 import { Gem, Sun, Clock, Droplets, Sparkles, Waves } from 'lucide-react';
 
 const CeramicCoatingPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Ceramic Coating Service"
+        description="Professional ceramic coating with 9H hardness and hydrophobic properties. Get 3-7 years of paint protection with enhanced gloss, UV protection, and easy maintenance. Premium ceramic coating packages starting from ₹15,999."
+        keywords="ceramic coating, 9H coating, hydrophobic coating, paint protection, nano ceramic, car coating service, ceramic coating Ahmedabad, paint sealant"
+        url="https://exoticcarstudio.com/services/ceramic-coating"
+        type="product"
+        product={{
+          price: "15999",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -297,7 +311,8 @@ const CeramicCoatingPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

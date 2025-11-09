@@ -1,8 +1,16 @@
 import React from 'react';
+import SEO from '../components/SEO';
 
 const PrivacyPage: React.FC = () => {
   return (
-    <div className="pt-20 min-h-screen">
+    <>
+      <SEO
+        title="Privacy Policy"
+        description="Learn how Exotic Car Detailing Studio collects, uses, and protects your personal information. Our commitment to your privacy and data security."
+        keywords="privacy policy, data protection, personal information, data security, privacy rights"
+        url="https://exoticcarstudio.com/privacy"
+      />
+      <div className="pt-20 min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-4xl">
         <h1 className="text-4xl sm:text-5xl font-cinzel font-bold text-white mb-8">
           Privacy <span className="text-brand-gold">Policy</span>
@@ -165,7 +173,8 @@ const PrivacyPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

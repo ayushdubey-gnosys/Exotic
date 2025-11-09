@@ -1,11 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/SEO';
 import { CarDetailingIcon } from '../../components/icons';
 import { Car, Armchair } from 'lucide-react';
 
 const PremiumDetailingPage: React.FC = () => {
   return (
-    <div className="min-h-screen">
+    <>
+      <SEO
+        title="Premium Car Detailing"
+        description="Complete interior and exterior car detailing for showroom-quality finish. Professional paint correction, deep cleaning, leather care, and wax protection. Premium detailing packages from ₹2,999. Best car detailing Ahmedabad."
+        keywords="car detailing, premium detailing, paint correction, interior detailing, exterior detailing, auto detailing, car polishing, professional detailing Ahmedabad"
+        url="https://exoticcarstudio.com/services/premium-detailing"
+        type="product"
+        product={{
+          price: "2999",
+          currency: "INR",
+          availability: "in_stock"
+        }}
+      />
+      <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 sm:py-32 overflow-hidden">
         <div className="absolute inset-0">
@@ -245,7 +259,8 @@ const PremiumDetailingPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
