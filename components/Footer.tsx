@@ -29,6 +29,9 @@ const Footer: React.FC = () => {
                             <div className="flex flex-col items-start leading-none">
                                 <span className="font-cinzel font-bold text-2xl tracking-[0.2em] text-brand-gold">EXOTIC CAR</span>
                                 <span className="text-xs tracking-[0.1em] text-brand-silver -mt-1">DETAILING STUDIO</span>
+                                <span className="text-[11px] tracking-[0.05em] text-brand-gold/70 italic mt-1">
+                                    We detail with passion
+                                </span>
                             </div>
                         </Link>
                         <p className="text-brand-light-gray pr-8">

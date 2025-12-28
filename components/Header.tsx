@@ -92,6 +92,9 @@ const Header: React.FC = () => {
                   <span className="text-xs tracking-[0.1em] text-brand-silver -mt-1">
                     DETAILING STUDIO
                   </span>
+                  <span className="text-[10px] tracking-[0.05em] text-brand-gold/70 italic mt-0.5">
+                    We detail with passion
+                  </span>
                 </div>
               </Link>
             </div>
