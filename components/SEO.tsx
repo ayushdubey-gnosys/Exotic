@@ -121,6 +121,40 @@ const SEO: React.FC<SEOProps> = ({
     }
   };
 
+  // Organization Schema
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'Exotic Car Detailing Studio',
+    'alternateName': 'Exotic Cars',
+    'url': 'https://exoticcarstudio.com',
+    'logo': 'https://exoticcarstudio.com/logo.png',
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'telephone': '+919104910050',
+      'contactType': 'customer service',
+      'areaServed': 'IN',
+      'availableLanguage': ['en', 'hi']
+    },
+    'sameAs': [
+      'https://www.facebook.com/exoticcarstudio',
+      'https://www.instagram.com/exoticcarstudio'
+    ]
+  };
+
+  // Website Schema
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    'name': 'Exotic Car Detailing Studio',
+    'url': 'https://exoticcarstudio.com',
+    'potentialAction': {
+      '@type': 'SearchAction',
+      'target': 'https://exoticcarstudio.com/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string'
+    }
+  };
+
   useEffect(() => {
     // Set document title
     document.title = fullTitle;
@@ -185,7 +219,12 @@ const SEO: React.FC<SEOProps> = ({
       ldJsonScript.type = 'application/ld+json';
       document.head.appendChild(ldJsonScript);
     }
-    ldJsonScript.textContent = JSON.stringify([localBusinessSchema, serviceSchema]);
+    ldJsonScript.textContent = JSON.stringify([
+      localBusinessSchema,
+      serviceSchema,
+      organizationSchema,
+      websiteSchema
+    ]);
 
   }, [fullTitle, description, keywords, image, canonicalUrl, type, article, product]);
 

@@ -147,10 +147,10 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
   const DetailItem = ({ label, value, icon: Icon, fontClass = "font-sans" }: any) => (
     <div className="flex flex-col space-y-1">
       <div className="flex items-center gap-2 text-brand-silver/60">
-        <Icon className="w-3.5 h-3.5" />
+        <Icon className="w-3.5 h-3.5 flex-shrink-0" />
         <span className="text-[10px] uppercase tracking-widest font-semibold">{label}</span>
       </div>
-      <p className={`text-white text-lg ${fontClass} truncate`}>{value}</p>
+      <p className={`text-white text-sm sm:text-lg ${fontClass} break-words`}>{value}</p>
     </div>
   );
 
@@ -194,25 +194,25 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
         <div className="relative z-10 flex flex-col h-full">
           
           {/* 1. Header */}
-          <div className="flex justify-between items-start p-8 pb-6 border-b border-white/5">
+          <div className="flex justify-between items-start p-4 sm:p-8 pb-4 sm:pb-6 border-b border-white/5">
             <div>
-              <h2 className="text-2xl font-cinzel font-bold text-white tracking-wide">
+              <h2 className="text-xl sm:text-2xl font-cinzel font-bold text-white tracking-wide">
                 Exotic Cars
               </h2>
               <p className="text-brand-gold text-xs tracking-[0.2em] uppercase mt-1">Warranty Card</p>
             </div>
-            <div className="w-16 h-16 bg-white/5 rounded-full p-2 backdrop-blur-sm border border-white/10 flex items-center justify-center">
-               <img 
-                src="/logo.png" 
-                alt="Logo" 
+            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/5 rounded-full p-2 backdrop-blur-sm border border-white/10 flex items-center justify-center flex-shrink-0">
+               <img
+                src="/logo.png"
+                alt="Logo"
                 className="w-full h-full object-contain"
-                onError={(e) => (e.currentTarget.style.display = 'none')} 
+                onError={(e) => (e.currentTarget.style.display = 'none')}
               />
             </div>
           </div>
 
           {/* 2. Main Grid Details (3 Rows x 2 Cols) */}
-          <div className="p-8 grid grid-cols-2 gap-y-8 gap-x-8">
+          <div className="p-4 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-y-6 sm:gap-y-8 gap-x-4 sm:gap-x-8">
             <DetailItem 
               label="Warranty Type" 
               value={result.warranty_type} 
@@ -252,18 +252,18 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
           </div>
 
           {/* 3. Footer Status Bar */}
-          <div className={`px-8 py-5 mt-2 ${statusConfig.bg} border-t ${statusConfig.border} flex items-center justify-between`}>
+          <div className={`px-4 sm:px-8 py-4 sm:py-5 mt-2 ${statusConfig.bg} border-t ${statusConfig.border} flex items-center justify-between`}>
             <div className="flex items-center gap-2">
-              <span className={`relative flex h-3 w-3`}>
+              <span className={`relative flex h-3 w-3 flex-shrink-0`}>
                 <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-current ${statusConfig.color}`}></span>
                 <span className={`relative inline-flex rounded-full h-3 w-3 bg-current ${statusConfig.color}`}></span>
               </span>
-              <span className={`text-sm font-bold tracking-widest ${statusConfig.color}`}>
+              <span className={`text-xs sm:text-sm font-bold tracking-wider sm:tracking-widest ${statusConfig.color}`}>
                 {statusConfig.text}
               </span>
             </div>
-            
-            <div className={`p-2 rounded-full border bg-black/20 ${statusConfig.border} ${statusConfig.color}`}>
+
+            <div className={`p-1.5 sm:p-2 rounded-full border bg-black/20 ${statusConfig.border} ${statusConfig.color} flex-shrink-0`}>
               {statusConfig.icon}
             </div>
           </div>
