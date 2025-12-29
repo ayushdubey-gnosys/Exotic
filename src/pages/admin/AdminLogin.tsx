@@ -44,27 +44,27 @@ const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-brand-navy via-brand-navy-light to-brand-navy flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-brand-dark via-brand-gray to-brand-dark flex items-center justify-center px-4 relative overflow-hidden">
       {/* Animated Background Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-brand-teal/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-brand-teal/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute top-0 left-0 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-brand-bronze/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
 
       {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(93,195,199,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(93,195,199,0.03)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(155,118,83,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(155,118,83,0.03)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20"></div>
 
       <div className="w-full max-w-md relative z-10">
-        <div className="bg-black/40 backdrop-blur-xl border border-brand-teal/30 p-10 rounded-3xl shadow-2xl shadow-brand-teal/10">
+        <div className="bg-black/40 backdrop-blur-xl border border-brand-gold/30 p-10 rounded-3xl shadow-2xl shadow-brand-gold/10">
           {/* Logo/Icon */}
           <div className="flex justify-center mb-6">
-            <div className="p-4 bg-gradient-to-br from-brand-teal to-brand-teal-dark rounded-2xl shadow-lg shadow-brand-teal/50">
+            <div className="p-4 bg-gradient-to-br from-brand-gold to-brand-bronze rounded-2xl shadow-lg shadow-brand-gold/50">
               <Shield className="w-12 h-12 text-white" />
             </div>
           </div>
 
           {/* Title */}
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-white mb-2">Admin Access</h1>
-            <p className="text-gray-400 text-sm">Warranty Management System</p>
+            <h1 className="text-4xl font-bold font-cinzel text-white mb-2">Admin Access</h1>
+            <p className="text-brand-light-gray text-sm">Warranty Management System</p>
           </div>
 
           {/* Error Message */}
@@ -79,8 +79,8 @@ const AdminLogin: React.FC = () => {
           <form onSubmit={handleLogin} className="space-y-6">
             {/* Email Field */}
             <div>
-              <label className="block text-gray-400 text-sm font-medium mb-2 flex items-center gap-2">
-                <Mail className="w-4 h-4" />
+              <label className="block text-brand-light-gray text-sm font-medium mb-2 flex items-center gap-2">
+                <Mail className="w-4 h-4 text-brand-gold" />
                 Email Address
               </label>
               <input
@@ -89,14 +89,14 @@ const AdminLogin: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="admin@example.com"
-                className="w-full bg-black/50 border border-brand-teal/30 rounded-xl p-4 text-white placeholder-gray-600 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/20 transition-all"
+                className="w-full bg-black/50 border border-brand-gold/30 rounded-xl p-4 text-white placeholder-gray-600 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all"
               />
             </div>
 
             {/* Password Field */}
             <div>
-              <label className="block text-gray-400 text-sm font-medium mb-2 flex items-center gap-2">
-                <Lock className="w-4 h-4" />
+              <label className="block text-brand-light-gray text-sm font-medium mb-2 flex items-center gap-2">
+                <Lock className="w-4 h-4 text-brand-gold" />
                 Password
               </label>
               <input
@@ -105,7 +105,7 @@ const AdminLogin: React.FC = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full bg-black/50 border border-brand-teal/30 rounded-xl p-4 text-white placeholder-gray-600 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/20 transition-all"
+                className="w-full bg-black/50 border border-brand-gold/30 rounded-xl p-4 text-white placeholder-gray-600 focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/20 transition-all"
               />
             </div>
 
@@ -113,7 +113,7 @@ const AdminLogin: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-brand-teal to-brand-teal-dark text-white font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-brand-teal/50 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group"
+              className="w-full bg-gradient-to-r from-brand-gold to-brand-bronze text-white font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-brand-gold/50 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed group"
             >
               {loading ? (
                 <>
