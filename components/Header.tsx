@@ -49,6 +49,8 @@ const Header: React.FC = () => {
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
     { name: 'Services', href: '/services', hasDropdown: true },
+    { name: 'Warranty', href: '/warranty' }, // <--- ADD THIS LINE
+
     { name: 'Gallery', href: '/gallery' },
     { name: 'Franchise', href: '/franchise' },
     { name: 'Contact', href: '/contact' },

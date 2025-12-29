@@ -19,6 +19,11 @@ export default {
         'brand-gray': '#1A1A1A',
         'brand-light-gray': '#A8A8A8',
         'brand-red': '#DC2626',
+        // Warranty/Admin Theme Colors
+        'brand-teal': '#5dc3c7',
+        'brand-teal-dark': '#4a9fa3',
+        'brand-navy': '#0a0f1a',
+        'brand-navy-light': '#1a1f2a',
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',

@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { BookingModalProvider } from './contexts/BookingModalContext';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import ModernBackground from './components/ModernBackground';
-import ScrollNavigation from './components/ScrollNavigation';
-import CookieConsent from './components/CookieConsent';
-import BookingModalManager from './components/BookingModalManager';
+import { AuthProvider } from './src/contexts/AuthContext';
+
+// Components
+import LogoLoader from './components/LogoLoader';
+
+// Layouts
+import PublicLayout from './src/layouts/PublicLayout';
+
+// Route Guards
+import ProtectedRoute from './src/components/ProtectedRoute';
+import PublicOnlyRoute from './src/components/PublicOnlyRoute';
+
+// Public Pages
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ServicesPage from './pages/ServicesPage';
@@ -22,39 +29,107 @@ import MaintenanceWashPage from './pages/services/MaintenanceWashPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 
+// Warranty & Admin Pages
+import WarrantyPage from './src/pages/WarrantyPage';
+import AdminLogin from './src/pages/admin/AdminLogin';
+import AdminDashboard from './src/pages/admin/AdminDashboard';
+
 const App: React.FC = () => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate initial load time (adjust as needed)
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LogoLoader />;
+  }
+
   return (
     <Router>
-      <BookingModalProvider>
-        <div className="bg-black text-white overflow-x-hidden font-sans relative">
-          <ModernBackground />
-          <div className="relative z-10">
-            <Header />
-            <main>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/products" element={<ProductsPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
-                <Route path="/services/ppf" element={<PPFPage />} />
-                <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
-                <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
-                <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
-                <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
-                <Route path="/gallery" element={<GalleryPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/franchise" element={<FranchisePage />} />
-                <Route path="/terms" element={<TermsPage />} />
-                <Route path="/privacy" element={<PrivacyPage />} />
-              </Routes>
-            </main>
-            <Footer />
-          </div>
-          <ScrollNavigation />
-          <CookieConsent />
-          <BookingModalManager />
-        </div>
-      </BookingModalProvider>
+      <AuthProvider>
+        <BookingModalProvider>
+          <Routes>
+            {/* Public Routes - Uses PublicLayout (Header + Footer) */}
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/products" element={<ProductsPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+
+              {/* Service Detail Routes */}
+              <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
+              <Route path="/services/ppf" element={<PPFPage />} />
+              <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
+              <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
+              <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
+              <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
+
+              {/* General Routes */}
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/franchise" element={<FranchisePage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/warranty" element={<WarrantyPage />} />
+            </Route>
+
+            {/* Admin Routes - Protected with authentication guards */}
+            <Route
+              path="/admin/login"
+              element={
+                <PublicOnlyRoute>
+                  <AdminLogin />
+                </PublicOnlyRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/warranties/pending"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/warranties/approved"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/warranties/rejected"
+              element={
+                <ProtectedRoute requireAdmin>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </BookingModalProvider>
+      </AuthProvider>
     </Router>
   );
 };
