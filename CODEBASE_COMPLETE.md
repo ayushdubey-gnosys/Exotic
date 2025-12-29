@@ -1,7 +1,7 @@
 ﻿# Complete Codebase Documentation
 ## Project: PaintEye Warranty Management System
 
-**Generated:** 2025-12-29 05:52:10
+**Generated:** 2025-12-29 19:10:25
 
 ---
 
@@ -100,14 +100,17 @@ dist-ssr
 
 ### App.tsx
 
-**Lines:** 119
-**Size:** 4.38 KB
+**Lines:** 137
+**Size:** 4.75 KB
 
 ```typescript
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { BookingModalProvider } from './contexts/BookingModalContext';
 import { AuthProvider } from './src/contexts/AuthContext';
+
+// Components
+import LogoLoader from './components/LogoLoader';
 
 // Layouts
 import PublicLayout from './src/layouts/PublicLayout';
@@ -138,6 +141,21 @@ import AdminLogin from './src/pages/admin/AdminLogin';
 import AdminDashboard from './src/pages/admin/AdminDashboard';
 
 const App: React.FC = () => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate initial load time (adjust as needed)
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LogoLoader />;
+  }
+
   return (
     <Router>
       <AuthProvider>
@@ -230,14 +248,14 @@ export default App;
 
 ### CODEBASE_COMPLETE.md
 
-**Lines:** 228
+**Lines:** 246
 **Size:** 0.15 KB
 
 ```markdown
 # Complete Codebase Documentation
 ## Project: PaintEye Warranty Management System
 
-**Generated:** 2025-12-29 05:52:10
+**Generated:** 2025-12-29 19:10:25
 
 ---
 
@@ -336,14 +354,17 @@ dist-ssr
 
 ### App.tsx
 
-**Lines:** 119
-**Size:** 4.38 KB
+**Lines:** 137
+**Size:** 4.75 KB
 
 ```typescript
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { BookingModalProvider } from './contexts/BookingModalContext';
 import { AuthProvider } from './src/contexts/AuthContext';
+
+// Components
+import LogoLoader from './components/LogoLoader';
 
 // Layouts
 import PublicLayout from './src/layouts/PublicLayout';
@@ -374,6 +395,21 @@ import AdminLogin from './src/pages/admin/AdminLogin';
 import AdminDashboard from './src/pages/admin/AdminDashboard';
 
 const App: React.FC = () => {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate initial load time (adjust as needed)
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LogoLoader />;
+  }
+
   return (
     <Router>
       <AuthProvider>
@@ -598,8 +634,8 @@ USING (public.is_admin());
 
 ### index.html
 
-**Lines:** 167
-**Size:** 6.74 KB
+**Lines:** 209
+**Size:** 8.54 KB
 
 ```html
 <!DOCTYPE html>
@@ -674,6 +710,48 @@ USING (public.is_admin());
       .delay-600 { animation-delay: 0.6s; }
       .delay-700 { animation-delay: 0.7s; }
       .delay-800 { animation-delay: 0.8s; }
+
+      /* Date Picker Styling - Make calendar popup visible */
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%239B7653" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>');
+        cursor: pointer;
+        opacity: 1;
+        filter: brightness(1.2);
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator:hover {
+        filter: brightness(1.5);
+      }
+
+      /* Ensure date input text is visible */
+      input[type="date"]::-webkit-datetime-edit {
+        color: white;
+        padding: 0;
+      }
+
+      input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+        padding: 0;
+      }
+
+      input[type="date"]::-webkit-datetime-edit-text {
+        color: rgba(255, 255, 255, 0.5);
+        padding: 0 2px;
+      }
+
+      input[type="date"]::-webkit-datetime-edit-month-field,
+      input[type="date"]::-webkit-datetime-edit-day-field,
+      input[type="date"]::-webkit-datetime-edit-year-field {
+        color: white;
+        padding: 0 2px;
+      }
+
+      input[type="date"]::-webkit-datetime-edit-month-field:focus,
+      input[type="date"]::-webkit-datetime-edit-day-field:focus,
+      input[type="date"]::-webkit-datetime-edit-year-field:focus {
+        background-color: rgba(155, 118, 83, 0.2);
+        color: white;
+        outline: none;
+      }
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -796,18 +874,6 @@ root.render(
   </React.StrictMode>
 );
 
-```
-
-
----
-
-### NUL
-
-**Lines:** 1
-**Size:** 0.05 KB
-
-```text
-(Empty file)
 ```
 
 
@@ -5049,6 +5115,65 @@ export default InstagramFeed;
 
 ---
 
+### components\LogoLoader.tsx
+
+**Lines:** 48
+**Size:** 2.05 KB
+
+```typescript
+import React from 'react';
+
+const LogoLoader: React.FC = () => {
+  return (
+    <div className="fixed inset-0 z-50 bg-black flex items-center justify-center">
+      {/* Background Animation */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-gold/10 rounded-full blur-[100px] animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-bronze/10 rounded-full blur-[100px] animate-pulse delay-1000" />
+      </div>
+
+      {/* Logo Container */}
+      <div className="relative flex flex-col items-center">
+        {/* Logo with integrated spinner */}
+        <div className="relative w-32 h-32 flex items-center justify-center">
+          {/* Spinning Ring - centered with logo */}
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-brand-gold border-r-brand-bronze animate-spin" />
+
+          {/* Logo Circle */}
+          <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-brand-gold/20 to-brand-bronze/20 backdrop-blur-sm border border-brand-bronze/30 flex items-center justify-center shadow-lg shadow-brand-gold/20">
+            <img
+              src="/logo.png"
+              alt="Exotic Cars"
+              className="w-16 h-16 object-contain"
+              onError={(e) => {
+                // Fallback to text if logo fails
+                e.currentTarget.style.display = 'none';
+                const fallback = e.currentTarget.parentElement?.querySelector('.logo-fallback');
+                if (fallback) (fallback as HTMLElement).style.display = 'block';
+              }}
+            />
+            <div className="logo-fallback hidden text-2xl font-cinzel font-bold text-brand-gold">
+              EC
+            </div>
+          </div>
+        </div>
+
+        {/* Loading Text */}
+        <div className="mt-8 text-center">
+          <p className="text-brand-gold font-medium animate-pulse">Loading...</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default LogoLoader;
+
+```
+
+
+---
+
 ### components\Modal.tsx
 
 **Lines:** 106
@@ -7132,7 +7257,7 @@ export default StudioLocator;
 ### components\Testimonials.tsx
 
 **Lines:** 173
-**Size:** 7.87 KB
+**Size:** 8.04 KB
 
 ```typescript
 import React, { useState, useEffect, useRef } from 'react';
@@ -11194,7 +11319,7 @@ Crawl-delay: 1
 ### src\components\ProtectedRoute.tsx
 
 **Lines:** 49
-**Size:** 1.42 KB
+**Size:** 1.41 KB
 
 ```typescript
 import React from 'react';
@@ -11222,8 +11347,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   // Show loading state while checking authentication
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0a0f1a] via-[#0f1419] to-[#0a0f1a] flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#5dc3c7]">
+      <div className="min-h-screen bg-gradient-to-br from-black via-zinc-950 to-brand-dark flex items-center justify-center">
+        <div className="flex items-center gap-3 text-brand-gold">
           <Loader2 className="w-8 h-8 animate-spin" />
           <span className="text-xl font-medium">Authenticating...</span>
         </div>
@@ -11540,7 +11665,7 @@ export const useAuth = () => {
 ### src\layouts\AdminLayout.tsx
 
 **Lines:** 187
-**Size:** 7.47 KB
+**Size:** 7.48 KB
 
 ```typescript
 import React from 'react';
@@ -11578,19 +11703,19 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       name: 'Pending Warranties',
       icon: Clock,
       path: '/admin/warranties/pending',
-      color: 'from-yellow-500 to-orange-500'
+      color: 'from-brand-gold to-brand-bronze'
     },
     {
       name: 'Approved Warranties',
       icon: CheckCircle,
       path: '/admin/warranties/approved',
-      color: 'from-green-500 to-emerald-500'
+      color: 'from-brand-gold to-brand-bronze'
     },
     {
       name: 'Rejected Warranties',
       icon: XCircle,
       path: '/admin/warranties/rejected',
-      color: 'from-red-500 to-rose-500'
+      color: 'from-brand-gold to-brand-bronze'
     },
   ];
 
@@ -11781,8 +11906,8 @@ export default PublicLayout;
 
 ### src\lib\date-utils.ts
 
-**Lines:** 15
-**Size:** 0.46 KB
+**Lines:** 31
+**Size:** 1.05 KB
 
 ```typescript
 /**
@@ -11800,6 +11925,22 @@ export function formatDateToDDMMYYYY(date: Date | string): string {
   return `${day}/${month}/${year}`;
 }
 
+/**
+ * Formats a date to "DD MMM YYYY" format (matching WarrantyCard3D)
+ * @param date - Date object or ISO string
+ * @returns Formatted date string in "01 Dec 2024" format
+ */
+export function formatDateToCardFormat(date: Date | string): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
+
+  const day = String(d.getDate()).padStart(2, '0');
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const month = monthNames[d.getMonth()];
+  const year = d.getFullYear();
+
+  return `${day} ${month} ${year}`;
+}
+
 ```
 
 
@@ -11807,12 +11948,12 @@ export function formatDateToDDMMYYYY(date: Date | string): string {
 
 ### src\lib\pdf-generator.ts
 
-**Lines:** 242
-**Size:** 7.84 KB
+**Lines:** 418
+**Size:** 15.47 KB
 
 ```typescript
 import jsPDF from 'jspdf';
-import { formatDateToDDMMYYYY } from './date-utils';
+import { formatDateToCardFormat } from './date-utils';
 
 interface Warranty {
   id: string;
@@ -11831,39 +11972,41 @@ interface Warranty {
 }
 
 /**
- * Generates a warranty certificate PDF matching the new WarrantyCard3D design
+ * Generates a warranty certificate PDF matching the WarrantyCard3D design pixel-by-pixel
  * using client-side jsPDF (no server/puppeteer required)
  */
-export function generateWarrantyPDF(warranty: Warranty): jsPDF {
+export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: string): Promise<jsPDF> {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
     format: 'a4',
   });
 
-  // --- Brand Colors ---
+  // --- Exact Brand Colors from Reference Image ---
   const colors = {
-    bg: [10, 15, 26],         // #0a0f1a (Dark Background)
-    cardBg: [13, 18, 30],     // Slightly lighter dark
-    gold: [155, 118, 83],     // #9B7653 (Brand Gold)
-    bronze: [139, 111, 71],   // #8B6F47 (Brand Bronze)
-    textGray: [156, 163, 175],// Silver/Gray
+    bg: [255, 255, 255],        // #FFF (White Page Background - no black outside card)
+    cardBg: [0, 0, 0],          // #000000 (Pure Black Card Background)
+    gold: [155, 118, 83],       // #9B7653 (Brand Gold)
+    bronze: [139, 111, 71],     // #8B6F47 (Brand Bronze)
+    labelGray: [160, 160, 160], // Lighter gray for better visibility
     white: [255, 255, 255],
-    
-    // Status Colors
-    green: [16, 185, 129],    // Emerald
-    red: [239, 68, 68],       // Red
-    yellow: [234, 179, 8]     // Yellow
+
+    // Status Colors (exact match)
+    emerald: [52, 211, 153],    // #34d399 (emerald-400 - Active)
+    red: [239, 68, 68],         // #ef4444 (red-500 - Rejected)
+    redLight: [248, 113, 113],  // #f87171 (red-400 - Expired)
+    yellow: [234, 179, 8]       // #eab308 (yellow-500 - Pending)
   };
 
-  // --- Logic for Status ---
+  // --- Status Logic (matching WarrantyCard3D exactly) ---
   const installDateObj = new Date(warranty.installation_date);
   const expiryDateObj = new Date(installDateObj);
   expiryDateObj.setFullYear(expiryDateObj.getFullYear() + warranty.warranty_years);
-  
+
   const now = new Date();
   const isExpired = now > expiryDateObj;
 
+  // Default: PENDING
   let statusConfig = {
     text: 'PENDING APPROVAL',
     color: colors.yellow
@@ -11878,170 +12021,324 @@ export function generateWarrantyPDF(warranty: Warranty): jsPDF {
     if (isExpired) {
       statusConfig = {
         text: 'WARRANTY EXPIRED',
-        color: colors.red
+        color: colors.redLight
       };
     } else {
       statusConfig = {
         text: 'ACTIVE WARRANTY',
-        color: colors.green
+        color: colors.emerald
       };
     }
   }
 
-  // --- 1. Page Background ---
+  // --- 1. Page Background (White - no background outside card) ---
   doc.setFillColor(colors.bg[0], colors.bg[1], colors.bg[2]);
   doc.rect(0, 0, 210, 297, 'F');
 
-  // --- 2. Main Card Container ---
-  const margin = 20;
-  const cardWidth = 170;
-  const cardHeight = 115;
-  const cardY = 45;
-  const cornerRadius = 5;
+  // --- 2. Card Container (max-w-2xl = 672px ≈ 178mm) ---
+  const pageCenter = 105; // A4 width center
+  const cardWidth = 168; // Increased width for better proportions
+  const cardHeight = 125; // Increased height
+  const margin = (210 - cardWidth) / 2; // Center horizontally
+  const cardY = 50; // Top position
+  const cornerRadius = 6.35; // 24px ≈ 6.35mm
 
-  // Draw Card Background
+  // Card Background (Pure Black #000000)
   doc.setFillColor(colors.cardBg[0], colors.cardBg[1], colors.cardBg[2]);
   doc.setDrawColor(colors.bronze[0], colors.bronze[1], colors.bronze[2]);
-  doc.setLineWidth(0.4);
+  doc.setLineWidth(0.4); // Slightly thicker border
   doc.roundedRect(margin, cardY, cardWidth, cardHeight, cornerRadius, cornerRadius, 'FD');
 
-  // Simulate Glare/Glow (Top Right)
+  // Background Glows (Top Right & Bottom Left)
   doc.setFillColor(colors.gold[0], colors.gold[1], colors.gold[2]);
-  doc.setGState(new doc.GState({ opacity: 0.05 }));
-  doc.circle(margin + cardWidth, cardY, 40, 'F');
+  doc.setGState(new doc.GState({ opacity: 0.1 }));
+  doc.circle(margin + cardWidth + 10, cardY - 10, 50, 'F'); // Top right glow
+  doc.circle(margin - 10, cardY + cardHeight + 10, 50, 'F'); // Bottom left glow
   doc.setGState(new doc.GState({ opacity: 1 }));
 
-  // --- 3. Header ---
-  const headerY = cardY + 22;
-  const logoX = margin + cardWidth - 25;
-  const logoY = headerY - 6;
+  // --- 3. Header Section ---
+  const headerPadding = 8.5; // 32px ≈ 8.5mm
+  const headerY = cardY + 16; // Vertical center of header area
 
-  // Title "Exotic Cars"
+  // Title "EXOTIC CARS" (Cinzel, 24px bold, ALL CAPS)
   doc.setFont('times', 'bold');
-  doc.setFontSize(24);
+  doc.setFontSize(22);
   doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]);
-  doc.text('Exotic Cars', margin + 12, headerY);
+  doc.text('EXOTIC CARS', margin + headerPadding, headerY);
 
-  // Subtitle "WARRANTY CARD"
+  // Subtitle "Warranty Card" (12px, uppercase, gold, letter-spacing: 0.2em)
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
-  doc.setCharSpace(2); // Wide tracking
-  doc.text('WARRANTY CARD', margin + 12, headerY + 6);
+  doc.setCharSpace(1.5);
+  doc.text('WARRANTY CARD', margin + headerPadding, headerY + 5);
   doc.setCharSpace(0);
 
-  // Logo Placeholder (Circle E)
-  doc.setDrawColor(colors.gold[0], colors.gold[1], colors.gold[2]);
-  doc.setLineWidth(0.3);
-  doc.circle(logoX, logoY, 10, 'S');
-  
-  doc.setFont('times', 'bold');
-  doc.setFontSize(16);
-  doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
-  doc.text('E', logoX, logoY + 1.5, { align: 'center' });
+  // Logo Circle (64px ≈ 17mm diameter)
+  const logoSize = 8.5; // radius
+  const logoX = margin + cardWidth - headerPadding - logoSize;
+  const logoY = headerY - 3;
 
-  // Divider Line
-  const dividerY = headerY + 16;
+  // Logo background circle
+  doc.setFillColor(255, 255, 255);
+  doc.setGState(new doc.GState({ opacity: 0.05 }));
+  doc.circle(logoX, logoY, logoSize, 'F');
+  doc.setGState(new doc.GState({ opacity: 1 }));
+
+  // Logo border
   doc.setDrawColor(255, 255, 255);
   doc.setGState(new doc.GState({ opacity: 0.1 }));
-  doc.line(margin + 12, dividerY, margin + cardWidth - 12, dividerY);
+  doc.setLineWidth(0.3);
+  doc.circle(logoX, logoY, logoSize, 'S');
   doc.setGState(new doc.GState({ opacity: 1 }));
 
-  // --- 4. Details Grid (3 Rows x 2 Cols) ---
-  let currentY = dividerY + 15;
-  const col1X = margin + 12;
-  const col2X = margin + (cardWidth / 2) + 10;
-  const rowSpacing = 16;
+  // Embed actual logo if provided
+  if (logoBase64) {
+    try {
+      const imgSize = logoSize * 1.4; // Slightly smaller than circle
+      doc.addImage(
+        logoBase64,
+        'PNG',
+        logoX - (imgSize / 2),
+        logoY - (imgSize / 2),
+        imgSize,
+        imgSize
+      );
+    } catch (error) {
+      // Fallback to "E" if image fails
+      doc.setFont('times', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
+      doc.text('E', logoX, logoY + 1, { align: 'center' });
+    }
+  } else {
+    // Fallback placeholder
+    doc.setFont('times', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
+    doc.text('E', logoX, logoY + 1, { align: 'center' });
+  }
 
-  // Helper to draw detail fields
-  const drawDetail = (label: string, value: string, x: number, y: number, isGold = false, isMono = false) => {
-    // Label (Icon placeholder + Text)
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7);
-    doc.setTextColor(colors.textGray[0], colors.textGray[1], colors.textGray[2]);
-    doc.text(label.toUpperCase(), x, y);
+  // Header Divider Line (border-b border-white/5)
+  const dividerY = headerY + 10;
+  doc.setDrawColor(255, 255, 255);
+  doc.setGState(new doc.GState({ opacity: 0.05 }));
+  doc.setLineWidth(0.2);
+  doc.line(margin + headerPadding, dividerY, margin + cardWidth - headerPadding, dividerY);
+  doc.setGState(new doc.GState({ opacity: 1 }));
 
-    // Value
-    if (isMono) doc.setFont('courier', 'bold');
-    else if (isGold) doc.setFont('times', 'bold');
-    else doc.setFont('helvetica', 'bold');
+  // --- 4. Details Grid (2 Columns x 3 Rows, gap-y-8 gap-x-8 = 32px ≈ 8.5mm) ---
+  const gridStartY = dividerY + 12; // padding: 32px from divider
+  const gridPadding = 8.5; // 32px
+  const col1X = margin + gridPadding;
+  const col2X = margin + (cardWidth / 2) + 2; // Split into 2 equal columns
+  const rowGap = 13; // 32px vertical gap between rows
 
-    doc.setFontSize(11);
-    if (isGold) doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
-    else doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]);
+  // Helper function to draw icons as vector graphics (matching lucide-react icons exactly)
+  const drawIcon = (iconType: string, x: number, y: number) => {
+    const iconSize = 3.5; // Even larger icon size in mm
+    doc.setDrawColor(colors.labelGray[0], colors.labelGray[1], colors.labelGray[2]);
+    doc.setGState(new doc.GState({ opacity: 0.7 })); // More visible (was 0.6)
+    doc.setLineWidth(0.35); // Much thicker lines for visibility
 
-    // Truncate if too long
-    let displayValue = value;
-    if (displayValue.length > 28) displayValue = displayValue.substring(0, 26) + '...';
-    
-    doc.text(displayValue, x, y + 5);
+    switch (iconType) {
+      case 'shield': // ShieldCheck icon
+        // Shield outline
+        doc.line(x + iconSize/2, y - iconSize*0.4, x + iconSize/2, y + iconSize*0.4);
+        doc.lines([[iconSize*0.3, iconSize*0.2], [0, iconSize*0.4], [-iconSize*0.3, iconSize*0.2]], x + iconSize/2, y - iconSize*0.4);
+        // Small checkmark inside
+        doc.line(x + iconSize*0.3, y, x + iconSize*0.45, y + iconSize*0.15);
+        doc.line(x + iconSize*0.45, y + iconSize*0.15, x + iconSize*0.7, y - iconSize*0.2);
+        break;
+
+      case 'user': // User icon
+        // Head (circle)
+        doc.circle(x + iconSize/2, y - iconSize*0.2, iconSize*0.25, 'S');
+        // Body (arc/curve)
+        doc.ellipse(x + iconSize/2, y + iconSize*0.3, iconSize*0.4, iconSize*0.3, 'S');
+        break;
+
+      case 'car': // Car icon
+        // Car body outline
+        doc.rect(x + iconSize*0.1, y, iconSize*0.8, iconSize*0.4, 'S');
+        // Wheels (small circles)
+        doc.circle(x + iconSize*0.25, y + iconSize*0.4, iconSize*0.15, 'S');
+        doc.circle(x + iconSize*0.75, y + iconSize*0.4, iconSize*0.15, 'S');
+        break;
+
+      case 'hash': // Hash icon
+        // Vertical lines
+        doc.line(x + iconSize*0.3, y - iconSize*0.3, x + iconSize*0.25, y + iconSize*0.5);
+        doc.line(x + iconSize*0.6, y - iconSize*0.3, x + iconSize*0.55, y + iconSize*0.5);
+        // Horizontal lines
+        doc.line(x + iconSize*0.1, y, x + iconSize*0.8, y);
+        doc.line(x + iconSize*0.15, y + iconSize*0.3, x + iconSize*0.85, y + iconSize*0.3);
+        break;
+
+      case 'calendar': // Calendar icon
+        // Calendar outline
+        doc.rect(x + iconSize*0.1, y - iconSize*0.1, iconSize*0.8, iconSize*0.7, 'S');
+        // Top binding
+        doc.line(x + iconSize*0.3, y - iconSize*0.1, x + iconSize*0.3, y - iconSize*0.3);
+        doc.line(x + iconSize*0.7, y - iconSize*0.1, x + iconSize*0.7, y - iconSize*0.3);
+        // Header line
+        doc.line(x + iconSize*0.1, y + iconSize*0.1, x + iconSize*0.9, y + iconSize*0.1);
+        break;
+    }
+
+    doc.setGState(new doc.GState({ opacity: 1 }));
   };
 
-  // Row 1
-  drawDetail('Warranty Type', warranty.warranty_type, col1X, currentY, true);
-  drawDetail('Registered To', warranty.customer_name, col2X, currentY);
+  // Helper function to draw detail field (matching WarrantyCard3D exactly)
+  const drawDetailField = (
+    label: string,
+    value: string,
+    x: number,
+    y: number,
+    iconType: string,
+    options: { gold?: boolean; mono?: boolean; semibold?: boolean } = {}
+  ) => {
+    // Draw icon (vector graphic)
+    drawIcon(iconType, x, y - 1.8);
 
-  // Row 2
-  currentY += rowSpacing;
-  drawDetail('Vehicle', `${warranty.vehicle_make} ${warranty.vehicle_model}`, col1X, currentY);
-  drawDetail('VIN Number', warranty.vin_number, col2X, currentY, false, true);
+    // Label text (10px uppercase tracking-widest semibold)
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(colors.labelGray[0], colors.labelGray[1], colors.labelGray[2]);
+    doc.setGState(new doc.GState({ opacity: 0.6 }));
+    doc.text(label.toUpperCase(), x + 5, y); // Increased spacing from 4 to 5
+    doc.setGState(new doc.GState({ opacity: 1 }));
 
-  // Row 3
-  currentY += rowSpacing;
-  drawDetail('Installed Date', formatDateToDDMMYYYY(installDateObj), col1X, currentY, false, true);
-  drawDetail('Expires On', formatDateToDDMMYYYY(expiryDateObj), col2X, currentY, false, true);
+    // Value (18px for most, 16px for VIN)
+    if (options.mono) {
+      doc.setFont('courier', 'normal');
+      doc.setFontSize(10); // 16px for VIN
+    } else if (options.gold) {
+      doc.setFont('times', 'bold');
+      doc.setFontSize(11.5); // 18px, bold for warranty type
+    } else {
+      doc.setFont('helvetica', options.semibold ? 'bold' : 'normal');
+      doc.setFontSize(11.5); // 18px
+    }
 
-  // --- 5. Status Bar (Footer) ---
-  const footerHeight = 14;
+    if (options.gold) {
+      doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
+    } else {
+      doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]);
+    }
+
+    // Truncate long values
+    let displayValue = value;
+    const maxLength = options.mono ? 20 : 25;
+    if (displayValue.length > maxLength) {
+      displayValue = displayValue.substring(0, maxLength - 3) + '...';
+    }
+
+    doc.text(displayValue, x, y + 5.5);
+  };
+
+  // Row 1: Warranty Type | Registered To
+  let currentRow = gridStartY;
+  drawDetailField('Warranty Type', warranty.warranty_type, col1X, currentRow, 'shield', { gold: true });
+  drawDetailField('Registered To', warranty.customer_name, col2X, currentRow, 'user', { semibold: true });
+
+  // Row 2: Vehicle | VIN Number
+  currentRow += rowGap;
+  drawDetailField(
+    'Vehicle',
+    `${warranty.vehicle_make} ${warranty.vehicle_model}`,
+    col1X,
+    currentRow,
+    'car',
+    { semibold: true }
+  );
+  drawDetailField('VIN Number', warranty.vin_number.toUpperCase(), col2X, currentRow, 'hash', { mono: true });
+
+  // Row 3: Installed Date | Expires On
+  currentRow += rowGap;
+  drawDetailField('Installed Date', formatDateToCardFormat(installDateObj), col1X, currentRow, 'calendar', { mono: true });
+  drawDetailField('Expires On', formatDateToCardFormat(expiryDateObj), col2X, currentRow, 'calendar', { mono: true });
+
+  // --- 5. Footer Status Bar (matching WarrantyCard3D exactly) ---
+  const footerHeight = 13; // py-5 ≈ 20px ≈ 5.3mm
   const footerY = cardY + cardHeight - footerHeight;
 
-  // Background Strip
+  // Footer Background (status color at 10% opacity)
   doc.setFillColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
   doc.setGState(new doc.GState({ opacity: 0.1 }));
-  doc.rect(margin + 0.5, footerY, cardWidth - 1, footerHeight - 0.5, 'F');
+  doc.rect(margin, footerY, cardWidth, footerHeight, 'F');
   doc.setGState(new doc.GState({ opacity: 1 }));
 
-  // Top Border for Footer
+  // Footer Top Border (border-t with status color at 20% opacity)
   doc.setDrawColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
-  doc.setGState(new doc.GState({ opacity: 0.3 }));
+  doc.setGState(new doc.GState({ opacity: 0.2 }));
+  doc.setLineWidth(0.3);
   doc.line(margin, footerY, margin + cardWidth, footerY);
   doc.setGState(new doc.GState({ opacity: 1 }));
 
-  // Status Text
+  // Left Side: Ping Dot + Status Text
+  const footerLeftX = margin + gridPadding;
+  const footerCenterY = footerY + (footerHeight / 2) + 1.5;
+
+  // Ping Dot (12px circle)
+  const pingX = footerLeftX + 1.5;
+  const pingY = footerCenterY - 0.5;
+  doc.setFillColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
+  doc.circle(pingX, pingY, 1.5, 'F');
+
+  // Status Text (14px bold, letter-spacing: 0.1em)
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
-  doc.setCharSpace(1);
-  doc.text(statusConfig.text, col1X, footerY + 9);
+  doc.setCharSpace(0.8);
+  doc.text(statusConfig.text, pingX + 4, footerCenterY);
   doc.setCharSpace(0);
 
-  // Status Dot (Right side)
-  const dotX = margin + cardWidth - 15;
-  const dotY = footerY + 7;
-  
-  doc.setFillColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
-  doc.circle(dotX, dotY, 1.5, 'F'); // Inner dot
-  
-  doc.setDrawColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
-  doc.setLineWidth(0.2);
-  doc.circle(dotX, dotY, 3, 'S');   // Outer ring
+  // Right Side: Status Icon Circle
+  const iconSize = 4; // 20px icon in a circular container
+  const iconX = margin + cardWidth - gridPadding - iconSize - 1;
+  const iconY = footerCenterY - 1;
 
-  // --- 6. Footer Metadata ---
+  // Icon circle background (bg-black/20)
+  doc.setFillColor(0, 0, 0);
+  doc.setGState(new doc.GState({ opacity: 0.2 }));
+  doc.circle(iconX, iconY, iconSize, 'F');
+  doc.setGState(new doc.GState({ opacity: 1 }));
+
+  // Icon circle border
+  doc.setDrawColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
+  doc.setGState(new doc.GState({ opacity: 0.2 }));
+  doc.setLineWidth(0.3);
+  doc.circle(iconX, iconY, iconSize, 'S');
+  doc.setGState(new doc.GState({ opacity: 1 }));
+
+  // Icon placeholder (simple checkmark/cross/clock representation)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.setTextColor(statusConfig.color[0], statusConfig.color[1], statusConfig.color[2]);
+  const iconChar = warranty.status === 'APPROVED' && !isExpired ? '✓' :
+                   warranty.status === 'REJECTED' ? '✗' :
+                   isExpired ? '!' : '⏱';
+  doc.text(iconChar, iconX, iconY + 1, { align: 'center' });
+
+  // --- 6. Page Footer (Optional metadata) ---
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8);
+  doc.setFontSize(7);
+  doc.setTextColor(100, 100, 100);
+  const pageFooterY = cardY + cardHeight + 12;
+  doc.text('Official Warranty Certificate | Exotic Cars', pageCenter, pageFooterY, { align: 'center' });
+  doc.setFontSize(6);
   doc.setTextColor(80, 80, 80);
-  const footerTextY = cardY + cardHeight + 15;
-  doc.text('This is an official document from Exotic Car Detailing Studio.', 105, footerTextY, { align: 'center' });
-  doc.text(`Generated on: ${new Date().toLocaleString()}`, 105, footerTextY + 5, { align: 'center' });
+  doc.text(`Generated: ${new Date().toLocaleDateString('en-GB')}`, pageCenter, pageFooterY + 4, { align: 'center' });
 
   return doc;
 }
 
 /**
- * Downloads a warranty PDF
+ * Downloads a warranty PDF with optional logo
  */
-export function downloadWarrantyPDF(warranty: Warranty, filename?: string): void {
-  const pdf = generateWarrantyPDF(warranty);
+export async function downloadWarrantyPDF(warranty: Warranty, logoBase64?: string, filename?: string): Promise<void> {
+  const pdf = await generateWarrantyPDF(warranty, logoBase64);
   const defaultFilename = `Warranty_${warranty.vin_number}_${warranty.id.substring(0, 8)}.pdf`;
   pdf.save(filename || defaultFilename);
 }
@@ -12049,9 +12346,29 @@ export function downloadWarrantyPDF(warranty: Warranty, filename?: string): void
 /**
  * Gets the PDF as a blob for uploading or displaying
  */
-export function getWarrantyPDFBlob(warranty: Warranty): Blob {
-  const pdf = generateWarrantyPDF(warranty);
+export async function getWarrantyPDFBlob(warranty: Warranty, logoBase64?: string): Promise<Blob> {
+  const pdf = await generateWarrantyPDF(warranty, logoBase64);
   return pdf.output('blob');
+}
+
+/**
+ * Helper function to load logo from public folder and convert to base64
+ */
+export async function loadLogoAsBase64(logoPath: string = '/logo.png'): Promise<string> {
+  try {
+    const response = await fetch(logoPath);
+    const blob = await response.blob();
+
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  } catch (error) {
+    console.error('Failed to load logo:', error);
+    return '';
+  }
 }
 ```
 
@@ -12525,8 +12842,8 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 ### src\pages\WarrantyPage.tsx
 
-**Lines:** 349
-**Size:** 16.56 KB
+**Lines:** 523
+**Size:** 25.98 KB
 
 ```typescript
 import React, { useState } from 'react';
@@ -12534,7 +12851,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import DOMPurify from 'dompurify';
-import { Loader2, Search, AlertCircle, FileText, Download } from 'lucide-react';
+import { Loader2, Search, AlertCircle, FileText, Download, User, Hash, Calendar, Car } from 'lucide-react';
 
 // Imports
 import SEO from '../../components/SEO';
@@ -12559,8 +12876,7 @@ const registerSchema = z.object({
   vehicleModel: z.string().min(1, "Model is required"),
   vehicleYear: z.number().min(1900).max(new Date().getFullYear() + 1),
   vinNumber: z.string()
-    .min(1, "VIN is required")
-    .regex(/^[A-HJ-NPR-Z0-9]+$/i, "Invalid VIN format - only alphanumeric characters (excluding I, O, Q) allowed"),
+    .min(1, "VIN is required"),
   warrantyType: z.string().min(1, "Select warranty type"),
   installationDate: z.string().min(1, "Date is required"),
 });
@@ -12751,23 +13067,38 @@ const WarrantyPage: React.FC = () => {
             <p className="text-gray-400">Manage your vehicle protection warranty</p>
           </div>
 
-          <div className="bg-zinc-900/50 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl overflow-hidden">
-            <div className="flex border-b border-brand-bronze/20">
+          <div className="bg-gradient-to-br from-zinc-900/80 via-black/60 to-zinc-900/80 backdrop-blur-2xl border border-brand-bronze/30 rounded-3xl overflow-hidden shadow-2xl shadow-brand-gold/5">
+            {/* Modern Tabs with Glass Effect */}
+            <div className="flex gap-2 p-2 bg-black/20">
               <button
                 onClick={() => setActiveTab('check')}
-                className={`flex-1 py-4 text-center font-bold transition-all ${activeTab === 'check' ? 'bg-brand-gold text-black' : 'text-gray-400 hover:text-white'}`}
+                className={`flex-1 py-4 px-6 text-center font-bold rounded-2xl transition-all duration-300 transform ${
+                  activeTab === 'check'
+                    ? 'bg-gradient-to-r from-brand-gold to-brand-bronze text-black shadow-lg shadow-brand-gold/30 scale-105'
+                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                }`}
               >
-                Check Status
+                <div className="flex items-center justify-center gap-2">
+                  <Search className="w-5 h-5" />
+                  <span>Check Status</span>
+                </div>
               </button>
               <button
                 onClick={() => setActiveTab('register')}
-                className={`flex-1 py-4 text-center font-bold transition-all ${activeTab === 'register' ? 'bg-brand-gold text-black' : 'text-gray-400 hover:text-white'}`}
+                className={`flex-1 py-4 px-6 text-center font-bold rounded-2xl transition-all duration-300 transform ${
+                  activeTab === 'register'
+                    ? 'bg-gradient-to-r from-brand-gold to-brand-bronze text-black shadow-lg shadow-brand-gold/30 scale-105'
+                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                }`}
               >
-                Register New
+                <div className="flex items-center justify-center gap-2">
+                  <ShieldCheckIcon className="w-5 h-5" />
+                  <span>Register New</span>
+                </div>
               </button>
             </div>
 
-            <div className="p-8">
+            <div className="p-8 md:p-10">
               {message && (
                 <div className={`p-4 rounded-lg mb-6 flex items-center gap-2 ${message.type === 'success' ? 'bg-green-500/10 text-green-500 border border-green-500/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'}`}>
                   {message.type === 'success' ? <CheckIcon className="w-5 h-5"/> : <AlertCircle className="w-5 h-5"/>}
@@ -12776,22 +13107,66 @@ const WarrantyPage: React.FC = () => {
               )}
 
               {activeTab === 'check' ? (
-                <div className="space-y-6">
-                  <form onSubmit={handleCheck(onCheck)} className="space-y-6">
+                <div className="space-y-8">
+                  <form onSubmit={handleCheck(onCheck)} className="space-y-8">
                     <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">VIN Number</label>
-                        <input {...regCheck('vin')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white focus:border-brand-gold focus:outline-none" placeholder="Enter VIN Number" />
-                        {checkErrors.vin && <p className="text-red-500 text-xs mt-1">{checkErrors.vin.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-brand-gold mb-3 flex items-center gap-2">
+                          <Hash className="w-4 h-4" />
+                          VIN Number
+                        </label>
+                        <div className="relative group">
+                          <input
+                            {...regCheck('vin')}
+                            className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm group-hover:border-brand-bronze/50"
+                            placeholder="Enter VIN Number"
+                          />
+                          <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-gold/5 to-brand-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                        </div>
+                        {checkErrors.vin && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {checkErrors.vin.message}
+                          </p>
+                        )}
                       </div>
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">Phone Number</label>
-                        <input {...regCheck('phone')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white focus:border-brand-gold focus:outline-none" placeholder="Registered phone" />
-                        {checkErrors.phone && <p className="text-red-500 text-xs mt-1">{checkErrors.phone.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-brand-gold mb-3 flex items-center gap-2">
+                          <User className="w-4 h-4" />
+                          Phone Number
+                        </label>
+                        <div className="relative group">
+                          <input
+                            {...regCheck('phone')}
+                            className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm group-hover:border-brand-bronze/50"
+                            placeholder="Registered phone"
+                          />
+                          <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-gold/5 to-brand-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+                        </div>
+                        {checkErrors.phone && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {checkErrors.phone.message}
+                          </p>
+                        )}
                       </div>
                     </div>
-                    <button type="submit" disabled={loading} className="w-full bg-brand-gold text-black font-bold py-3 rounded-lg hover:bg-brand-gold/80 transition-all flex justify-center items-center gap-2">
-                      {loading ? <Loader2 className="animate-spin w-5 h-5" /> : <><Search className="w-5 h-5"/> Check Status</>}
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full bg-gradient-to-r from-brand-gold to-brand-bronze text-black font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-brand-gold/30 transition-all duration-300 flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed transform hover:scale-[1.02]"
+                    >
+                      {loading ? (
+                        <>
+                          <Loader2 className="animate-spin w-5 h-5 text-black" />
+                          <span className="font-medium">Checking warranty...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Search className="w-5 h-5"/>
+                          <span>Check Status</span>
+                        </>
+                      )}
                     </button>
                   </form>
 
@@ -12802,70 +13177,186 @@ const WarrantyPage: React.FC = () => {
                   />
                 </div>
               ) : (
-                <form onSubmit={handleRegister(onRegister)} className="space-y-6">
-                  {/* Registration Form Fields */}
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm text-gray-400 mb-2">Full Name</label>
-                      <input {...regNew('customerName')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                      {regErrors.customerName && <p className="text-red-500 text-xs mt-1">{regErrors.customerName.message}</p>}
-                    </div>
-                    <div>
-                      <label className="block text-sm text-gray-400 mb-2">Email</label>
-                      <input {...regNew('customerEmail')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                      {regErrors.customerEmail && <p className="text-red-500 text-xs mt-1">{regErrors.customerEmail.message}</p>}
-                    </div>
-                    <div>
-                      <label className="block text-sm text-gray-400 mb-2">Phone</label>
-                      <input {...regNew('customerPhone')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                      {regErrors.customerPhone && <p className="text-red-500 text-xs mt-1">{regErrors.customerPhone.message}</p>}
-                    </div>
-                    <div>
-                      <label className="block text-sm text-gray-400 mb-2">Installation Date</label>
-                      <input type="date" {...regNew('installationDate')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                      {regErrors.installationDate && <p className="text-red-500 text-xs mt-1">{regErrors.installationDate.message}</p>}
-                    </div>
-                  </div>
-
-                  <div className="border-t border-brand-bronze/20 pt-6">
-                    <h3 className="text-brand-gold font-bold mb-4">Vehicle Details</h3>
+                <form onSubmit={handleRegister(onRegister)} className="space-y-8">
+                  {/* Customer Information Section */}
+                  <div>
+                    <h3 className="text-lg font-cinzel font-bold text-brand-gold mb-6 flex items-center gap-2">
+                      <User className="w-5 h-5" />
+                      Customer Information
+                    </h3>
                     <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">Make</label>
-                        <input {...regNew('vehicleMake')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                        {regErrors.vehicleMake && <p className="text-red-500 text-xs mt-1">{regErrors.vehicleMake.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Full Name</label>
+                        <input
+                          {...regNew('customerName')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="John Doe"
+                        />
+                        {regErrors.customerName && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.customerName.message}
+                          </p>
+                        )}
                       </div>
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">Model</label>
-                        <input {...regNew('vehicleModel')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                        {regErrors.vehicleModel && <p className="text-red-500 text-xs mt-1">{regErrors.vehicleModel.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Email Address</label>
+                        <input
+                          type="email"
+                          {...regNew('customerEmail')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="john@example.com"
+                        />
+                        {regErrors.customerEmail && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.customerEmail.message}
+                          </p>
+                        )}
                       </div>
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">Year</label>
-                        <input type="number" {...regNew('vehicleYear', { valueAsNumber: true })} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                        {regErrors.vehicleYear && <p className="text-red-500 text-xs mt-1">{regErrors.vehicleYear.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Phone Number</label>
+                        <input
+                          type="tel"
+                          {...regNew('customerPhone')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="+1 (555) 000-0000"
+                        />
+                        {regErrors.customerPhone && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.customerPhone.message}
+                          </p>
+                        )}
                       </div>
-                      <div>
-                        <label className="block text-sm text-gray-400 mb-2">VIN</label>
-                        <input {...regNew('vinNumber')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white" />
-                        {regErrors.vinNumber && <p className="text-red-500 text-xs mt-1">{regErrors.vinNumber.message}</p>}
-                      </div>
-                      <div className="md:col-span-2">
-                        <label className="block text-sm text-gray-400 mb-2">Warranty Product</label>
-                        <select {...regNew('warrantyType')} className="w-full px-4 py-3 bg-black border border-brand-bronze/30 rounded-lg text-white">
-                          <option value="">Select Protection Package</option>
-                          <option value="PPF - 3-Year Standard">PPF - 3-Year Standard</option>
-                          <option value="PPF - 5-Year Premium">PPF - 5-Year Premium</option>
-                          <option value="Ceramic - 3-Year">Ceramic - 3-Year</option>
-                          <option value="Ceramic - 5-Year">Ceramic - 5-Year</option>
-                        </select>
-                        {regErrors.warrantyType && <p className="text-red-500 text-xs mt-1">{regErrors.warrantyType.message}</p>}
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400 flex items-center gap-2">
+                          <Calendar className="w-4 h-4" />
+                          Installation Date
+                        </label>
+                        <input
+                          type="date"
+                          {...regNew('installationDate')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50 [color-scheme:dark]"
+                          style={{
+                            colorScheme: 'dark'
+                          }}
+                        />
+                        {regErrors.installationDate && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.installationDate.message}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
 
-                  <button type="submit" disabled={loading} className="w-full bg-brand-gold text-black font-bold py-4 rounded-lg hover:bg-brand-gold/80 transition-all flex justify-center items-center gap-2 mt-6">
-                    {loading ? <Loader2 className="animate-spin w-5 h-5" /> : <><ShieldCheckIcon className="w-5 h-5"/> Submit Registration</>}
+                  {/* Vehicle Details Section */}
+                  <div className="border-t border-brand-bronze/20 pt-8">
+                    <h3 className="text-lg font-cinzel font-bold text-brand-gold mb-6 flex items-center gap-2">
+                      <Car className="w-5 h-5" />
+                      Vehicle Details
+                    </h3>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Make</label>
+                        <input
+                          {...regNew('vehicleMake')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="e.g., Ferrari, Lamborghini"
+                        />
+                        {regErrors.vehicleMake && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.vehicleMake.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Model</label>
+                        <input
+                          {...regNew('vehicleModel')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="e.g., 488 GTB, Aventador"
+                        />
+                        {regErrors.vehicleModel && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.vehicleModel.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Year</label>
+                        <input
+                          type="number"
+                          {...regNew('vehicleYear', { valueAsNumber: true })}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="2024"
+                        />
+                        {regErrors.vehicleYear && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.vehicleYear.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400 flex items-center gap-2">
+                          <Hash className="w-4 h-4" />
+                          VIN Number
+                        </label>
+                        <input
+                          {...regNew('vinNumber')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 font-mono focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
+                          placeholder="17-character VIN"
+                        />
+                        {regErrors.vinNumber && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.vinNumber.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="md:col-span-2 space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Warranty Protection Package</label>
+                        <select
+                          {...regNew('warrantyType')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50 cursor-pointer"
+                        >
+                          <option value="" className="bg-black">Select Protection Package</option>
+                          <option value="PPF - 3-Year Standard" className="bg-black">PPF - 3-Year Standard</option>
+                          <option value="PPF - 5-Year Premium" className="bg-black">PPF - 5-Year Premium</option>
+                          <option value="Ceramic - 3-Year" className="bg-black">Ceramic - 3-Year</option>
+                          <option value="Ceramic - 5-Year" className="bg-black">Ceramic - 5-Year</option>
+                        </select>
+                        {regErrors.warrantyType && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.warrantyType.message}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full bg-gradient-to-r from-brand-gold to-brand-bronze text-black font-bold py-4 rounded-xl hover:shadow-lg hover:shadow-brand-gold/30 transition-all duration-300 flex justify-center items-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed transform hover:scale-[1.02]"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="animate-spin w-5 h-5 text-black" />
+                        <span className="font-medium">Submitting registration...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheckIcon className="w-5 h-5"/>
+                        <span>Submit Registration</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}
