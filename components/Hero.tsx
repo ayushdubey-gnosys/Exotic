@@ -111,7 +111,7 @@ const Hero: React.FC = () => {
           <div className="max-w-7xl mx-auto mb-20">
             <div className="lg:w-1/2">
               <div className="inline-block px-5 py-1.5 bg-gradient-to-r from-brand-bronze/20 to-brand-bronze/10 backdrop-blur-xl border border-brand-bronze/30 rounded-full mb-6 animate-slide-down delay-200">
-                <span className="text-brand-gold font-bold text-xs tracking-wider"> TRUSTED BY 2.5M+ CAR OWNERS</span>
+                <span className="text-brand-gold font-bold text-xs tracking-wider"> TRUSTED BY 1,00,000+ CAR OWNERS</span>
               </div>
 
               <h1 className="font-cinzel font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-5 text-left">
@@ -128,9 +128,9 @@ const Hero: React.FC = () => {
 
               <p className="mt-4 text-base md:text-lg lg:text-xl text-gray-300 leading-relaxed animate-fade-in delay-600 text-left">
                 Experience world-class car care with{' '}
-                <span className="font-bold text-brand-gold">125+ locations</span>{' '}
+                <span className="font-bold text-brand-gold">7+ studios</span>{' '}
                 across{' '}
-                <span className="font-bold text-brand-gold">75+ cities</span>
+                <span className="font-bold text-brand-gold">Gujarat</span>
               </p>
 
               <div className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 md:gap-4 animate-slide-up delay-700">
@@ -156,9 +156,9 @@ const Hero: React.FC = () => {
 
               <div className="mt-8 md:mt-12 grid grid-cols-3 gap-2 sm:gap-4">
                 {[
-                  { number: '2.5M+', label: 'Happy Customers', delay: 'delay-200' },
-                  { number: '125+', label: 'Studios', delay: 'delay-300' },
-                  { number: '75+', label: 'Cities', delay: 'delay-400' },
+                  { number: '1,00,000+', label: 'Happy Customers', delay: 'delay-200' },
+                  { number: '7+', label: 'Studios', delay: 'delay-300' },
+                  { number: 'Gujarat', label: 'Across', delay: 'delay-400' },
                 ].map((stat) => (
                   <div
                     key={stat.label}
