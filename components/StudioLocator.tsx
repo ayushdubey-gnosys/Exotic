@@ -6,14 +6,30 @@ const StudioLocator: React.FC = () => {
 
   const studios = [
     {
-      city: 'Ahmedabad (Bopal)',
+      city: 'Bopal (Headquarter)',
       address: 'Exotic Car Detailing Studio, near Bopal, opposite Kia Showroom, Jaldhara1, Bopal, Ahmedabad, Gujarat 380058',
-      phone: '+91 91049 10050'
+      phone: '+91 74350 10050'
     },
-    { city: 'Mumbai', address: '123 Marine Drive, Mumbai 400001', phone: '+91 85111 96964' },
-    { city: 'Delhi', address: '456 Connaught Place, Delhi 110001', phone: '+91 85111 96964' },
-    { city: 'Bangalore', address: '789 MG Road, Bangalore 560001', phone: '+91 85111 96964' },
-    { city: 'Pune', address: '321 FC Road, Pune 411004', phone: '+91 85111 96964' },
+    {
+      city: 'Gandhinagar',
+      address: 'Exotic Car Detailing Studio, shivashakti nagar, 62, Sarkhej - Gandhinagar Hwy, nr. Audi showroom, Vishwas City 1, Sola, Ahmedabad, Gujarat 380060',
+      phone: '+91 74350 10050'
+    },
+    {
+      city: 'Baroda',
+      address: 'Baroda, Gujarat',
+      phone: '+91 74350 10050'
+    },
+    {
+      city: 'Mithakali',
+      address: 'Mithakali, Ahmedabad, Gujarat',
+      phone: '+91 74350 10050'
+    },
+    {
+      city: 'Kargil',
+      address: 'Kargil, Ahmedabad, Gujarat',
+      phone: '+91 74350 10050'
+    },
   ];
 
   // Filter studios based on search query
@@ -42,7 +58,7 @@ const StudioLocator: React.FC = () => {
             Find Your Nearest Studio
           </h2>
           <p className="text-xl text-brand-light-gray max-w-2xl mx-auto">
-            125+ Studios across 75+ cities nationwide
+            7+ Studios across Gujarat
           </p>
         </div>
 

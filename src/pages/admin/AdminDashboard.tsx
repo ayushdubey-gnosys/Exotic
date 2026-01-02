@@ -3,7 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { useLocation } from 'react-router-dom';
 import { Check, X, FileText, Clock, CheckCircle, Shield } from 'lucide-react';
-import { downloadWarrantyPDF } from '../../lib/pdf-generator';
+import { downloadWarrantyPDF, loadLogoAsBase64 } from '../../lib/pdf-generator';
 import AdminLayout from '../../layouts/AdminLayout';
 import ConfirmationModal from '../../components/admin/ConfirmationModal';
 
@@ -102,8 +102,17 @@ const AdminDashboard: React.FC = () => {
     closeConfirmation();
   };
 
-  const exportPDF = (warranty: any) => {
-    downloadWarrantyPDF(warranty);
+  const exportPDF = async (warranty: any) => {
+    try {
+      // Load logo as base64 (using PNG for jsPDF compatibility)
+      const logoBase64 = await loadLogoAsBase64('/logo.png');
+      // Generate and download PDF with logo
+      await downloadWarrantyPDF(warranty, logoBase64);
+    } catch (error) {
+      console.error('Failed to export PDF:', error);
+      // Fallback: generate PDF without logo
+      await downloadWarrantyPDF(warranty);
+    }
   };
 
   const showStats = ['/admin', '/admin/dashboard'].includes(location.pathname);

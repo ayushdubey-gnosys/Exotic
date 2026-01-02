@@ -41,7 +41,7 @@ const useCountUp = (end: number, duration = 2000) => {
 
 const About: React.FC = () => {
   const studiosCount = useCountUp(7);
-  const carsCount = useCountUp(10);
+  const carsCount = useCountUp(100000);
 
   return (
     <section id="about" className="py-20 sm:py-24 lg:py-32 relative overflow-hidden">
@@ -72,9 +72,9 @@ const About: React.FC = () => {
                     </div>
                     <div className="p-6 bg-gradient-to-br from-brand-bronze/10 to-transparent border border-brand-bronze/20 rounded-2xl backdrop-blur-xl transition-all duration-300 hover:border-brand-bronze/50 hover:transform hover:scale-105">
                         <p ref={carsCount.ref} className="text-6xl font-cinzel font-bold text-brand-gold">
-                            {carsCount.count} Lakh+
+                            {carsCount.count.toLocaleString('en-IN')}+
                         </p>
-                        <p className="text-xl text-white mt-2">Cars Detailed</p>
+                        <p className="text-xl text-white mt-2">Happy Customers</p>
                     </div>
                 </div>
                 <div className="space-y-6">

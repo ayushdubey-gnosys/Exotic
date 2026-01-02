@@ -36,6 +36,9 @@ const Contact: React.FC = () => {
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: {
+      phone: '+91 '
+    }
   });
 
   const onSubmit = async (data: ContactFormData) => {
@@ -67,7 +70,7 @@ const Contact: React.FC = () => {
       }
 
       setSubmitStatus('success');
-      reset();
+      reset({ phone: '+91 ' });
       setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch (error) {
       setSubmitStatus('error');
@@ -101,10 +104,7 @@ const Contact: React.FC = () => {
                 <div>
                   <h3 className="text-xl font-bold text-white mb-2">Phone</h3>
                   <p className="text-brand-light-gray">
-                    <a href="tel:+919104910050" className="hover:text-brand-gold transition-colors">+91 91049 10050</a>
-                  </p>
-                  <p className="text-brand-light-gray">
-                    <a href="tel:+918511196964" className="hover:text-brand-gold transition-colors">+91 85111 96964</a>
+                    <a href="tel:+917435010050" className="hover:text-brand-gold transition-colors">+91 74350 10050</a>
                   </p>
                 </div>
               </div>

@@ -9,12 +9,11 @@ const GrapheneCoatingPage: React.FC = () => {
     <>
       <SEO
         title="Graphene Coating Service"
-        description="Next-generation graphene coating with superior heat resistance and 7-10 years durability. Enhanced hydrophobic properties, anti-static, and better flexibility than ceramic coating. Premium graphene coating packages from ₹35,999."
+        description="Next-generation graphene coating with superior heat resistance and 7-10 years durability. Enhanced hydrophobic properties, anti-static, and better flexibility than ceramic coating."
         keywords="graphene coating, graphene car coating, heat resistant coating, advanced coating technology, graphene vs ceramic, car coating Ahmedabad, nano graphene"
         url="https://exoticcarstudio.com/services/graphene-coating"
         type="product"
         product={{
-          price: "35999",
           currency: "INR",
           availability: "in_stock"
         }}
@@ -180,7 +179,6 @@ const GrapheneCoatingPage: React.FC = () => {
               {
                 name: 'Premium',
                 duration: '5 Years',
-                price: '₹35,999',
                 features: [
                   'Single layer graphene coating',
                   'Complete paint correction',
@@ -193,7 +191,6 @@ const GrapheneCoatingPage: React.FC = () => {
               {
                 name: 'Elite',
                 duration: '7 Years',
-                price: '₹52,999',
                 features: [
                   'Multi-layer graphene coating',
                   'Advanced paint correction',
@@ -208,7 +205,6 @@ const GrapheneCoatingPage: React.FC = () => {
               {
                 name: 'Ultimate',
                 duration: '10 Years',
-                price: '₹75,999',
                 features: [
                   'Premium multi-layer graphene',
                   'Complete restoration',
@@ -239,8 +235,6 @@ const GrapheneCoatingPage: React.FC = () => {
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
                   <p className="text-brand-bronze text-sm mb-4">{plan.duration} Protection</p>
-                  <div className="text-4xl font-bold text-brand-gold mb-2">{plan.price}</div>
-                  <p className="text-sm text-gray-400">Starting price</p>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, idx) => (

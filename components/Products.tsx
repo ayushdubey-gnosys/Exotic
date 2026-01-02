@@ -1,6 +1,54 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+const coatingProducts = [
+    {
+        name: "Ceramic Coating",
+        description: "Advanced 9H hardness ceramic protection with hydrophobic properties for long-lasting shine and superior paint protection",
+        features: ["9H Hardness", "Hydrophobic Effect", "UV Protection", "3-7 Years Durability"],
+        image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80",
+        category: "Protection Coating"
+    },
+    {
+        name: "Graphene Coating",
+        description: "Next-generation graphene-infused coating offering superior heat dissipation, enhanced gloss, and unmatched durability",
+        features: ["Enhanced Gloss", "Heat Resistance", "Self-Healing Properties", "5-10 Years Protection"],
+        image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80",
+        category: "Protection Coating"
+    },
+    {
+        name: "Satin Coating",
+        description: "Premium satin finish coating that provides a unique matte appearance while offering excellent protection",
+        features: ["Matte Finish", "Stain Resistant", "Easy Maintenance", "Premium Aesthetics"],
+        image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80",
+        category: "Protection Coating"
+    },
+    {
+        name: "Exo-Armor",
+        description: "Ultimate multi-layer protection system combining ceramic and polymer technology for maximum paint preservation",
+        features: ["Multi-Layer Protection", "Extreme Durability", "Chemical Resistance", "Showroom Finish"],
+        image: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80",
+        category: "Protection Coating"
+    }
+];
+
+const ppfBrands = [
+    {
+        name: "Painteye PPF",
+        description: "Premium Paint Protection Film with self-healing technology and superior clarity",
+        logo: "/painteyeblacklogo.png",
+        website: "https://www.painteye.com",
+        features: ["Self-Healing", "Crystal Clear", "Stain Resistant", "10 Years Warranty"]
+    },
+    {
+        name: "Xpel PPF",
+        description: "Industry-leading paint protection film trusted by automotive enthusiasts worldwide",
+        logo: "/xpel.svg",
+        website: "https://www.xpel.com",
+        features: ["Ultimate Protection", "Advanced Technology", "Guaranteed Quality", "Lifetime Warranty"]
+    }
+];
+
 const carouselProducts = [
     {
         name: "Exotic Perfume Collection",
@@ -32,15 +80,6 @@ const audioUpgrades = [
     { name: "Sound Magus", description: "High-fidelity audio solutions", category: "Audio Upgrades" },
     { name: "Groundzero", description: "Competition-grade audio systems", category: "Audio Upgrades" },
     { name: "Recoil", description: "Premium audio cables and accessories", category: "Audio Upgrades" }
-];
-
-const utilityProducts = [
-    {
-        name: "Utility Solutions",
-        description: "Comprehensive utility upgrades for enhanced functionality",
-        features: ["Custom installations", "Premium components", "Expert integration"],
-        category: "Utility"
-    }
 ];
 
 const interiorProducts = [
@@ -166,6 +205,132 @@ const Products: React.FC = () => {
                     <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
                         Premium car care products designed for enthusiasts who demand showroom results
                     </p>
+                </div>
+
+                {/* Car Detailing Products - Protection Coatings */}
+                <div className="mb-24">
+                    <h3 className="text-2xl sm:text-3xl font-cinzel font-bold text-brand-gold mb-4 text-center">
+                        Car Detailing Products
+                    </h3>
+                    <p className="text-gray-400 text-center mb-8 max-w-2xl mx-auto">
+                        Premium protection coatings for superior paint preservation and enhancement
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        {coatingProducts.map((product, index) => (
+                            <div
+                                key={index}
+                                className="group relative bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl overflow-hidden hover:border-brand-gold/50 transition-all duration-500 hover:transform hover:scale-105"
+                            >
+                                {/* Product Image */}
+                                <div className="relative h-64 overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-950">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-brand-gold/20 to-brand-bronze/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <img
+                                        src={product.image}
+                                        alt={product.name}
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 relative z-10"
+                                    />
+                                    <div className="absolute top-4 right-4 z-20">
+                                        <span className="px-3 py-1 bg-brand-gold/90 backdrop-blur-sm text-black text-xs font-bold rounded-full">
+                                            {product.category}
+                                        </span>
+                                    </div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                </div>
+
+                                {/* Product Info */}
+                                <div className="p-6">
+                                    <h4 className="text-xl font-cinzel font-bold text-white mb-2 group-hover:text-brand-gold transition-colors">
+                                        {product.name}
+                                    </h4>
+                                    <p className="text-gray-400 text-sm mb-4">
+                                        {product.description}
+                                    </p>
+
+                                    {/* Features */}
+                                    <div className="space-y-2">
+                                        {product.features.map((feature, idx) => (
+                                            <div key={idx} className="flex items-center gap-2">
+                                                <svg className="w-4 h-4 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                                </svg>
+                                                <span className="text-sm text-gray-300">{feature}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Hover Effect Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-brand-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Paint Protection Film (PPF) Section */}
+                <div className="mb-24">
+                    <h3 className="text-2xl sm:text-3xl font-cinzel font-bold text-brand-gold mb-4 text-center">
+                        Paint Protection Film (PPF)
+                    </h3>
+                    <p className="text-gray-400 text-center mb-8 max-w-2xl mx-auto">
+                        Premium paint protection films from world-renowned brands for ultimate vehicle protection
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        {ppfBrands.map((brand, index) => (
+                            <div
+                                key={index}
+                                className="group relative bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl overflow-hidden hover:border-brand-gold/50 transition-all duration-500 hover:transform hover:scale-105"
+                            >
+                                {/* Brand Logo Section */}
+                                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-white to-gray-100 flex items-center justify-center p-8">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-brand-gold/10 to-brand-bronze/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <img
+                                        src={brand.logo}
+                                        alt={brand.name}
+                                        className="max-h-32 max-w-full object-contain transition-transform duration-500 group-hover:scale-110 relative z-10"
+                                    />
+                                </div>
+
+                                {/* Brand Info */}
+                                <div className="p-6">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <h4 className="text-xl font-cinzel font-bold text-white group-hover:text-brand-gold transition-colors">
+                                            {brand.name}
+                                        </h4>
+                                        <a
+                                            href={brand.website}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-brand-bronze hover:text-brand-gold transition-colors"
+                                        >
+                                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                    <p className="text-gray-400 text-sm mb-4">
+                                        {brand.description}
+                                    </p>
+
+                                    {/* Features */}
+                                    <div className="space-y-2">
+                                        {brand.features.map((feature, idx) => (
+                                            <div key={idx} className="flex items-center gap-2">
+                                                <svg className="w-4 h-4 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                                </svg>
+                                                <span className="text-sm text-gray-300">{feature}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Hover Effect Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-brand-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
                 {/* Car Perfumes & Air Fresheners Carousel */}
@@ -336,45 +501,6 @@ const Products: React.FC = () => {
                                     </p>
                                 </div>
                                 <div className="absolute inset-0 bg-gradient-to-t from-brand-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-xl"></div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Utility Solutions Section */}
-                <div className="mt-24">
-                    <h3 className="text-2xl sm:text-3xl font-cinzel font-bold text-brand-gold mb-8 text-center">
-                        Utility Solutions
-                    </h3>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {utilityProducts.map((product, index) => (
-                            <div
-                                key={index}
-                                className="group relative bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl p-8 hover:border-brand-gold/50 transition-all duration-500 hover:transform hover:scale-105"
-                            >
-                                <div className="absolute top-4 right-4">
-                                    <span className="px-3 py-1 bg-brand-gold/90 backdrop-blur-sm text-black text-xs font-bold rounded-full">
-                                        {product.category}
-                                    </span>
-                                </div>
-                                <h4 className="text-xl font-cinzel font-bold text-white mb-3 group-hover:text-brand-gold transition-colors">
-                                    {product.name}
-                                </h4>
-                                <p className="text-gray-400 text-sm mb-4">
-                                    {product.description}
-                                </p>
-                                <div className="space-y-2">
-                                    {product.features.map((feature, idx) => (
-                                        <div key={idx} className="flex items-center gap-2">
-                                            <svg className="w-4 h-4 text-brand-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                                            </svg>
-                                            <span className="text-sm text-gray-300">{feature}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-brand-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"></div>
                             </div>
                         ))}
                     </div>

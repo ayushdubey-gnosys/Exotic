@@ -9,12 +9,11 @@ const InteriorProtectionPage: React.FC = () => {
     <>
       <SEO
         title="Interior Protection Service"
-        description="Comprehensive interior cleaning and protection including leather care, fabric protection, steam cleaning, and odor removal. Professional interior detailing with Scotchgard treatment. Packages starting from ₹3,999."
+        description="Comprehensive interior cleaning and protection including leather care, fabric protection, steam cleaning, and odor removal. Professional interior detailing with Scotchgard treatment."
         keywords="interior protection, car interior cleaning, leather conditioning, fabric protection, Scotchgard, interior detailing, odor removal, steam cleaning, car interior care"
         url="https://exoticcarstudio.com/services/interior-protection"
         type="product"
         product={{
-          price: "3999",
           currency: "INR",
           availability: "in_stock"
         }}
@@ -154,7 +153,6 @@ const InteriorProtectionPage: React.FC = () => {
               {
                 name: 'Basic Clean',
                 duration: '2 Hours',
-                price: '₹3,999',
                 features: [
                   'Vacuuming',
                   'Dashboard cleaning',
@@ -166,7 +164,6 @@ const InteriorProtectionPage: React.FC = () => {
               {
                 name: 'Premium Care',
                 duration: '4 Hours',
-                price: '₹8,999',
                 features: [
                   'Deep vacuuming',
                   'Steam cleaning',
@@ -181,7 +178,6 @@ const InteriorProtectionPage: React.FC = () => {
               {
                 name: 'Ultimate Protection',
                 duration: '6 Hours',
-                price: '₹15,999',
                 features: [
                   'Complete deep cleaning',
                   'Premium leather treatment',
@@ -212,8 +208,6 @@ const InteriorProtectionPage: React.FC = () => {
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
                   <p className="text-brand-bronze text-sm mb-4">{plan.duration}</p>
-                  <div className="text-4xl font-bold text-brand-gold mb-2">{plan.price}</div>
-                  <p className="text-sm text-gray-400">Starting price</p>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, idx) => (

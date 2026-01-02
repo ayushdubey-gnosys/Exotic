@@ -7,7 +7,7 @@ const VideoSection: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto mb-12">
           <h2 className="text-4xl sm:text-5xl font-cinzel font-bold text-white tracking-tight">
-            18+ Years of Amazing Detailing
+            7+ Years of Amazing Detailing Experience
           </h2>
           <p className="mt-4 text-brand-light-gray">
             We believe in a science-based approach to auto detailing. All our detailers are meticulously trained at the academy on the science and art of car detailing to provide the most expert Car Paint Protection in India. We take great pride in saying we are driven by value. Great services at fair prices.

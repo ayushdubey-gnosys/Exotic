@@ -50,6 +50,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ preselectedService, onSuccess
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       service: preselectedService || '',
+      phone: '+91 '
     },
   });
 
@@ -86,7 +87,7 @@ const BookingForm: React.FC<BookingFormProps> = ({ preselectedService, onSuccess
       }
 
       setSubmitStatus('success');
-      reset();
+      reset({ service: preselectedService || '', phone: '+91 ' });
       setTimeout(() => {
         if (onSuccess) onSuccess();
       }, 2000);

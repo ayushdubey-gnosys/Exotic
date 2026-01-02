@@ -12,7 +12,7 @@ const HomePage: React.FC = () => {
     <>
       <SEO
         title="Premium Car Detailing Services in Ahmedabad"
-        description="Exotic Car Detailing Studio offers premium ceramic coating, paint protection film (PPF), graphene coating, and luxury car detailing services in Ahmedabad, Gujarat. 125+ Studios across India."
+        description="Exotic Car Detailing Studio offers premium ceramic coating, paint protection film (PPF), graphene coating, and luxury car detailing services in Ahmedabad, Gujarat. 7+ Studios across Gujarat."
         keywords="car detailing Ahmedabad, ceramic coating Gujarat, PPF India, exotic car care, luxury car detailing, paint protection, graphene coating, premium detailing Bopal"
         url="https://exoticcarstudio.com"
       />

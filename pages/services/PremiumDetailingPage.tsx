@@ -9,12 +9,11 @@ const PremiumDetailingPage: React.FC = () => {
     <>
       <SEO
         title="Premium Car Detailing"
-        description="Complete interior and exterior car detailing for showroom-quality finish. Professional paint correction, deep cleaning, leather care, and wax protection. Premium detailing packages from ₹2,999. Best car detailing Ahmedabad."
+        description="Complete interior and exterior car detailing for showroom-quality finish. Professional paint correction, deep cleaning, leather care, and wax protection. Best car detailing Ahmedabad."
         keywords="car detailing, premium detailing, paint correction, interior detailing, exterior detailing, auto detailing, car polishing, professional detailing Ahmedabad"
         url="https://exoticcarstudio.com/services/premium-detailing"
         type="product"
         product={{
-          price: "2999",
           currency: "INR",
           availability: "in_stock"
         }}
@@ -145,7 +144,6 @@ const PremiumDetailingPage: React.FC = () => {
               {
                 name: 'Express Detail',
                 duration: '2-3 Hours',
-                price: '₹2,999',
                 features: [
                   'Exterior hand wash',
                   'Wheel cleaning',
@@ -158,7 +156,6 @@ const PremiumDetailingPage: React.FC = () => {
               {
                 name: 'Premium Detail',
                 duration: '5-6 Hours',
-                price: '₹8,999',
                 features: [
                   'Complete exterior detailing',
                   'Single-stage paint correction',
@@ -173,7 +170,6 @@ const PremiumDetailingPage: React.FC = () => {
               {
                 name: 'Ultimate Detail',
                 duration: '8-10 Hours',
-                price: '₹15,999',
                 features: [
                   'Full exterior restoration',
                   'Multi-stage paint correction',
@@ -203,8 +199,6 @@ const PremiumDetailingPage: React.FC = () => {
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{pkg.name}</h3>
                   <p className="text-brand-bronze text-sm mb-4">{pkg.duration}</p>
-                  <div className="text-4xl font-bold text-brand-gold mb-2">{pkg.price}</div>
-                  <p className="text-sm text-gray-400">Starting price</p>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {pkg.features.map((feature, idx) => (

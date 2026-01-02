@@ -400,7 +400,7 @@ export async function getWarrantyPDFBlob(warranty: Warranty, logoBase64?: string
 /**
  * Helper function to load logo from public folder and convert to base64
  */
-export async function loadLogoAsBase64(logoPath: string = '/logo.png'): Promise<string> {
+export async function loadLogoAsBase64(logoPath: string = '/logo.svg'): Promise<string> {
   try {
     const response = await fetch(logoPath);
     const blob = await response.blob();

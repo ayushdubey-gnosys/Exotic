@@ -19,7 +19,6 @@ import ProductsPage from './pages/ProductsPage';
 import ServicesPage from './pages/ServicesPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
-import FranchisePage from './pages/FranchisePage';
 import CeramicCoatingPage from './pages/services/CeramicCoatingPage';
 import PPFPage from './pages/services/PPFPage';
 import PremiumDetailingPage from './pages/services/PremiumDetailingPage';
@@ -72,7 +71,6 @@ const App: React.FC = () => {
               {/* General Routes */}
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/franchise" element={<FranchisePage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/warranty" element={<WarrantyPage />} />

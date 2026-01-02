@@ -57,36 +57,25 @@ const WarrantyPage: React.FC = () => {
   const handleDownloadPDF = async (warrantyId: string) => {
     setPdfLoading(true);
     try {
-      // 1. Fetch logo
-      const logoResponse = await fetch('/logo.png');
-      const blob = await logoResponse.blob();
-      
-      const reader = new FileReader();
-      reader.readAsDataURL(blob);
-      
-      reader.onloadend = async () => {
-        const logoBase64 = reader.result as string;
-  
-        // 2. Call the Serverless API
-        const response = await fetch('/api/generate-pdf', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ warrantyId, logoBase64 }),
-        });
-  
-        if (!response.ok) throw new Error('Failed to generate PDF');
-  
-        // 3. Handle Blob download
-        const pdfBlob = await response.blob();
-        const url = window.URL.createObjectURL(pdfBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `Warranty-${warrantyResult.vin_number}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        setPdfLoading(false);
-      };
+      // Call the Serverless API (logo is now handled server-side)
+      const response = await fetch('/api/generate-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ warrantyId }),
+      });
+
+      if (!response.ok) throw new Error('Failed to generate PDF');
+
+      // Handle Blob download
+      const pdfBlob = await response.blob();
+      const url = window.URL.createObjectURL(pdfBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Warranty-${warrantyResult.vin_number}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      setPdfLoading(false);
     } catch (error) {
       console.error(error);
       setMessage({ type: 'error', text: 'Could not generate PDF certificate. Please try again.' });
@@ -165,8 +154,9 @@ const WarrantyPage: React.FC = () => {
       }
 
       // Calculate warranty years based on type
-      const years = data.warrantyType.includes('5-Year') ? 5 :
-                    data.warrantyType.includes('3-Year') ? 3 : 2;
+      const years = data.warrantyType.includes('5 YEARS') ? 5 :
+                    data.warrantyType.includes('3 YEARS') ? 3 :
+                    data.warrantyType.includes('1 YEAR') ? 1 : 1;
 
       // Insert Warranty
       const { data: newWarranty, error } = await supabase.from('warranties').insert({
@@ -265,13 +255,12 @@ const WarrantyPage: React.FC = () => {
                       <div className="space-y-2">
                         <label className="block text-sm font-medium text-brand-gold mb-3 flex items-center gap-2">
                           <Hash className="w-4 h-4" />
-                          VIN Number
+                          VIN Number/Car Number
                         </label>
                         <div className="relative group">
                           <input
                             {...regCheck('vin')}
                             className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm group-hover:border-brand-bronze/50"
-                            placeholder="Enter VIN Number"
                           />
                           <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-gold/5 to-brand-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                         </div>
@@ -291,7 +280,6 @@ const WarrantyPage: React.FC = () => {
                           <input
                             {...regCheck('phone')}
                             className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm group-hover:border-brand-bronze/50"
-                            placeholder="Registered phone"
                           />
                           <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand-gold/5 to-brand-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                         </div>
@@ -342,7 +330,6 @@ const WarrantyPage: React.FC = () => {
                         <input
                           {...regNew('customerName')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="John Doe"
                         />
                         {regErrors.customerName && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -357,7 +344,6 @@ const WarrantyPage: React.FC = () => {
                           type="email"
                           {...regNew('customerEmail')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="john@example.com"
                         />
                         {regErrors.customerEmail && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -372,7 +358,6 @@ const WarrantyPage: React.FC = () => {
                           type="tel"
                           {...regNew('customerPhone')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="+1 (555) 000-0000"
                         />
                         {regErrors.customerPhone && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -416,7 +401,6 @@ const WarrantyPage: React.FC = () => {
                         <input
                           {...regNew('vehicleMake')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="e.g., Ferrari, Lamborghini"
                         />
                         {regErrors.vehicleMake && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -430,7 +414,6 @@ const WarrantyPage: React.FC = () => {
                         <input
                           {...regNew('vehicleModel')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="e.g., 488 GTB, Aventador"
                         />
                         {regErrors.vehicleModel && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -445,7 +428,6 @@ const WarrantyPage: React.FC = () => {
                           type="number"
                           {...regNew('vehicleYear', { valueAsNumber: true })}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="2024"
                         />
                         {regErrors.vehicleYear && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -457,12 +439,11 @@ const WarrantyPage: React.FC = () => {
                       <div className="space-y-2">
                         <label className="block text-sm font-medium text-gray-400 flex items-center gap-2">
                           <Hash className="w-4 h-4" />
-                          VIN Number
+                          VIN Number/Car Number
                         </label>
                         <input
                           {...regNew('vinNumber')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white placeholder-gray-500 font-mono focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50"
-                          placeholder="17-character VIN"
                         />
                         {regErrors.vinNumber && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
@@ -478,10 +459,15 @@ const WarrantyPage: React.FC = () => {
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50 cursor-pointer"
                         >
                           <option value="" className="bg-black">Select Protection Package</option>
-                          <option value="PPF - 3-Year Standard" className="bg-black">PPF - 3-Year Standard</option>
-                          <option value="PPF - 5-Year Premium" className="bg-black">PPF - 5-Year Premium</option>
-                          <option value="Ceramic - 3-Year" className="bg-black">Ceramic - 3-Year</option>
-                          <option value="Ceramic - 5-Year" className="bg-black">Ceramic - 5-Year</option>
+                          <option value="EXO ARMOUR-1 YEAR" className="bg-black">EXO ARMOUR - 1 YEAR</option>
+                          <option value="EXO ARMOUR-3 YEARS" className="bg-black">EXO ARMOUR - 3 YEARS</option>
+                          <option value="EXO ARMOUR-5 YEARS" className="bg-black">EXO ARMOUR - 5 YEARS</option>
+                          <option value="NANO GRAPHENE-1 YEAR" className="bg-black">NANO GRAPHENE - 1 YEAR</option>
+                          <option value="NANO GRAPHENE-3 YEARS" className="bg-black">NANO GRAPHENE - 3 YEARS</option>
+                          <option value="NANO GRAPHENE-5 YEARS" className="bg-black">NANO GRAPHENE - 5 YEARS</option>
+                          <option value="SATIN-1 YEAR" className="bg-black">SATIN - 1 YEAR</option>
+                          <option value="SATIN-3 YEARS" className="bg-black">SATIN - 3 YEARS</option>
+                          <option value="SATIN-5 YEARS" className="bg-black">SATIN - 5 YEARS</option>
                         </select>
                         {regErrors.warrantyType && (
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">

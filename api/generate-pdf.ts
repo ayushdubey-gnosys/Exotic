@@ -2,6 +2,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
 import puppeteer from 'puppeteer-core';
 import chrome from '@sparticuz/chromium';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as os from 'os';
 
 // Initialize Supabase (Server-side)
 const supabase = createClient(
@@ -12,7 +15,7 @@ const supabase = createClient(
 /**
  * HTML Generator matching WarrantyCard3D component pixel-by-pixel
  */
-function getHtmlContent(warranty: any, logoBase64: string): string {
+function getHtmlContent(warranty: any, logoPath: string): string {
   // Format dates
   const installDate = new Date(warranty.installation_date);
   const expiresOn = new Date(installDate);
@@ -203,6 +206,16 @@ function getHtmlContent(warranty: any, logoBase64: string): string {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      -webkit-backface-visibility: hidden;
+      -webkit-transform: translateZ(0) scale(1.0, 1.0);
+      transform: translateZ(0);
+    }
+
+    .logo-container svg {
+      width: 100%;
+      height: 100%;
     }
 
     /* Main Grid Details */
@@ -350,7 +363,7 @@ function getHtmlContent(warranty: any, logoBase64: string): string {
             <p class="header-subtitle">Warranty Card</p>
           </div>
           <div class="logo-container">
-            <img src="${logoBase64}" class="logo-img" alt="Logo" />
+            ${logoPath ? `<img src="${logoPath}" class="logo-img" alt="Logo" />` : '<span style="font-size: 24px; color: #9B7653;">E</span>'}
           </div>
         </div>
 
@@ -438,8 +451,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Create temporary directory for HTML and logo
+  const tempDir = path.join(os.tmpdir(), 'warranty-pdf-' + Date.now());
+  let browser;
+
   try {
-    const { warrantyId, logoBase64 } = req.body;
+    const { warrantyId } = req.body;
 
     if (!warrantyId) {
       return res.status(400).json({ error: 'Warranty ID required' });
@@ -456,33 +473,125 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(404).json({ error: 'Warranty not found' });
     }
 
-    // 2. Generate HTML
-    const htmlContent = getHtmlContent(warranty, logoBase64 || '');
+    // 2. Create temp directory
+    fs.mkdirSync(tempDir, { recursive: true });
+    console.log('Created temp directory:', tempDir);
 
-    // 3. Launch Chrome (Serverless specific config)
-    const browser = await puppeteer.launch({
-      args: chrome.args,
-      defaultViewport: chrome.defaultViewport,
+    // 3. Copy SVG logo to temp directory (SVG gives best quality)
+    // Multiple possible paths for different environments
+    const logoSearchPaths = [
+      path.join(process.cwd(), 'public', 'logo.svg'),
+      path.join(process.cwd(), 'logo.svg'),
+      path.join(__dirname, '..', 'public', 'logo.svg'),
+      path.join(__dirname, '..', '..', 'public', 'logo.svg'),
+      './public/logo.svg',
+    ];
+
+    let logoFileName = '';
+    let logoFound = false;
+
+    for (const srcPath of logoSearchPaths) {
+      try {
+        if (fs.existsSync(srcPath)) {
+          const tempLogoPath = path.join(tempDir, 'logo.svg');
+          fs.copyFileSync(srcPath, tempLogoPath);
+          logoFileName = './logo.svg';
+          logoFound = true;
+          console.log('✓ Logo copied from:', srcPath);
+          break;
+        } else {
+          console.log('✗ Logo not found at:', srcPath);
+        }
+      } catch (err) {
+        console.error('✗ Failed to copy logo from', srcPath, ':', err);
+      }
+    }
+
+    if (!logoFound) {
+      console.warn('⚠ No logo file found in any path, proceeding without logo');
+      console.log('Searched paths:', logoSearchPaths);
+      logoFileName = ''; // Will show fallback "E"
+    }
+
+    // 4. Generate HTML with relative logo path
+    const htmlContent = getHtmlContent(warranty, logoFileName);
+
+    // 5. Write HTML to temp file
+    const tempHtmlPath = path.join(tempDir, 'warranty.html');
+    fs.writeFileSync(tempHtmlPath, htmlContent);
+    console.log('HTML written to:', tempHtmlPath);
+
+    // 6. Launch Chrome
+    browser = await puppeteer.launch({
+      args: [
+        ...chrome.args,
+        '--allow-file-access-from-files',
+        '--disable-web-security'
+      ],
       executablePath: await chrome.executablePath(),
-      headless: chrome.headless,
+      headless: true,
     });
 
     const page = await browser.newPage();
-    
-    // Better rendering quality
-    await page.setViewport({ width: 800, height: 600, deviceScaleFactor: 2 });
-    await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
 
-    // 4. Generate PDF
+    // 7. Set viewport for better rendering
+    await page.setViewport({
+      width: 595,
+      height: 842,
+      deviceScaleFactor: 3
+    });
+
+    // 8. Navigate to temp HTML file using file:/// protocol
+    const fileUrl = `file:///${tempHtmlPath.replace(/\\/g, '/')}`;
+    console.log('Loading HTML from:', fileUrl);
+    await page.goto(fileUrl, {
+      waitUntil: 'networkidle0',
+      timeout: 10000
+    });
+
+    // 9. Wait for images to load
+    try {
+      await page.waitForSelector('img', { timeout: 5000 });
+      await page.evaluate(() => {
+        return Promise.all(
+          Array.from(document.images)
+            .filter(img => !img.complete)
+            .map(img => new Promise(resolve => {
+              img.onload = img.onerror = resolve;
+            }))
+        );
+      });
+      await new Promise(r => setTimeout(r, 1000));
+      console.log('Images loaded');
+    } catch (err) {
+      console.log('No images found or timeout');
+    }
+
+    // 10. Emulate screen media
+    await page.emulateMediaType('screen');
+
+    // 11. Generate PDF
     const pdfBuffer = await page.pdf({
       format: 'A4',
       printBackground: true,
-      margin: { top: '1cm', right: '1cm', bottom: '1cm', left: '1cm' }
+      margin: {
+        top: '20px',
+        right: '20px',
+        bottom: '20px',
+        left: '20px'
+      },
+      preferCSSPageSize: false,
+      omitBackground: false,
+      scale: 1.0,
     });
 
-    await browser.close();
+    console.log('PDF generated, size:', pdfBuffer.length, 'bytes');
 
-    // 5. Return PDF
+    if (!pdfBuffer || pdfBuffer.length === 0) {
+      throw new Error('PDF buffer is empty');
+    }
+
+    // 12. Return PDF
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="Warranty-${warranty.vin_number}.pdf"`);
     res.send(pdfBuffer);
@@ -490,5 +599,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch (error: any) {
     console.error('PDF Generation Error:', error);
     res.status(500).json({ error: error.message });
+  } finally {
+    // Cleanup
+    if (browser) {
+      await browser.close();
+    }
+
+    try {
+      if (fs.existsSync(tempDir)) {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+        console.log('Cleaned up temp directory');
+      }
+    } catch (cleanupError) {
+      console.error('Failed to clean up temp directory:', cleanupError);
+    }
   }
 }

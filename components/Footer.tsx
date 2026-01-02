@@ -8,7 +8,6 @@ const Footer: React.FC = () => {
         { name: 'Products', href: '/products' },
         { name: 'Services', href: '/services' },
         { name: 'Gallery', href: '/gallery' },
-        { name: 'Franchise', href: '/franchise' },
         { name: 'Contact', href: '/contact' }
     ];
     const serviceLinks = [
@@ -77,16 +76,11 @@ const Footer: React.FC = () => {
                          <ul className="space-y-4 text-brand-light-gray text-sm">
                              <li className="flex items-start">
                                  <MapPinIcon className="h-5 w-5 mt-1 mr-3 flex-shrink-0 text-brand-gold"/>
-                                 <span>Exotic Car Detailing Studio, near Bopal, opposite Kia Showroom, Jaldhara1, Bopal, Ahmedabad, Gujarat 380058</span>
+                                 <span>Exotic Car Detailing Studio - Headquarter, Ahmedabad</span>
                              </li>
-                             <li className="flex flex-col gap-2">
-                                 <div className="flex items-center">
-                                     <PhoneIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>
-                                     <a href="tel:+919104910050" className="hover:text-white transition-colors">+91 91049 10050</a>
-                                 </div>
-                                 <div className="flex items-center ml-8">
-                                     <a href="tel:+918511196964" className="hover:text-white transition-colors">+91 85111 96964</a>
-                                 </div>
+                             <li className="flex items-center">
+                                 <PhoneIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>
+                                 <a href="tel:+917435010050" className="hover:text-white transition-colors">+91 74350 10050</a>
                              </li>
                               <li className="flex items-center">
                                  <MailIcon className="h-5 w-5 mr-3 flex-shrink-0 text-brand-gold"/>

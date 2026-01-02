@@ -9,12 +9,11 @@ const CeramicCoatingPage: React.FC = () => {
     <>
       <SEO
         title="Ceramic Coating Service"
-        description="Professional ceramic coating with 9H hardness and hydrophobic properties. Get 3-7 years of paint protection with enhanced gloss, UV protection, and easy maintenance. Premium ceramic coating packages starting from ₹15,999."
+        description="Professional ceramic coating with 9H hardness and hydrophobic properties. Get 3-7 years of paint protection with enhanced gloss, UV protection, and easy maintenance."
         keywords="ceramic coating, 9H coating, hydrophobic coating, paint protection, nano ceramic, car coating service, ceramic coating Ahmedabad, paint sealant"
         url="https://exoticcarstudio.com/services/ceramic-coating"
         type="product"
         product={{
-          price: "15999",
           currency: "INR",
           availability: "in_stock"
         }}
@@ -199,7 +198,6 @@ const CeramicCoatingPage: React.FC = () => {
               {
                 name: 'Basic',
                 duration: '3 Years',
-                price: '₹15,999',
                 features: [
                   'Single layer ceramic coating',
                   'Basic paint correction',
@@ -211,7 +209,6 @@ const CeramicCoatingPage: React.FC = () => {
               {
                 name: 'Premium',
                 duration: '5 Years',
-                price: '₹28,999',
                 features: [
                   'Multi-layer ceramic coating',
                   'Advanced paint correction',
@@ -225,7 +222,6 @@ const CeramicCoatingPage: React.FC = () => {
               {
                 name: 'Ultimate',
                 duration: '7 Years',
-                price: '₹45,999',
                 features: [
                   'Premium ceramic coating',
                   'Complete paint correction',
@@ -255,8 +251,6 @@ const CeramicCoatingPage: React.FC = () => {
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
                   <p className="text-brand-bronze text-sm mb-4">{plan.duration} Protection</p>
-                  <div className="text-4xl font-bold text-brand-gold mb-2">{plan.price}</div>
-                  <p className="text-sm text-gray-400">Starting price</p>
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, idx) => (

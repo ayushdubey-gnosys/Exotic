@@ -49,10 +49,8 @@ const Header: React.FC = () => {
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
     { name: 'Services', href: '/services', hasDropdown: true },
-    { name: 'Warranty', href: '/warranty' }, // <--- ADD THIS LINE
-
+    { name: 'Warranty', href: '/warranty' },
     { name: 'Gallery', href: '/gallery' },
-    { name: 'Franchise', href: '/franchise' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -101,7 +99,7 @@ const Header: React.FC = () => {
               </Link>
             </div>
 
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
               {navLinks.map((link) => (
                 link.hasDropdown ? (
                   <div
@@ -160,16 +158,16 @@ const Header: React.FC = () => {
               ))}
             </nav>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <button
                 onClick={() => openModal()}
-                className="hidden md:block px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg transform hover:scale-105 hover:shadow-lg hover:shadow-brand-gold/50"
+                className="hidden lg:block px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg transform hover:scale-105 hover:shadow-lg hover:shadow-brand-gold/50 whitespace-nowrap"
               >
                 Book Your Service
               </button>
 
-              <button 
-                className="md:hidden text-white"
+              <button
+                className="lg:hidden text-white"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

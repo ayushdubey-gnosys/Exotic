@@ -9,12 +9,11 @@ const MaintenanceWashPage: React.FC = () => {
     <>
       <SEO
         title="Maintenance Wash Service"
-        description="pH-balanced maintenance wash to preserve your ceramic or graphene coating. Safe two-bucket method, scratch-free washing, and protection maintenance. Wash subscription plans from ₹999 per wash. Best car wash Ahmedabad."
+        description="pH-balanced maintenance wash to preserve your ceramic or graphene coating. Safe two-bucket method, scratch-free washing, and protection maintenance. Best car wash Ahmedabad."
         keywords="maintenance wash, car wash, pH balanced wash, coating maintenance, ceramic coating wash, safe car wash, car wash subscription, regular car wash Ahmedabad"
         url="https://exoticcarstudio.com/services/maintenance-wash"
         type="product"
         product={{
-          price: "999",
           currency: "INR",
           availability: "in_stock"
         }}
@@ -204,7 +203,6 @@ const MaintenanceWashPage: React.FC = () => {
               {
                 name: 'Single Wash',
                 frequency: 'One-time',
-                price: '₹999',
                 features: [
                   'Complete hand wash',
                   'Wheel cleaning',
@@ -215,8 +213,6 @@ const MaintenanceWashPage: React.FC = () => {
               {
                 name: 'Monthly',
                 frequency: '4 Washes/Month',
-                price: '₹2,999',
-                savings: 'Save ₹997',
                 features: [
                   'Everything in Single Wash',
                   'Priority booking',
@@ -227,8 +223,6 @@ const MaintenanceWashPage: React.FC = () => {
               {
                 name: 'Quarterly',
                 frequency: '12 Washes/Quarter',
-                price: '₹7,999',
-                savings: 'Save ₹3,989',
                 popular: true,
                 features: [
                   'Everything in Monthly',
@@ -241,8 +235,6 @@ const MaintenanceWashPage: React.FC = () => {
               {
                 name: 'Annual',
                 frequency: '52 Washes/Year',
-                price: '₹29,999',
-                savings: 'Save ₹21,949',
                 features: [
                   'Everything in Quarterly',
                   'Unlimited washes',
@@ -271,10 +263,6 @@ const MaintenanceWashPage: React.FC = () => {
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-xl text-white mb-2">{plan.name}</h3>
                   <p className="text-brand-bronze text-xs mb-3">{plan.frequency}</p>
-                  <div className="text-3xl font-bold text-brand-gold mb-1">{plan.price}</div>
-                  {plan.savings && (
-                    <p className="text-xs text-green-400 font-semibold">{plan.savings}</p>
-                  )}
                 </div>
                 <ul className="space-y-2 mb-6">
                   {plan.features.map((feature, idx) => (

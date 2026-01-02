@@ -123,8 +123,8 @@ const TermsPage: React.FC = () => {
                 For questions about these terms and conditions, please contact us:
               </p>
               <div className="bg-brand-gray/30 p-6 rounded-lg border border-brand-bronze/20">
-                <p className="mb-2"><strong className="text-brand-gold">Address:</strong> Exotic Car Detailing Studio, near Bopal, opposite Kia Showroom, Jaldhara1, Bopal, Ahmedabad, Gujarat 380058</p>
-                <p className="mb-2"><strong className="text-brand-gold">Phone:</strong> +91 91049 10050 / +91 85111 96964</p>
+                <p className="mb-2"><strong className="text-brand-gold">Address:</strong> Exotic Car Detailing Studio - Headquarter, Ahmedabad</p>
+                <p className="mb-2"><strong className="text-brand-gold">Phone:</strong> +91 74350 10050</p>
                 <p><strong className="text-brand-gold">Email:</strong> contact@exoticcarstudio.com</p>
               </div>
             </section>

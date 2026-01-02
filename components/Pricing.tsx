@@ -5,19 +5,16 @@ import { useBookingModal } from '../contexts/BookingModalContext';
 const pricingPlans = [
     {
         name: "ESSENTIAL CARE",
-        price: 2999,
         description: "Perfect starter package for maintaining your vehicle's appearance.",
         features: ["Premium Wash & Wax", "Interior Vacuum & Wipe", "Tire Shine Application", "Glass Cleaning", "1 Exotic Air Freshener", "Basic Protection"]
     },
     {
         name: "PREMIUM PROTECTION",
-        price: 8999,
         description: "Comprehensive protection package with ceramic coating.",
         features: ["Complete Detailing", "Paint Decontamination", "Single-Stage Polish", "1-Year Ceramic Coating", "Interior Deep Clean", "Leather Treatment", "2 Exotic Products"]
     },
     {
         name: "ULTIMATE LUXURY",
-        price: 18999,
         description: "The ultimate package for show-car finish and maximum protection.",
         features: ["Multi-Stage Correction", "5-Year Ceramic Coating", "PPF Installation", "Complete Interior Detail", "Engine Bay Detailing", "Premium Product Bundle", "Lifetime Support"]
     }
@@ -46,11 +43,8 @@ const Pricing: React.FC = () => {
                     {pricingPlans.map((plan, index) => (
                         <div key={index} className="bg-brand-gray p-8 rounded-lg flex flex-col animate-fade-in-up transition-all duration-300 hover:shadow-2xl hover:shadow-brand-gold/10 hover:-translate-y-2" style={{animationDelay: `${index * 0.15}s`}}>
                             <div className="flex-grow">
-                                <h3 className="text-2xl font-cinzel font-bold text-white">{plan.name}</h3>
-                                <p className="text-5xl font-cinzel font-bold text-white my-4">
-                                    <span className="text-lg text-brand-light-gray align-top">₹</span>{plan.price}
-                                </p>
-                                <p className="text-brand-light-gray mb-6 h-12">{plan.description}</p>
+                                <h3 className="text-2xl font-cinzel font-bold text-white mb-4">{plan.name}</h3>
+                                <p className="text-brand-light-gray mb-6">{plan.description}</p>
                                 <ul className="space-y-3">
                                     {plan.features.map((feature, fIndex) => (
                                         <li key={fIndex} className="flex items-center">
