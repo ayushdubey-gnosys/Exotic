@@ -46,11 +46,17 @@ const WarrantyPage: React.FC = () => {
   const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
 
   const { register: regCheck, handleSubmit: handleCheck, formState: { errors: checkErrors } } = useForm<CheckFormData>({
-    resolver: zodResolver(checkSchema)
+    resolver: zodResolver(checkSchema),
+    defaultValues: {
+      phone: '+91 '
+    }
   });
 
   const { register: regNew, handleSubmit: handleRegister, reset: resetRegister, formState: { errors: regErrors } } = useForm<RegisterFormData>({
-    resolver: zodResolver(registerSchema)
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      customerPhone: '+91 '
+    }
   });
 
   // --- PDF Download Handler ---
@@ -189,7 +195,7 @@ const WarrantyPage: React.FC = () => {
       });
 
       setMessage({ type: 'success', text: 'Warranty registered successfully! Waiting for admin approval.' });
-      resetRegister();
+      resetRegister({ customerPhone: '+91 ' });
     } catch (err: any) {
       setMessage({ type: 'error', text: err.message || 'Registration failed.' });
     } finally {
