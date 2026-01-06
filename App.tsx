@@ -3,6 +3,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { BookingModalProvider } from './contexts/BookingModalContext';
 import { AuthProvider } from './src/contexts/AuthContext';
 
+// Mixpanel Analytics
+import './lib/mixpanel';
+
 // Components
 import LogoLoader from './components/LogoLoader';
 
