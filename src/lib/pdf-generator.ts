@@ -106,18 +106,24 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
   const headerPadding = 8.5; // 32px ≈ 8.5mm
   const headerY = cardY + 16; // Vertical center of header area
 
-  // Title "EXOTIC CARS" (Cinzel, 24px bold, ALL CAPS)
+  // Title "EXOTIC CAR DETAILING STUDIO" (Cinzel, 20px bold, ALL CAPS)
   doc.setFont('times', 'bold');
-  doc.setFontSize(22);
+  doc.setFontSize(20);
   doc.setTextColor(colors.white[0], colors.white[1], colors.white[2]);
-  doc.text('EXOTIC CARS', margin + headerPadding, headerY);
+  doc.text('EXOTIC CAR DETAILING STUDIO', margin + headerPadding, headerY);
 
-  // Subtitle "Warranty Card" (12px, uppercase, gold, letter-spacing: 0.2em)
+  // Tagline "We Detail With Passion" (9px, gold, elegant)
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(7.5);
+  doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
+  doc.text('We Detail With Passion', margin + headerPadding, headerY + 4);
+
+  // Subtitle "Warranty Card" (10px, uppercase, gold, letter-spacing: 0.2em)
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
+  doc.setFontSize(8);
   doc.setTextColor(colors.gold[0], colors.gold[1], colors.gold[2]);
   doc.setCharSpace(1.5);
-  doc.text('WARRANTY CARD', margin + headerPadding, headerY + 5);
+  doc.text('WARRANTY CARD', margin + headerPadding, headerY + 8);
   doc.setCharSpace(0);
 
   // Logo Circle (64px ≈ 17mm diameter)
@@ -144,7 +150,7 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
       const imgSize = logoSize * 1.4; // Slightly smaller than circle
       doc.addImage(
         logoBase64,
-        'PNG',
+        'JPEG',
         logoX - (imgSize / 2),
         logoY - (imgSize / 2),
         imgSize,
@@ -372,7 +378,7 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
   doc.setFontSize(7);
   doc.setTextColor(100, 100, 100);
   const pageFooterY = cardY + cardHeight + 12;
-  doc.text('Official Warranty Certificate | Exotic Cars', pageCenter, pageFooterY, { align: 'center' });
+  doc.text('Official Warranty Certificate | Exotic Car Detailing Studio', pageCenter, pageFooterY, { align: 'center' });
   doc.setFontSize(6);
   doc.setTextColor(80, 80, 80);
   doc.text(`Generated: ${new Date().toLocaleDateString('en-GB')}`, pageCenter, pageFooterY + 4, { align: 'center' });
@@ -400,7 +406,7 @@ export async function getWarrantyPDFBlob(warranty: Warranty, logoBase64?: string
 /**
  * Helper function to load logo from public folder and convert to base64
  */
-export async function loadLogoAsBase64(logoPath: string = '/logo.svg'): Promise<string> {
+export async function loadLogoAsBase64(logoPath: string = '/Pdflogo.jpeg'): Promise<string> {
   try {
     const response = await fetch(logoPath);
     const blob = await response.blob();

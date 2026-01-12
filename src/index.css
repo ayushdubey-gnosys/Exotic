@@ -11,6 +11,14 @@
     scroll-behavior: smooth;
   }
 
+  /* Ensure all form elements use Inter font */
+  input,
+  select,
+  textarea,
+  button {
+    font-family: 'Inter', sans-serif;
+  }
+
   /* Hide scrollbar for Chrome, Safari and Opera */
   body::-webkit-scrollbar,
   html::-webkit-scrollbar {

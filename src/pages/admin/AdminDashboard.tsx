@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
 import { useLocation } from 'react-router-dom';
-import { Check, X, FileText, Clock, CheckCircle, Shield } from 'lucide-react';
+import { Check, X, FileText, Clock, CheckCircle, Shield, Search } from 'lucide-react';
 import { downloadWarrantyPDF, loadLogoAsBase64 } from '../../lib/pdf-generator';
 import AdminLayout from '../../layouts/AdminLayout';
 import ConfirmationModal from '../../components/admin/ConfirmationModal';
@@ -20,6 +20,7 @@ const AdminDashboard: React.FC = () => {
   const [warranties, setWarranties] = useState<any[]>([]);
   const [stats, setStats] = useState({ pending: 0, approved: 0, total: 0, rejected: 0 });
   const [isProcessing, setIsProcessing] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [confirmation, setConfirmation] = useState<ConfirmationState>({
     isOpen: false,
     warrantyId: null,
@@ -49,15 +50,33 @@ const AdminDashboard: React.FC = () => {
   };
 
   const filteredWarranties = useMemo(() => {
+    let filtered = warranties;
+
+    // Filter by status based on route
     if (location.pathname === '/admin/warranties/pending') {
-      return warranties.filter(w => w.status === 'PENDING');
+      filtered = filtered.filter(w => w.status === 'PENDING');
     } else if (location.pathname === '/admin/warranties/approved') {
-      return warranties.filter(w => w.status === 'APPROVED');
+      filtered = filtered.filter(w => w.status === 'APPROVED');
     } else if (location.pathname === '/admin/warranties/rejected') {
-      return warranties.filter(w => w.status === 'REJECTED');
+      filtered = filtered.filter(w => w.status === 'REJECTED');
     }
-    return warranties;
-  }, [warranties, location.pathname]);
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(w =>
+        w.customer_name?.toLowerCase().includes(query) ||
+        w.customer_email?.toLowerCase().includes(query) ||
+        w.customer_phone?.toLowerCase().includes(query) ||
+        w.vehicle_make?.toLowerCase().includes(query) ||
+        w.vehicle_model?.toLowerCase().includes(query) ||
+        w.vin_number?.toLowerCase().includes(query) ||
+        w.warranty_type?.toLowerCase().includes(query)
+      );
+    }
+
+    return filtered;
+  }, [warranties, location.pathname, searchQuery]);
 
   const openConfirmation = (warranty: any, action: 'APPROVED' | 'REJECTED') => {
     setConfirmation({
@@ -203,11 +222,35 @@ const AdminDashboard: React.FC = () => {
         {/* Warranties Table */}
         <div className="bg-black/40 backdrop-blur-xl border border-brand-bronze/20 rounded-2xl overflow-hidden">
           <div className="p-6 border-b border-brand-bronze/10">
-            <h2 className="text-2xl font-cinzel font-bold text-white flex items-center gap-3">
-              <Shield className="w-6 h-6 text-brand-gold" />
-              {pageInfo.title}
-            </h2>
-            <p className="text-gray-400 text-sm mt-1">{pageInfo.description}</p>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-cinzel font-bold text-white flex items-center gap-3">
+                  <Shield className="w-6 h-6 text-brand-gold" />
+                  {pageInfo.title}
+                </h2>
+                <p className="text-gray-400 text-sm mt-1">{pageInfo.description}</p>
+              </div>
+
+              {/* Search Input */}
+              <div className="relative max-w-md w-full">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-brand-gold/50" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by name, email, phone, vehicle, VIN..."
+                  className="w-full pl-10 pr-4 py-2.5 bg-zinc-900/50 border border-brand-bronze/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold/50 focus:ring-2 focus:ring-brand-gold/20 transition-all duration-200"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           <div className="overflow-x-auto">
