@@ -11,12 +11,42 @@
     scroll-behavior: smooth;
   }
 
-  /* Ensure all form elements use Inter font */
+  /* Form elements use Inter font for readability */
   input,
   select,
   textarea,
   button {
     font-family: 'Inter', sans-serif;
+  }
+
+  /* Form labels and headings use Cinzel for elegance */
+  label {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Form section headings and important labels use Cinzel */
+  label.form-heading,
+  .form-section-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* Placeholder text styling */
+  ::placeholder {
+    font-family: 'Inter', sans-serif;
+    opacity: 0.5;
+  }
+
+  /* Select dropdown styling */
+  select {
+    font-family: 'Inter', sans-serif;
+    appearance: none;
+  }
+
+  /* Ensure button text is clear and matches design */
+  button {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
   }
 
   /* Hide scrollbar for Chrome, Safari and Opera */
