@@ -123,8 +123,8 @@ const AdminDashboard: React.FC = () => {
 
   const exportPDF = async (warranty: any) => {
     try {
-      // Load logo as base64 (using PNG for jsPDF compatibility)
-      const logoBase64 = await loadLogoAsBase64('/logo.png');
+      // Load logo as base64 (using new Pdflogo.jpeg)
+      const logoBase64 = await loadLogoAsBase64('/Pdflogo.jpeg');
       // Generate and download PDF with logo
       await downloadWarrantyPDF(warranty, logoBase64);
     } catch (error) {
