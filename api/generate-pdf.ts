@@ -30,7 +30,7 @@ function getHtmlContent(warranty: any, logoPath: string): string {
     color: '#eab308', // yellow-500
     bg: 'rgba(234, 179, 8, 0.1)', // bg-yellow-500/10
     border: 'rgba(234, 179, 8, 0.2)', // border-yellow-500/20
-    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>` // Clock icon
+    iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>` // Clock icon
   };
 
   if (warranty.status === 'REJECTED') {
@@ -39,7 +39,7 @@ function getHtmlContent(warranty: any, logoPath: string): string {
       color: '#ef4444', // red-500
       bg: 'rgba(239, 68, 68, 0.1)',
       border: 'rgba(239, 68, 68, 0.2)',
-      iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>` // XCircle
+      iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>` // XCircle
     };
   } else if (warranty.status === 'APPROVED') {
     if (isExpired) {
@@ -48,7 +48,7 @@ function getHtmlContent(warranty: any, logoPath: string): string {
         color: '#f87171', // red-400
         bg: 'rgba(239, 68, 68, 0.1)',
         border: 'rgba(239, 68, 68, 0.2)',
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>` // AlertCircle
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg>` // AlertCircle
       };
     } else {
       statusConfig = {
@@ -56,7 +56,7 @@ function getHtmlContent(warranty: any, logoPath: string): string {
         color: '#34d399', // emerald-400
         bg: 'rgba(16, 185, 129, 0.1)',
         border: 'rgba(16, 185, 129, 0.2)',
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 11 12 14 16 10"/></svg>` // CheckCircle
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>` // CheckCircle
       };
     }
   }
@@ -67,6 +67,12 @@ function getHtmlContent(warranty: any, logoPath: string): string {
   const carIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14"/><path d="M5 17a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2"/><path d="M7 17v5"/><path d="M17 17v5"/><circle cx="7" cy="13" r="1"/><circle cx="17" cy="13" r="1"/></svg>`;
   const hashIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>`;
   const calendarIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+  const mapPinIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+
+  // Phone icon for contact
+  const phoneIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+  const mailIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+  const globeIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
 
   return `
 <!DOCTYPE html>
@@ -74,129 +80,81 @@ function getHtmlContent(warranty: any, logoPath: string): string {
 <head>
   <meta charset="utf-8">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
     @page { margin: 0; size: A4; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #000;
-      padding: 40px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
       min-height: 100vh;
+      padding: 0;
     }
 
-    .card-wrapper {
-      width: 100%;
-      max-width: 672px; /* max-w-2xl = 42rem = 672px */
-      margin: 0 auto;
-    }
-
-    .warranty-card {
+    .certificate {
       position: relative;
-      background: #0a0f1a;
-      border-radius: 24px;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
       overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
     }
 
-    /* Card Border */
-    .card-border {
-      position: absolute;
-      inset: 0;
-      border-radius: 24px;
-      border: 1px solid rgba(155, 118, 83, 0.3);
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    /* Background Texture */
-    .bg-texture {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .bg-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #18181b 0%, #000 50%, #18181b 100%);
-    }
-
+    /* Decorative Background Elements */
     .bg-pattern {
       position: absolute;
       inset: 0;
-      background: linear-gradient(45deg, transparent 25%, rgba(155, 118, 83, 0.03) 50%, transparent 75%, transparent 100%);
-      background-size: 20px 20px;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(155, 118, 83, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(155, 118, 83, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(155, 118, 83, 0.03) 0%, transparent 70%);
+      z-index: 0;
     }
 
-    .glow-top {
+    .corner-ornament {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 256px;
-      height: 256px;
-      background: radial-gradient(circle, rgba(155, 118, 83, 0.1) 0%, transparent 70%);
-      filter: blur(80px);
+      width: 120px;
+      height: 120px;
+      border: 2px solid rgba(155, 118, 83, 0.3);
+      z-index: 1;
     }
 
-    .glow-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 256px;
-      height: 256px;
-      background: radial-gradient(circle, rgba(155, 118, 83, 0.1) 0%, transparent 70%);
-      filter: blur(80px);
-    }
+    .corner-tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .corner-br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
 
-    /* Card Content */
-    .card-content {
+    /* Main Content */
+    .content {
       position: relative;
       z-index: 10;
+      padding: 50px 40px;
       display: flex;
       flex-direction: column;
-      height: 100%;
+      min-height: 100vh;
     }
 
-    /* Header */
-    .card-header {
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(155, 118, 83, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .logo-section {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 32px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .header-title h1 {
-      font-family: 'Cinzel', serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.025em;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .header-subtitle {
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #9B7653;
-      margin-top: 4px;
+      justify-content: center;
+      margin-bottom: 20px;
     }
 
     .logo-container {
-      width: 64px;
-      height: 64px;
-      background: rgba(255, 255, 255, 0.05);
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(155, 118, 83, 0.2) 0%, rgba(155, 118, 83, 0.1) 100%);
       border-radius: 50%;
-      padding: 8px;
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      border: 2px solid rgba(155, 118, 83, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -206,30 +164,106 @@ function getHtmlContent(warranty: any, logoPath: string): string {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: crisp-edges;
-      -webkit-backface-visibility: hidden;
-      -webkit-transform: translateZ(0) scale(1.0, 1.0);
-      transform: translateZ(0);
     }
 
-    .logo-container svg {
-      width: 100%;
-      height: 100%;
+    .company-name {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
     }
 
-    /* Main Grid Details */
+    .company-tagline {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9B7653;
+      margin-bottom: 15px;
+    }
+
+    .certificate-title {
+      font-family: 'Cinzel', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #9B7653;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .certificate-subtitle {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.1em;
+      margin-top: 8px;
+    }
+
+    /* Status Badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: ${statusConfig.bg};
+      border: 1px solid ${statusConfig.border};
+      border-radius: 30px;
+      margin-top: 20px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: ${statusConfig.color};
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: ${statusConfig.color};
+    }
+
+    /* Main Card */
+    .main-card {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(15, 15, 15, 0.95) 100%);
+      border: 1px solid rgba(155, 118, 83, 0.25);
+      border-radius: 16px;
+      padding: 35px;
+      margin-bottom: 25px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #9B7653;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(155, 118, 83, 0.2);
+    }
+
+    /* Details Grid */
     .details-grid {
-      padding: 32px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
+      gap: 25px 40px;
+      margin-bottom: 30px;
     }
 
     .detail-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .detail-item.full-width {
+      grid-column: span 2;
     }
 
     .detail-label {
@@ -242,140 +276,208 @@ function getHtmlContent(warranty: any, logoPath: string): string {
     .detail-label svg {
       width: 14px;
       height: 14px;
-      stroke: rgba(192, 192, 192, 0.6);
+      stroke: rgba(155, 118, 83, 0.7);
     }
 
     .detail-label-text {
       font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       font-weight: 600;
     }
 
     .detail-value {
       color: #fff;
-      font-size: 18px;
-      line-height: 1.2;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      padding-left: 22px;
     }
 
-    .detail-value.warranty-type {
+    .detail-value.highlight {
       font-family: 'Cinzel', serif;
+      font-size: 18px;
       font-weight: 700;
       color: #9B7653;
     }
 
-    .detail-value.vin {
+    .detail-value.mono {
       font-family: 'Courier New', monospace;
-      letter-spacing: 0.05em;
-      font-size: 16px;
+      letter-spacing: 0.08em;
+      font-size: 15px;
     }
 
-    .detail-value.date {
-      font-family: 'Courier New', monospace;
+    /* Warranty Coverage Section */
+    .coverage-section {
+      background: rgba(155, 118, 83, 0.05);
+      border: 1px solid rgba(155, 118, 83, 0.15);
+      border-radius: 12px;
+      padding: 20px 25px;
+      margin-top: 10px;
     }
 
-    .detail-value.semibold {
+    .coverage-title {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
       font-weight: 600;
+      color: #9B7653;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
     }
 
-    /* Footer Status Bar */
-    .status-footer {
-      padding: 20px 32px;
-      margin-top: 8px;
-      background: ${statusConfig.bg};
-      border-top: 1px solid ${statusConfig.border};
+    .coverage-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .coverage-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
     }
 
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .status-ping {
-      position: relative;
-      display: flex;
-      height: 12px;
-      width: 12px;
-    }
-
-    .ping-dot {
-      position: relative;
-      display: inline-flex;
+    .coverage-check {
+      width: 16px;
+      height: 16px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 50%;
-      height: 12px;
-      width: 12px;
-      background: ${statusConfig.color};
-    }
-
-    .status-text {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: ${statusConfig.color};
-    }
-
-    .status-icon {
-      padding: 8px;
-      border-radius: 50%;
-      border: 1px solid ${statusConfig.border};
-      background: rgba(0, 0, 0, 0.2);
-      color: ${statusConfig.color};
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
-    .status-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: ${statusConfig.color};
+    .coverage-check svg {
+      width: 10px;
+      height: 10px;
+      stroke: #10b981;
+    }
+
+    /* Footer Section */
+    .footer {
+      border-top: 1px solid rgba(155, 118, 83, 0.2);
+      padding-top: 25px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .contact-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: rgba(155, 118, 83, 0.7);
+    }
+
+    .certificate-id {
+      text-align: right;
+    }
+
+    .cert-id-label {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cert-id-value {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(155, 118, 83, 0.8);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-note p {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 0.05em;
+    }
+
+    /* Decorative line */
+    .decorative-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #9B7653, transparent);
+      margin: 0 auto;
     }
 
   </style>
 </head>
 <body>
-  <div class="card-wrapper">
-    <div class="warranty-card">
-      <!-- Card Border -->
-      <div class="card-border"></div>
+  <div class="certificate">
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
 
-      <!-- Background Texture -->
-      <div class="bg-texture">
-        <div class="bg-gradient"></div>
-        <div class="bg-pattern"></div>
-        <div class="glow-top"></div>
-        <div class="glow-bottom"></div>
-      </div>
+    <!-- Corner Ornaments -->
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
 
-      <!-- Card Content -->
-      <div class="card-content">
+    <!-- Main Content -->
+    <div class="content">
 
-        <!-- Header -->
-        <div class="card-header">
-          <div class="header-title">
-            <h1>Exotic Cars</h1>
-            <p class="header-subtitle">Warranty Card</p>
-          </div>
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-section">
           <div class="logo-container">
-            ${logoPath ? `<img src="${logoPath}" class="logo-img" alt="Logo" />` : '<span style="font-size: 24px; color: #9B7653;">E</span>'}
+            ${logoPath ? `<img src="${logoPath}" class="logo-img" alt="Logo" />` : '<span style="font-size: 28px; color: #9B7653; font-family: Cinzel, serif; font-weight: 700;">E</span>'}
           </div>
         </div>
+        <h1 class="company-name">Exotic Car Detailing Studio</h1>
+        <p class="company-tagline">We Detail With Passion</p>
+        <div class="decorative-line"></div>
+        <h2 class="certificate-title">Warranty Certificate</h2>
+        <p class="certificate-subtitle">Official Protection Documentation</p>
 
-        <!-- Main Grid Details -->
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span class="status-text">${statusConfig.text}</span>
+        </div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="main-card">
+        <h3 class="section-title">Warranty Details</h3>
+
         <div class="details-grid">
-          <!-- Warranty Type -->
+          <!-- Product Name -->
           <div class="detail-item">
             <div class="detail-label">
               ${shieldCheckIcon}
-              <span class="detail-label-text">Warranty Type</span>
+              <span class="detail-label-text">Product Name</span>
             </div>
-            <div class="detail-value warranty-type">${warranty.warranty_type}</div>
+            <div class="detail-value highlight">${warranty.warranty_type}</div>
           </div>
 
           <!-- Registered To -->
@@ -384,7 +486,7 @@ function getHtmlContent(warranty: any, logoPath: string): string {
               ${userIcon}
               <span class="detail-label-text">Registered To</span>
             </div>
-            <div class="detail-value semibold">${warranty.customer_name}</div>
+            <div class="detail-value">${warranty.customer_name}</div>
           </div>
 
           <!-- Vehicle -->
@@ -393,52 +495,127 @@ function getHtmlContent(warranty: any, logoPath: string): string {
               ${carIcon}
               <span class="detail-label-text">Vehicle</span>
             </div>
-            <div class="detail-value semibold">${warranty.vehicle_make} ${warranty.vehicle_model}</div>
+            <div class="detail-value">${warranty.vehicle_make} ${warranty.vehicle_model} (${warranty.vehicle_year})</div>
           </div>
 
-          <!-- VIN Number -->
+          <!-- VIN/Car Number -->
           <div class="detail-item">
             <div class="detail-label">
               ${hashIcon}
-              <span class="detail-label-text">VIN Number</span>
+              <span class="detail-label-text">VIN / Car Number</span>
             </div>
-            <div class="detail-value vin">${warranty.vin_number.toUpperCase()}</div>
+            <div class="detail-value mono">${warranty.vin_number.toUpperCase()}</div>
           </div>
 
-          <!-- Installed Date -->
+          <!-- Installation Date -->
           <div class="detail-item">
             <div class="detail-label">
               ${calendarIcon}
-              <span class="detail-label-text">Installed Date</span>
+              <span class="detail-label-text">Installation Date</span>
             </div>
-            <div class="detail-value date">${formatDate(installDate)}</div>
+            <div class="detail-value mono">${formatDate(installDate)}</div>
           </div>
 
-          <!-- Expires On -->
+          <!-- Expiry Date -->
           <div class="detail-item">
             <div class="detail-label">
               ${calendarIcon}
-              <span class="detail-label-text">Expires On</span>
+              <span class="detail-label-text">Valid Until</span>
             </div>
-            <div class="detail-value date">${formatDate(expiresOn)}</div>
+            <div class="detail-value mono">${formatDate(expiresOn)}</div>
+          </div>
+
+          <!-- Branch -->
+          <div class="detail-item">
+            <div class="detail-label">
+              ${mapPinIcon}
+              <span class="detail-label-text">Service Branch</span>
+            </div>
+            <div class="detail-value">${warranty.branch || 'N/A'}</div>
+          </div>
+
+          <!-- Warranty Duration -->
+          <div class="detail-item">
+            <div class="detail-label">
+              ${shieldCheckIcon}
+              <span class="detail-label-text">Warranty Period</span>
+            </div>
+            <div class="detail-value">${warranty.warranty_years} Year${warranty.warranty_years > 1 ? 's' : ''}</div>
           </div>
         </div>
 
-        <!-- Footer Status Bar -->
-        <div class="status-footer">
-          <div class="status-left">
-            <span class="status-ping">
-              <span class="ping-dot"></span>
-            </span>
-            <span class="status-text">${statusConfig.text}</span>
-          </div>
-
-          <div class="status-icon">
-            ${statusConfig.iconSvg}
+        <!-- Coverage Section -->
+        <div class="coverage-section">
+          <h4 class="coverage-title">Warranty Coverage Includes</h4>
+          <div class="coverage-list">
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Protection against yellowing</span>
+            </div>
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Cracking & peeling coverage</span>
+            </div>
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Staining protection</span>
+            </div>
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Manufacturing defects</span>
+            </div>
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Bubbling & lifting issues</span>
+            </div>
+            <div class="coverage-item">
+              <span class="coverage-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Professional installation warranty</span>
+            </div>
           </div>
         </div>
-
       </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-content">
+          <div class="contact-info">
+            <div class="contact-item">
+              ${phoneIcon}
+              <span>+91 74350 10050</span>
+            </div>
+            <div class="contact-item">
+              ${mailIcon}
+              <span>info@exoticcars.in</span>
+            </div>
+            <div class="contact-item">
+              ${globeIcon}
+              <span>www.exoticcars.in</span>
+            </div>
+          </div>
+          <div class="certificate-id">
+            <p class="cert-id-label">Certificate ID</p>
+            <p class="cert-id-value">${warranty.id.substring(0, 8).toUpperCase()}</p>
+          </div>
+        </div>
+        <div class="footer-note">
+          <p>This certificate is issued by Exotic Car Detailing Studio and serves as proof of warranty coverage.</p>
+          <p style="margin-top: 4px;">Terms and conditions apply. Visit our website for complete warranty policy details.</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </body>

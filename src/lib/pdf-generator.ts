@@ -13,6 +13,7 @@ interface Warranty {
   warranty_type: string;
   warranty_years: number;
   installation_date: string | Date;
+  branch?: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   created_at: string | Date;
 }
@@ -236,6 +237,16 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
         // Header line
         doc.line(x + iconSize*0.1, y + iconSize*0.1, x + iconSize*0.9, y + iconSize*0.1);
         break;
+
+      case 'mappin': // MapPin icon
+        // Pin drop shape (teardrop)
+        doc.circle(x + iconSize/2, y, iconSize*0.3, 'S');
+        // Pin point (triangle below)
+        doc.line(x + iconSize*0.25, y + iconSize*0.15, x + iconSize/2, y + iconSize*0.5);
+        doc.line(x + iconSize*0.75, y + iconSize*0.15, x + iconSize/2, y + iconSize*0.5);
+        // Small dot in center
+        doc.circle(x + iconSize/2, y, iconSize*0.1, 'F');
+        break;
     }
 
     doc.setGState(new doc.GState({ opacity: 1 }));
@@ -289,12 +300,12 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
     doc.text(displayValue, x, y + 5.5);
   };
 
-  // Row 1: Warranty Type | Registered To
+  // Row 1: Product Name | Registered To
   let currentRow = gridStartY;
-  drawDetailField('Warranty Type', warranty.warranty_type, col1X, currentRow, 'shield', { gold: true });
+  drawDetailField('Product Name', warranty.warranty_type, col1X, currentRow, 'shield', { gold: true });
   drawDetailField('Registered To', warranty.customer_name, col2X, currentRow, 'user', { semibold: true });
 
-  // Row 2: Vehicle | VIN Number
+  // Row 2: Vehicle | VIN/Car Number
   currentRow += rowGap;
   drawDetailField(
     'Vehicle',
@@ -304,12 +315,16 @@ export async function generateWarrantyPDF(warranty: Warranty, logoBase64?: strin
     'car',
     { semibold: true }
   );
-  drawDetailField('VIN Number', warranty.vin_number.toUpperCase(), col2X, currentRow, 'hash', { mono: true });
+  drawDetailField('VIN/Car Number', warranty.vin_number.toUpperCase(), col2X, currentRow, 'hash', { mono: true });
 
   // Row 3: Installed Date | Expires On
   currentRow += rowGap;
   drawDetailField('Installed Date', formatDateToCardFormat(installDateObj), col1X, currentRow, 'calendar', { mono: true });
   drawDetailField('Expires On', formatDateToCardFormat(expiryDateObj), col2X, currentRow, 'calendar', { mono: true });
+
+  // Row 4: Branch
+  currentRow += rowGap;
+  drawDetailField('Branch', warranty.branch || 'N/A', col1X, currentRow, 'mappin', {});
 
   // --- 5. Footer Status Bar (matching WarrantyCard3D exactly) ---
   const footerHeight = 13; // py-5 ≈ 20px ≈ 5.3mm

@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import DOMPurify from 'dompurify';
-import { Loader2, Search, AlertCircle, FileText, Download, User, Hash, Calendar, Car } from 'lucide-react';
+import { Loader2, Search, AlertCircle, FileText, Download, User, Hash, Calendar, Car, MapPin } from 'lucide-react';
 
 // Imports
 import SEO from '../../components/SEO';
@@ -29,8 +29,9 @@ const registerSchema = z.object({
   vehicleYear: z.number().min(1900).max(new Date().getFullYear() + 1),
   vinNumber: z.string()
     .min(1, "VIN is required"),
-  warrantyType: z.string().min(1, "Select warranty type"),
+  warrantyType: z.string().min(1, "Select product name"),
   installationDate: z.string().min(1, "Date is required"),
+  branch: z.string().min(1, "Select branch location"),
 });
 
 type CheckFormData = z.infer<typeof checkSchema>;
@@ -176,6 +177,7 @@ const WarrantyPage: React.FC = () => {
         warranty_type: data.warrantyType,
         warranty_years: years,
         installation_date: new Date(data.installationDate).toISOString(),
+        branch: DOMPurify.sanitize(data.branch),
         status: 'PENDING'
       }).select().single();
 
@@ -195,7 +197,18 @@ const WarrantyPage: React.FC = () => {
       });
 
       setMessage({ type: 'success', text: 'Warranty registered successfully! Waiting for admin approval.' });
-      resetRegister({ customerPhone: '+91 ' });
+      resetRegister({
+        customerName: '',
+        customerEmail: '',
+        customerPhone: '+91 ',
+        vehicleMake: '',
+        vehicleModel: '',
+        vehicleYear: new Date().getFullYear(),
+        vinNumber: '',
+        warrantyType: '',
+        installationDate: '',
+        branch: '',
+      });
     } catch (err: any) {
       setMessage({ type: 'error', text: err.message || 'Registration failed.' });
     } finally {
@@ -261,7 +274,7 @@ const WarrantyPage: React.FC = () => {
                       <div className="space-y-2">
                         <label className="block text-sm font-medium text-brand-gold mb-3 flex items-center gap-2">
                           <Hash className="w-4 h-4" />
-                          VIN Number/Car Number
+                          VIN/Car Number
                         </label>
                         <div className="relative group">
                           <input
@@ -445,7 +458,7 @@ const WarrantyPage: React.FC = () => {
                       <div className="space-y-2">
                         <label className="block text-sm font-medium text-gray-400 flex items-center gap-2">
                           <Hash className="w-4 h-4" />
-                          VIN Number/Car Number
+                          VIN/Car Number
                         </label>
                         <input
                           {...regNew('vinNumber')}
@@ -458,8 +471,8 @@ const WarrantyPage: React.FC = () => {
                           </p>
                         )}
                       </div>
-                      <div className="md:col-span-2 space-y-2">
-                        <label className="block text-sm font-medium text-gray-400">Warranty Protection Package</label>
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400">Product Name</label>
                         <select
                           {...regNew('warrantyType')}
                           className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50 cursor-pointer"
@@ -479,6 +492,29 @@ const WarrantyPage: React.FC = () => {
                           <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
                             <AlertCircle className="w-3 h-3" />
                             {regErrors.warrantyType.message}
+                          </p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <label className="block text-sm font-medium text-gray-400 flex items-center gap-2">
+                          <MapPin className="w-4 h-4" />
+                          Branch Location
+                        </label>
+                        <select
+                          {...regNew('branch')}
+                          className="w-full px-5 py-4 bg-black/50 border border-brand-bronze/30 rounded-xl text-white focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 focus:outline-none transition-all backdrop-blur-sm hover:border-brand-bronze/50 cursor-pointer"
+                        >
+                          <option value="" className="bg-black">Select Branch</option>
+                          <option value="Bopal" className="bg-black">Bopal (Headquarter)</option>
+                          <option value="Gandhinagar" className="bg-black">Gandhinagar</option>
+                          <option value="Baroda" className="bg-black">Baroda</option>
+                          <option value="Mithakali" className="bg-black">Mithakali</option>
+                          <option value="Kargil" className="bg-black">Kargil</option>
+                        </select>
+                        {regErrors.branch && (
+                          <p className="text-red-400 text-xs mt-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {regErrors.branch.message}
                           </p>
                         )}
                       </div>

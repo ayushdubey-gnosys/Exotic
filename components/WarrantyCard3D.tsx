@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  XCircle, 
-  CheckCircle, 
-  AlertCircle, 
-  Calendar, 
-  ShieldCheck, 
-  User, 
-  Car, 
-  Hash, 
-  Clock 
+import {
+  XCircle,
+  CheckCircle,
+  AlertCircle,
+  Calendar,
+  ShieldCheck,
+  User,
+  Car,
+  Hash,
+  Clock,
+  MapPin,
+  Shield,
+  Phone
 } from 'lucide-react';
 
 interface WarrantyResult {
@@ -24,6 +27,7 @@ interface WarrantyResult {
   warranty_type: string;
   warranty_years: number;
   installation_date: string;
+  branch?: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   created_at: string;
 }
@@ -76,10 +80,10 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
         </div>
         <h3 className="text-xl font-cinzel font-bold text-white mb-2">No Warranty Found</h3>
         <p className="text-gray-400 text-sm mb-4">
-          We couldn't find a warranty record for VIN: <span className="text-white font-mono">{vin}</span>
+          We couldn't find a warranty record for VIN/Car Number: <span className="text-white font-mono">{vin}</span>
         </p>
         <div className="px-4 py-2 bg-red-500/10 rounded-lg border border-red-500/20">
-          <p className="text-xs text-red-400">Please verify the VIN and phone number.</p>
+          <p className="text-xs text-red-400">Please verify the VIN/Car Number and phone number.</p>
         </div>
       </motion.div>
     );
@@ -95,13 +99,41 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
   const now = new Date();
   const isExpired = now > expiryDate;
 
-  // --- Status Configuration ---
+  // --- Status Configuration with inline SVG icons for reliable rendering ---
+  const CheckIcon = () => (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  );
+
+  const ClockIcon = () => (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 6v6l4 2"/>
+    </svg>
+  );
+
+  const XIcon = () => (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M15 9l-6 6M9 9l6 6"/>
+    </svg>
+  );
+
+  const AlertIcon = () => (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 8v4M12 16h.01"/>
+    </svg>
+  );
+
   let statusConfig = {
     text: 'PENDING APPROVAL',
     color: 'text-yellow-500',
     bg: 'bg-yellow-500/10',
     border: 'border-yellow-500/20',
-    icon: <Clock className="w-5 h-5" />,
+    icon: <ClockIcon />,
     glow: 'shadow-yellow-500/20'
   };
 
@@ -111,7 +143,7 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
       color: 'text-red-500',
       bg: 'bg-red-500/10',
       border: 'border-red-500/20',
-      icon: <XCircle className="w-5 h-5" />,
+      icon: <XIcon />,
       glow: 'shadow-red-500/20'
     };
   } else if (result.status === 'APPROVED') {
@@ -121,7 +153,7 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
         color: 'text-red-400',
         bg: 'bg-red-500/10',
         border: 'border-red-500/20',
-        icon: <AlertCircle className="w-5 h-5" />,
+        icon: <AlertIcon />,
         glow: 'shadow-red-500/10'
       };
     } else {
@@ -130,7 +162,7 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
         color: 'text-emerald-400',
         bg: 'bg-emerald-500/10',
         border: 'border-emerald-500/20',
-        icon: <CheckCircle className="w-5 h-5" />,
+        icon: <CheckIcon />,
         glow: 'shadow-emerald-500/20'
       };
     }
@@ -194,14 +226,15 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
         <div className="relative z-10 flex flex-col h-full">
           
           {/* 1. Header */}
-          <div className="flex justify-between items-start p-4 sm:p-8 pb-4 sm:pb-6 border-b border-white/5">
+          <div className="flex justify-between items-start p-4 sm:p-6 border-b border-white/5">
             <div>
-              <h2 className="text-xl sm:text-2xl font-cinzel font-bold text-white tracking-wide">
-                Exotic Cars
+              <h2 className="text-lg sm:text-xl font-cinzel font-bold text-white tracking-wide">
+                Exotic Car Detailing Studio
               </h2>
-              <p className="text-brand-gold text-xs tracking-[0.2em] uppercase mt-1">Warranty Card</p>
+              <p className="text-brand-gold/80 text-[10px] sm:text-xs italic mt-0.5">We Detail With Passion</p>
+              <p className="text-brand-gold text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-1">Warranty Card</p>
             </div>
-            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-white/5 rounded-full p-2 backdrop-blur-sm border border-white/10 flex items-center justify-center flex-shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white/5 rounded-full p-2 backdrop-blur-sm border border-brand-bronze/30 flex items-center justify-center flex-shrink-0">
                <img
                 src="/logo.png"
                 alt="Logo"
@@ -211,60 +244,109 @@ const WarrantyCard3D: React.FC<WarrantyCard3DProps> = ({ result, notFound, vin }
             </div>
           </div>
 
-          {/* 2. Main Grid Details (3 Rows x 2 Cols) */}
-          <div className="p-4 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-y-6 sm:gap-y-8 gap-x-4 sm:gap-x-8">
-            <DetailItem 
-              label="Warranty Type" 
-              value={result.warranty_type} 
+          {/* 2. Main Grid Details */}
+          <div className="p-4 sm:p-6 grid grid-cols-2 gap-y-5 gap-x-4 sm:gap-x-6">
+            <DetailItem
+              label="Product Name"
+              value={result.warranty_type}
               icon={ShieldCheck}
-              fontClass="font-cinzel font-bold text-brand-gold"
+              fontClass="font-cinzel font-bold text-brand-gold text-sm sm:text-base"
             />
-            <DetailItem 
-              label="Registered To" 
-              value={result.customer_name} 
+            <DetailItem
+              label="Registered To"
+              value={result.customer_name}
               icon={User}
-              fontClass="font-semibold"
+              fontClass="font-semibold text-sm sm:text-base"
             />
-            <DetailItem 
-              label="Vehicle" 
-              value={`${result.vehicle_make} ${result.vehicle_model}`} 
+            <DetailItem
+              label="Vehicle"
+              value={`${result.vehicle_make} ${result.vehicle_model}`}
               icon={Car}
-              fontClass="font-semibold"
+              fontClass="font-semibold text-sm sm:text-base"
             />
-            <DetailItem 
-              label="VIN Number" 
-              value={result.vin_number} 
+            <DetailItem
+              label="VIN/Car Number"
+              value={result.vin_number}
               icon={Hash}
-              fontClass="font-mono tracking-wider text-base"
+              fontClass="font-mono tracking-wider text-sm"
             />
-            <DetailItem 
-              label="Installed Date" 
-              value={formatDate(installDate)} 
+            <DetailItem
+              label="Installed Date"
+              value={formatDate(installDate)}
               icon={Calendar}
-              fontClass="font-mono"
+              fontClass="font-mono text-sm"
             />
-            <DetailItem 
-              label="Expires On" 
-              value={formatDate(expiryDate)} 
+            <DetailItem
+              label="Expires On"
+              value={formatDate(expiryDate)}
               icon={Calendar}
-              fontClass="font-mono"
+              fontClass="font-mono text-sm"
+            />
+            <DetailItem
+              label="Branch"
+              value={result.branch || 'N/A'}
+              icon={MapPin}
+              fontClass="text-sm"
+            />
+            <DetailItem
+              label="Warranty Period"
+              value={`${result.warranty_years} Year${result.warranty_years > 1 ? 's' : ''}`}
+              icon={Shield}
+              fontClass="font-semibold text-sm"
             />
           </div>
 
-          {/* 3. Footer Status Bar */}
-          <div className={`px-4 sm:px-8 py-4 sm:py-5 mt-2 ${statusConfig.bg} border-t ${statusConfig.border} flex items-center justify-between`}>
+          {/* 3. Coverage Info */}
+          <div className="mx-4 sm:mx-6 mb-4 p-3 sm:p-4 bg-brand-gold/5 border border-brand-bronze/20 rounded-xl">
+            <p className="text-[10px] sm:text-xs text-brand-gold/80 font-semibold uppercase tracking-wider mb-2">Coverage Includes</p>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+                <span className="text-[10px] sm:text-xs text-gray-400">Yellowing Protection</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+                <span className="text-[10px] sm:text-xs text-gray-400">Cracking & Peeling</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+                <span className="text-[10px] sm:text-xs text-gray-400">Staining Protection</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-3 h-3 text-emerald-500 flex-shrink-0" />
+                <span className="text-[10px] sm:text-xs text-gray-400">Manufacturing Defects</span>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. Contact Info */}
+          <div className="mx-4 sm:mx-6 mb-4 flex items-center justify-between text-gray-500">
             <div className="flex items-center gap-2">
-              <span className={`relative flex h-3 w-3 flex-shrink-0`}>
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-current ${statusConfig.color}`}></span>
-                <span className={`relative inline-flex rounded-full h-3 w-3 bg-current ${statusConfig.color}`}></span>
+              <Phone className="w-3 h-3" />
+              <span className="text-[10px] sm:text-xs">+91 74350 10050</span>
+            </div>
+            <div className="text-[9px] sm:text-[10px] font-mono text-gray-600">
+              ID: {result.id.substring(0, 8).toUpperCase()}
+            </div>
+          </div>
+
+          {/* 5. Footer Status Bar */}
+          <div className={`px-4 sm:px-6 py-3 sm:py-4 ${statusConfig.bg} border-t ${statusConfig.border} flex items-center justify-between`}>
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
+                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${statusConfig.color === 'text-emerald-400' ? 'bg-emerald-400' : statusConfig.color === 'text-yellow-500' ? 'bg-yellow-500' : 'bg-red-500'}`}></span>
+                <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${statusConfig.color === 'text-emerald-400' ? 'bg-emerald-400' : statusConfig.color === 'text-yellow-500' ? 'bg-yellow-500' : 'bg-red-500'}`}></span>
               </span>
-              <span className={`text-xs sm:text-sm font-bold tracking-wider sm:tracking-widest ${statusConfig.color}`}>
+              <span className={`text-xs sm:text-sm font-bold tracking-wider ${statusConfig.color}`}>
                 {statusConfig.text}
               </span>
             </div>
 
-            <div className={`p-1.5 sm:p-2 rounded-full border bg-black/20 ${statusConfig.border} ${statusConfig.color} flex-shrink-0`}>
-              {statusConfig.icon}
+            <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full border bg-black/30 ${statusConfig.border} ${statusConfig.color} flex-shrink-0 flex items-center justify-center text-lg font-bold`}>
+              {result.status === 'APPROVED' && !isExpired && '✓'}
+              {result.status === 'APPROVED' && isExpired && '!'}
+              {result.status === 'REJECTED' && '✕'}
+              {result.status === 'PENDING' && '⏳'}
             </div>
           </div>
 

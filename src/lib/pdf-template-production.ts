@@ -12,6 +12,7 @@ interface Warranty {
   warranty_type: string;
   warranty_years: number;
   installation_date: string | Date;
+  branch?: string;
   status: 'PENDING' | 'APPROVED' | 'REJECTED';
   created_at: string | Date;
 }
@@ -349,9 +350,13 @@ export function generateWarrantyCardHTML(warranty: Warranty, logoBase64: string)
           <div class="info-label">Year</div>
           <div class="info-value">${warranty.vehicle_year}</div>
         </div>
-        <div class="info-item info-grid-full">
-          <div class="info-label">VIN Number</div>
+        <div class="info-item">
+          <div class="info-label">VIN/Car Number</div>
           <div class="info-value-highlight">${warranty.vin_number}</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Branch</div>
+          <div class="info-value">${warranty.branch || 'N/A'}</div>
         </div>
       </div>
     </div>
@@ -385,7 +390,7 @@ export function generateWarrantyCardHTML(warranty: Warranty, logoBase64: string)
             </svg>
           </div>
           <div class="info-item">
-            <div class="info-label">Warranty Type</div>
+            <div class="info-label">Product Name</div>
             <div class="info-value">${warranty.warranty_type}</div>
           </div>
         </div>

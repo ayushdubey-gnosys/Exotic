@@ -71,7 +71,8 @@ const AdminDashboard: React.FC = () => {
         w.vehicle_make?.toLowerCase().includes(query) ||
         w.vehicle_model?.toLowerCase().includes(query) ||
         w.vin_number?.toLowerCase().includes(query) ||
-        w.warranty_type?.toLowerCase().includes(query)
+        w.warranty_type?.toLowerCase().includes(query) ||
+        w.branch?.toLowerCase().includes(query)
       );
     }
 
@@ -238,7 +239,7 @@ const AdminDashboard: React.FC = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, email, phone, vehicle, VIN..."
+                  placeholder="Search by name, email, phone, vehicle, VIN/Car Number, branch..."
                   className="w-full pl-10 pr-4 py-2.5 bg-zinc-900/50 border border-brand-bronze/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-brand-gold/50 focus:ring-2 focus:ring-brand-gold/20 transition-all duration-200"
                 />
                 {searchQuery && (
@@ -260,7 +261,8 @@ const AdminDashboard: React.FC = () => {
                   <th className="p-4 text-brand-gold uppercase text-xs font-bold">Date</th>
                   <th className="p-4 text-brand-gold uppercase text-xs font-bold">Customer</th>
                   <th className="p-4 text-brand-gold uppercase text-xs font-bold">Vehicle</th>
-                  <th className="p-4 text-brand-gold uppercase text-xs font-bold">VIN</th>
+                  <th className="p-4 text-brand-gold uppercase text-xs font-bold">VIN/Car Number</th>
+                  <th className="p-4 text-brand-gold uppercase text-xs font-bold">Branch</th>
                   <th className="p-4 text-brand-gold uppercase text-xs font-bold">Status</th>
                   <th className="p-4 text-brand-gold uppercase text-xs font-bold text-right">Actions</th>
                 </tr>
@@ -277,6 +279,11 @@ const AdminDashboard: React.FC = () => {
                     <td className="p-4">
                       <span className="font-mono text-sm text-brand-gold bg-brand-gold/10 px-2 py-1 rounded border border-brand-gold/20">
                         {w.vin_number}
+                      </span>
+                    </td>
+                    <td className="p-4">
+                      <span className="text-sm text-white bg-brand-bronze/20 px-2 py-1 rounded border border-brand-bronze/30">
+                        {w.branch || '-'}
                       </span>
                     </td>
                     <td className="p-4">

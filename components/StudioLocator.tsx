@@ -12,7 +12,7 @@ const StudioLocator: React.FC = () => {
     },
     {
       city: 'Gandhinagar',
-      address: 'Exotic Car Detailing Studio, shivashakti nagar, 62, Sarkhej - Gandhinagar Hwy, nr. Audi showroom, Vishwas City 1, Sola, Ahmedabad, Gujarat 380060',
+      address: 'Exotic Car Detailing Studio, Near the Urbania Mall, Palm Road, Kudasan, Gandhinagar, Gujarat 382419',
       phone: '+91 74350 10050'
     },
     {
