@@ -36,7 +36,7 @@ const PPFPage: React.FC = () => {
               Paint Protection <span className="text-brand-gold">Film</span>
             </h1>
             <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-              Self-healing PPF that protects against rock chips, scratches, and environmental damage
+              Paint Protection Film (PPF) is a high-grade thermoplastic polyurethane (TPU) film designed to protect automotive paint from stone chips, scratches, swirl marks, UV exposure, and chemical contaminants.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -121,8 +121,60 @@ const PPFPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Coverage Options */}
+      {/* Types of PPF */}
       <section className="py-20 bg-gradient-to-b from-black to-zinc-950">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">
+              Types of <span className="text-brand-gold">PPF</span>
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Choose the finish that best suits your style
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {[
+              {
+                name: 'Clear / Transparent',
+                description: 'Preserves your original paint colour with an invisible layer of protection. The most popular choice for a factory-fresh look.',
+                gradient: 'from-zinc-900/70 to-zinc-950/70'
+              },
+              {
+                name: 'Matt / Satin',
+                description: 'Transforms your finish into a smooth, non-reflective matte look while still offering full PPF protection underneath.',
+                gradient: 'from-brand-gold/15 to-brand-bronze/10',
+                popular: true
+              },
+              {
+                name: 'Color',
+                description: 'A fully coloured PPF that changes your vehicle\'s appearance entirely while protecting the original paint beneath.',
+                gradient: 'from-zinc-900/70 to-zinc-950/70'
+              }
+            ].map((type, index) => (
+              <div
+                key={index}
+                className={`relative p-8 rounded-2xl border transition-all duration-300 hover:scale-105 bg-gradient-to-br ${type.gradient} ${
+                  type.popular ? 'border-2 border-brand-gold' : 'border border-brand-bronze/20'
+                }`}
+              >
+                {type.popular && (
+                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                    <span className="px-3 py-1 bg-brand-gold text-black text-xs font-bold rounded-full">
+                      Popular
+                    </span>
+                  </div>
+                )}
+                <h3 className="font-cinzel font-bold text-xl text-white mb-4 text-center">{type.name}</h3>
+                <p className="text-gray-400 text-center leading-relaxed">{type.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Coverage Options */}
+      <section className="py-20 bg-gradient-to-b from-zinc-950 to-black">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">

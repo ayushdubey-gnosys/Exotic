@@ -14,7 +14,11 @@ const VideoSection: React.FC = () => {
           </p>
         </div>
         <div className="relative max-w-5xl mx-auto aspect-video group cursor-pointer animate-fade-in-up">
-          <img src="https://images.unsplash.com/photo-1614200179396-2bdb7f30b2aa?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Car Detailing Experience Video" className="w-full h-full object-cover rounded-xl shadow-2xl shadow-brand-gold/20 transition-transform duration-500 group-hover:scale-105" />
+          <img
+            src="/hero/3149677-3840x2160-desktop-hd-pagani-huayra-background-photo.jpg"
+            alt="Car Detailing Experience Video"
+            className="w-full h-full object-cover rounded-xl shadow-2xl shadow-brand-gold/20 transition-transform duration-500 group-hover:scale-105"
+          />
           <div className="absolute inset-0 bg-black/40 rounded-xl group-hover:bg-black/60 transition-all duration-300"></div>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="bg-white/20 backdrop-blur-sm p-6 rounded-full group-hover:scale-110 transition-transform duration-300 animate-pulse">

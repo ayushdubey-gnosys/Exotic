@@ -5,45 +5,67 @@ import { CarWashIcon, CarDetailingIcon, CeramicCoatingIcon, GrapheneCoatingIcon,
 const services = [
     {
         icon: <CeramicCoatingIcon className="h-16 w-16" />,
-        name: "Ceramic Coating",
-        description: "Advanced nano-ceramic protection with 9H hardness and hydrophobic properties for lasting shine",
-        features: ["9H Hardness", "UV Protection", "3-5 Years Durability"],
-        link: "/services/ceramic-coating"
+        name: "Exo Armour-Ceramic Coating",
+        description: "Ultimate multi-layer ceramic protection with 9H hardness for maximum paint preservation and showroom finish",
+        features: ["9H Hardness", "Multi-Layer Protection", "5-7 Years Durability"],
+        link: "/services/ceramic-coating",
+        image: "/hero/07.png"
+    },
+    {
+        icon: <GrapheneCoatingIcon className="h-16 w-16" />,
+        name: "Nano Graphene",
+        description: "Next-generation graphene-infused coating for superior heat dissipation and enhanced gloss",
+        features: ["Heat Resistant", "Self-Healing", "5-10 Years Protection"],
+        link: "/services/graphene-coating",
+        image: "/hero/08.png"
+    },
+    {
+        icon: <CeramicCoatingIcon className="h-16 w-16" />,
+        name: "Satin Coating",
+        description: "Premium satin finish coating for a unique matte appearance with excellent protection",
+        features: ["Matte Finish", "Stain Resistant", "Premium Aesthetics"],
+        link: "/services/satin-coating",
+        image: "/hero/09.png"
+    },
+    {
+        icon: <CeramicCoatingIcon className="h-16 w-16" />,
+        name: "Glass Coating",
+        description: "Advanced glass coating technology with crystal clear protection and hydrophobic properties",
+        features: ["Crystal Clear", "Hydrophobic", "UV Protection"],
+        link: "/services/glass-coating",
+        image: "/hero/10.png"
+    },
+    {
+        icon: <CarWashIcon className="h-16 w-16" />,
+        name: "Car Wash",
+        description: "Professional car washing with pH balanced formula for safe and scratch-free cleaning",
+        features: ["pH Balanced", "Safe Formula", "Scratch-Free"],
+        link: "/services/car-wash",
+        image: "/hero/01.png"
+    },
+    {
+        icon: <InteriorCleaningIcon className="h-16 w-16" />,
+        name: "Interior Deep Cleaning",
+        description: "Comprehensive interior cleaning including leather care, fabric cleaning, and odor removal",
+        features: ["Deep Clean", "Leather Care", "Odor Removal"],
+        link: "/services/interior-cleaning",
+        image: "/hero/04.png"
     },
     {
         icon: <PpfIcon className="h-16 w-16" />,
         name: "Paint Protection Film",
         description: "Self-healing PPF that protects against rock chips, scratches, and environmental damage",
         features: ["Self-Healing", "Invisible Protection", "10 Year Warranty"],
-        link: "/services/ppf"
+        link: "/services/ppf",
+        image: "/hero/03.png"
     },
     {
         icon: <CarDetailingIcon className="h-16 w-16" />,
-        name: "Premium Detailing",
-        description: "Complete interior and exterior detailing for showroom-quality finish",
-        features: ["Deep Cleaning", "Paint Correction", "Protection"],
-        link: "/services/premium-detailing"
-    },
-    {
-        icon: <GrapheneCoatingIcon className="h-16 w-16" />,
-        name: "Graphene Coating",
-        description: "Next-gen graphene technology for superior heat resistance and durability",
-        features: ["Heat Resistant", "Water Repellent", "Enhanced Gloss"],
-        link: "/services/graphene-coating"
-    },
-    {
-        icon: <InteriorCleaningIcon className="h-16 w-16" />,
-        name: "Interior Protection",
-        description: "Comprehensive interior cleaning and protection including leather, fabric, and trim",
-        features: ["Deep Clean", "Leather Care", "Odor Removal"],
-        link: "/services/interior-protection"
-    },
-    {
-        icon: <CarWashIcon className="h-16 w-16" />,
-        name: "Maintenance Wash",
-        description: "Regular maintenance washing to preserve your car's finish and protection",
-        features: ["pH Balanced", "Safe Formula", "Scratch-Free"],
-        link: "/services/maintenance-wash"
+        name: "Car Customisation",
+        description: "Complete car customisation including audio upgrades, interior enhancements, body kits and electronics",
+        features: ["Audio Upgrades", "Interior & Exterior", "Body Kits"],
+        link: "/services/car-customisation",
+        image: "/hero/02.png"
     }
 ];
 
@@ -72,7 +94,7 @@ const OurServices: React.FC = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {services.map((service, index) => (
                         <div
                             key={index}
@@ -80,35 +102,47 @@ const OurServices: React.FC = () => {
                             style={{ animationDelay: `${index * 0.1}s` }}
                         >
                             <div className="absolute inset-0 bg-gradient-to-br from-brand-bronze/10 via-transparent to-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur-xl"></div>
-                            <div className="relative h-full p-8 bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl transition-all duration-500 hover:border-brand-gold/50 hover:transform hover:scale-105">
-                                <div className="mb-6">
-                                    {React.cloneElement(service.icon, {
-                                        className: 'h-14 w-14 text-brand-gold transition-all duration-500 group-hover:scale-110'
-                                    })}
+                            <div className="relative h-full bg-gradient-to-br from-zinc-900/50 to-zinc-950/50 backdrop-blur-sm border border-brand-bronze/20 rounded-2xl transition-all duration-500 hover:border-brand-gold/50 hover:transform hover:scale-105 overflow-hidden">
+                                {/* Product Image */}
+                                <div className="relative h-40 overflow-hidden">
+                                    <img
+                                        src={service.image}
+                                        alt={service.name}
+                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
+                                    <div className="absolute bottom-3 left-3">
+                                        {React.cloneElement(service.icon, {
+                                            className: 'h-10 w-10 text-brand-gold'
+                                        })}
+                                    </div>
                                 </div>
-                                <h3 className="font-cinzel font-bold text-2xl mb-4 text-white group-hover:text-brand-gold transition-colors duration-300">
-                                    {service.name}
-                                </h3>
-                                <p className="text-sm leading-relaxed text-gray-400 mb-6">
-                                    {service.description}
-                                </p>
-                                <div className="space-y-2">
-                                    {service.features.map((feature, idx) => (
-                                        <div key={idx} className="flex items-center gap-2 text-sm text-brand-bronze">
-                                            <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                                            </svg>
-                                            <span>{feature}</span>
-                                        </div>
-                                    ))}
+
+                                <div className="p-5">
+                                    <h3 className="font-cinzel font-bold text-lg mb-2 text-white group-hover:text-brand-gold transition-colors duration-300">
+                                        {service.name}
+                                    </h3>
+                                    <p className="text-xs leading-relaxed text-gray-400 mb-4">
+                                        {service.description}
+                                    </p>
+                                    <div className="space-y-1.5 mb-4">
+                                        {service.features.map((feature, idx) => (
+                                            <div key={idx} className="flex items-center gap-2 text-xs text-brand-bronze">
+                                                <svg className="w-3 h-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                                </svg>
+                                                <span>{feature}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <Link
+                                        to={service.link}
+                                        className="inline-flex items-center gap-2 font-semibold text-xs text-brand-bronze group-hover:text-brand-gold group-hover:gap-3 transition-all duration-300"
+                                    >
+                                        Read More
+                                        <span className="transition-transform group-hover:translate-x-1">→</span>
+                                    </Link>
                                 </div>
-                                <Link
-                                    to={service.link}
-                                    className="mt-6 inline-flex items-center gap-2 font-semibold text-sm text-brand-bronze group-hover:text-brand-gold group-hover:gap-3 transition-all duration-300"
-                                >
-                                    Read More
-                                    <span className="transition-transform group-hover:translate-x-1">→</span>
-                                </Link>
                             </div>
                         </div>
                     ))}

@@ -1,14 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { PhoneIcon, MailIcon, ClockIcon, FacebookIcon, TwitterIcon, InstagramIcon } from './icons';
-import { useBookingModal } from '../contexts/BookingModalContext';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const { openModal } = useBookingModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,12 +53,14 @@ const Header: React.FC = () => {
   ];
 
   const serviceDropdownLinks = [
-    { name: 'Ceramic Coating', href: '/services/ceramic-coating' },
+    { name: 'Exo Armour-Ceramic Coating', href: '/services/ceramic-coating' },
+    { name: 'Nano Graphene', href: '/services/graphene-coating' },
+    { name: 'Satin Coating', href: '/services/satin-coating' },
+    { name: 'Glass Coating', href: '/services/glass-coating' },
+    { name: 'Car Wash', href: '/services/car-wash' },
+    { name: 'Interior Deep Cleaning', href: '/services/interior-cleaning' },
     { name: 'Paint Protection Film', href: '/services/ppf' },
-    { name: 'Graphene Coating', href: '/services/graphene-coating' },
-    { name: 'Premium Detailing', href: '/services/premium-detailing' },
-    { name: 'Interior Protection', href: '/services/interior-protection' },
-    { name: 'Maintenance Wash', href: '/services/maintenance-wash' }
+    { name: 'Car Customisation', href: '/services/car-customisation' }
   ];
 
   return (
@@ -160,13 +160,6 @@ const Header: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <button
-                onClick={() => openModal()}
-                className="hidden lg:block px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg transform hover:scale-105 hover:shadow-lg hover:shadow-brand-gold/50 whitespace-nowrap"
-              >
-                Book Your Service
-              </button>
-
-              <button
                 className="lg:hidden text-white"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
@@ -218,15 +211,6 @@ const Header: React.FC = () => {
                     </Link>
                   )
                 ))}
-                <button
-                  onClick={() => {
-                    openModal();
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="px-5 py-2.5 text-sm font-semibold text-black bg-brand-gold hover:bg-brand-gold/90 transition-all duration-300 rounded-lg text-center w-full"
-                >
-                  Book Your Service
-                </button>
               </div>
             </div>
           )}

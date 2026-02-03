@@ -8,9 +8,9 @@ const CeramicCoatingPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Ceramic Coating Service"
-        description="Professional ceramic coating with 9H hardness and hydrophobic properties. Get 3-7 years of paint protection with enhanced gloss, UV protection, and easy maintenance."
-        keywords="ceramic coating, 9H coating, hydrophobic coating, paint protection, nano ceramic, car coating service, ceramic coating Ahmedabad, paint sealant"
+        title="Exo Armour-Ceramic Coating Service"
+        description="Professional Exo Armour ceramic coating with 9H hardness and hydrophobic properties. Get 5-7 years of paint protection with enhanced gloss, UV protection, and easy maintenance."
+        keywords="exo armour ceramic coating, 9H coating, hydrophobic coating, paint protection, nano ceramic, car coating service, ceramic coating Ahmedabad, paint sealant"
         url="https://exoticcarstudio.com/services/ceramic-coating"
         type="product"
         product={{
@@ -27,29 +27,38 @@ const CeramicCoatingPage: React.FC = () => {
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <CeramicCoatingIcon className="h-16 w-16 text-brand-gold" />
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <CeramicCoatingIcon className="h-16 w-16 text-brand-gold" />
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white mb-6">
+                Exo Armour-<span className="text-brand-gold">Ceramic Coating</span>
+              </h1>
+              <p className="text-xl text-gray-400 mb-8 leading-relaxed">
+                Exo Armour is an advanced ceramic coating designed to protect your vehicle's paint from harsh environmental damage while delivering deep gloss and long-lasting shine. It forms a strong, transparent protective layer that bonds with the paint surface, acting like an external armour for your car.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Link
+                  to="/contact"
+                  className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
+                >
+                  Book Now
+                </Link>
+                <a
+                  href="#features"
+                  className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
+                >
+                  Get Details
+                </a>
+              </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white mb-6">
-              Ceramic <span className="text-brand-gold">Coating</span>
-            </h1>
-            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-              Advanced nano-ceramic protection with 9H hardness and hydrophobic properties for lasting shine
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
-              >
-                Book Now
-              </Link>
-              <a
-                href="#features"
-                className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
-              >
-                Get Details
-              </a>
+            <div className="relative">
+              <img
+                src="/hero/07.png"
+                alt="Exo Armour-Ceramic Coating"
+                className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
+              />
             </div>
           </div>
         </div>
@@ -181,12 +190,12 @@ const CeramicCoatingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Packages Section */}
       <section className="py-20 bg-gradient-to-b from-zinc-950 to-black">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cinzel font-bold text-white mb-4">
-              Pricing <span className="text-brand-gold">Plans</span>
+              Investment <span className="text-brand-gold">Plans</span>
             </h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
               Choose the perfect package for your vehicle
@@ -196,40 +205,36 @@ const CeramicCoatingPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               {
-                name: 'Basic',
-                duration: '3 Years',
+                name: 'BASIC',
                 features: [
-                  'Single layer ceramic coating',
-                  'Basic paint correction',
-                  'Exterior protection',
-                  '3-year warranty',
-                  'Hydrophobic effect'
+                  'Single Time Process',
+                  'Advanced Paint Correction',
+                  'Exterior Application of Coating'
                 ]
               },
               {
-                name: 'Premium',
-                duration: '5 Years',
+                name: 'PREMIUM',
+                subtitle: '3 Years Protection',
                 features: [
-                  'Multi-layer ceramic coating',
-                  'Advanced paint correction',
-                  'Exterior + wheels protection',
-                  '5-year warranty',
-                  'Enhanced hydrophobic effect',
-                  'Free maintenance wash'
+                  'Every Year Full Process Repeat till 3rd Year',
+                  'Advanced Paint Correction',
+                  'Interior and Exterior Fiber Coating',
+                  'Glass Coating',
+                  'Free Layer on Insurance Claimed Part',
+                  'Interior Deep Cleaning Every Year'
                 ],
                 popular: true
               },
               {
-                name: 'Ultimate',
-                duration: '7 Years',
+                name: 'ULTIMATE',
+                subtitle: '5 Years Protection',
                 features: [
-                  'Premium ceramic coating',
-                  'Complete paint correction',
-                  'Full exterior protection',
-                  '7-year warranty',
-                  'Maximum hydrophobic effect',
-                  'Free maintenance washes',
-                  'Annual inspection'
+                  'Every Year Full Process Repeat till 5th Year',
+                  'Advanced Paint Correction',
+                  'Interior and Exterior Fiber Coating',
+                  'Glass Coating',
+                  'Free Layer on Insurance Claimed Part',
+                  'Interior Deep Cleaning Every Year'
                 ]
               }
             ].map((plan, index) => (
@@ -250,7 +255,9 @@ const CeramicCoatingPage: React.FC = () => {
                 )}
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
-                  <p className="text-brand-bronze text-sm mb-4">{plan.duration} Protection</p>
+                  {plan.subtitle && (
+                    <p className="text-brand-bronze text-sm mb-2">{plan.subtitle}</p>
+                  )}
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, idx) => (
@@ -270,7 +277,7 @@ const CeramicCoatingPage: React.FC = () => {
                       : 'bg-transparent border-2 border-brand-bronze/50 text-white hover:border-brand-gold hover:bg-brand-gold/10'
                   }`}
                 >
-                  Book Now
+                  Get Quote
                 </Link>
               </div>
             ))}

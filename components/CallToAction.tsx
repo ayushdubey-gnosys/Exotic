@@ -1,10 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from './icons';
-import { useBookingModal } from '../contexts/BookingModalContext';
 
 const CallToAction: React.FC = () => {
-  const { openModal } = useBookingModal();
-
   return (
     <section className="relative py-20 sm:py-24 lg:py-32">
       <div
@@ -22,13 +20,13 @@ const CallToAction: React.FC = () => {
             Give your car the elite treatment it needs. From deep cleaning and paint correction to long-lasting ceramic coatings, we deliver showroom results that last.
           </p>
           <div className="mt-10">
-            <button
-              onClick={() => openModal()}
+            <Link
+              to="/contact"
               className="group inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-brand-red bg-white rounded-full transition-all duration-300 hover:bg-gray-200 hover:scale-105"
             >
-              Book An Appointment
+              Contact Us
               <ArrowRightIcon className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

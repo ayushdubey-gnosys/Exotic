@@ -8,9 +8,9 @@ const GrapheneCoatingPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Graphene Coating Service"
-        description="Next-generation graphene coating with superior heat resistance and 7-10 years durability. Enhanced hydrophobic properties, anti-static, and better flexibility than ceramic coating."
-        keywords="graphene coating, graphene car coating, heat resistant coating, advanced coating technology, graphene vs ceramic, car coating Ahmedabad, nano graphene"
+        title="Nano Graphene Service"
+        description="Next-generation nano graphene coating with superior heat resistance and 5-10 years durability. Enhanced hydrophobic properties, self-healing, and better flexibility than ceramic coating."
+        keywords="nano graphene coating, graphene car coating, heat resistant coating, advanced coating technology, graphene vs ceramic, car coating Ahmedabad, nano graphene"
         url="https://exoticcarstudio.com/services/graphene-coating"
         type="product"
         product={{
@@ -27,29 +27,38 @@ const GrapheneCoatingPage: React.FC = () => {
         </div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <GrapheneCoatingIcon className="h-16 w-16 text-brand-gold" />
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <GrapheneCoatingIcon className="h-16 w-16 text-brand-gold" />
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white mb-6">
+                Nano <span className="text-brand-gold">Graphene</span>
+              </h1>
+              <p className="text-xl text-gray-400 mb-8 leading-relaxed">
+                Nano Graphene Coating is a next-generation paint protection solution engineered for extreme durability, superior gloss, and enhanced resistance against harsh environmental conditions. Infused with graphene nano-technology, it creates a stronger, more flexible protective layer than traditional ceramic coatings.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Link
+                  to="/contact"
+                  className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
+                >
+                  Book Now
+                </Link>
+                <a
+                  href="#features"
+                  className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
+                >
+                  Get Details
+                </a>
+              </div>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-cinzel font-bold text-white mb-6">
-              Graphene <span className="text-brand-gold">Coating</span>
-            </h1>
-            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-              Next-gen graphene technology for superior heat resistance and durability
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/contact"
-                className="px-8 py-4 bg-brand-gold hover:bg-brand-gold/90 rounded-full font-bold text-lg text-black transition-all duration-300 transform hover:scale-105"
-              >
-                Book Now
-              </Link>
-              <a
-                href="#features"
-                className="px-8 py-4 bg-transparent border-2 border-brand-bronze/50 hover:border-brand-bronze hover:bg-brand-bronze/10 rounded-full font-bold text-lg text-white transition-all duration-300"
-              >
-                Get Details
-              </a>
+            <div className="relative">
+              <img
+                src="/hero/08.png"
+                alt="Nano Graphene"
+                className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
+              />
             </div>
           </div>
         </div>
@@ -162,7 +171,7 @@ const GrapheneCoatingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Packages Section */}
       <section className="py-20 bg-gradient-to-b from-zinc-950 to-black">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -170,50 +179,43 @@ const GrapheneCoatingPage: React.FC = () => {
               Investment <span className="text-brand-gold">Plans</span>
             </h2>
             <p className="text-gray-400 max-w-2xl mx-auto">
-              Premium protection for discerning owners
+              Choose the perfect package for your vehicle
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               {
-                name: 'Premium',
-                duration: '5 Years',
+                name: 'BASIC',
                 features: [
-                  'Single layer graphene coating',
-                  'Complete paint correction',
-                  'Exterior protection',
-                  '5-year warranty',
-                  'Enhanced water beading',
-                  'Anti-static properties'
+                  'Single Time Process',
+                  'Advanced Paint Correction',
+                  'Exterior Application of Coating'
                 ]
               },
               {
-                name: 'Elite',
-                duration: '7 Years',
+                name: 'PREMIUM',
+                subtitle: '3 Years Protection',
                 features: [
-                  'Multi-layer graphene coating',
-                  'Advanced paint correction',
-                  'Full exterior + wheels',
-                  '7-year warranty',
-                  'Maximum hydrophobic effect',
-                  'Quarterly maintenance wash',
-                  'Annual inspection'
+                  'Every Year Full Process Repeat till 3rd Year',
+                  'Advanced Paint Correction',
+                  'Interior and Exterior Fiber Coating',
+                  'Glass Coating',
+                  'Free Layer on Insurance Claimed Part',
+                  'Interior Deep Cleaning Every Year'
                 ],
                 popular: true
               },
               {
-                name: 'Ultimate',
-                duration: '10 Years',
+                name: 'ULTIMATE',
+                subtitle: '5 Years Protection',
                 features: [
-                  'Premium multi-layer graphene',
-                  'Complete restoration',
-                  'Full vehicle protection',
-                  '10-year warranty',
-                  'Ultimate performance',
-                  'Unlimited maintenance washes',
-                  'Bi-annual inspection',
-                  'Priority service'
+                  'Every Year Full Process Repeat till 5th Year',
+                  'Advanced Paint Correction',
+                  'Interior and Exterior Fiber Coating',
+                  'Glass Coating',
+                  'Free Layer on Insurance Claimed Part',
+                  'Interior Deep Cleaning Every Year'
                 ]
               }
             ].map((plan, index) => (
@@ -234,7 +236,9 @@ const GrapheneCoatingPage: React.FC = () => {
                 )}
                 <div className="text-center mb-6">
                   <h3 className="font-cinzel font-bold text-2xl text-white mb-2">{plan.name}</h3>
-                  <p className="text-brand-bronze text-sm mb-4">{plan.duration} Protection</p>
+                  {plan.subtitle && (
+                    <p className="text-brand-bronze text-sm mb-2">{plan.subtitle}</p>
+                  )}
                 </div>
                 <ul className="space-y-3 mb-8">
                   {plan.features.map((feature, idx) => (
@@ -254,7 +258,7 @@ const GrapheneCoatingPage: React.FC = () => {
                       : 'bg-transparent border-2 border-brand-bronze/50 text-white hover:border-brand-gold hover:bg-brand-gold/10'
                   }`}
                 >
-                  Book Now
+                  Get Quote
                 </Link>
               </div>
             ))}

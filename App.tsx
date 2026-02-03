@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { BookingModalProvider } from './contexts/BookingModalContext';
 import { AuthProvider } from './src/contexts/AuthContext';
 
 // Mixpanel Analytics
@@ -28,6 +27,11 @@ import PremiumDetailingPage from './pages/services/PremiumDetailingPage';
 import GrapheneCoatingPage from './pages/services/GrapheneCoatingPage';
 import InteriorProtectionPage from './pages/services/InteriorProtectionPage';
 import MaintenanceWashPage from './pages/services/MaintenanceWashPage';
+import SatinCoatingPage from './pages/services/SatinCoatingPage';
+import GlassCoatingPage from './pages/services/GlassCoatingPage';
+import CarWashPage from './pages/services/CarWashPage';
+import InteriorCleaningPage from './pages/services/InteriorCleaningPage';
+import CarCustomisationPage from './pages/services/CarCustomisationPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 
@@ -55,7 +59,6 @@ const App: React.FC = () => {
   return (
     <Router>
       <AuthProvider>
-        <BookingModalProvider>
           <Routes>
             {/* Public Routes - Uses PublicLayout (Header + Footer) */}
             <Route element={<PublicLayout />}>
@@ -65,9 +68,14 @@ const App: React.FC = () => {
 
               {/* Service Detail Routes */}
               <Route path="/services/ceramic-coating" element={<CeramicCoatingPage />} />
-              <Route path="/services/ppf" element={<PPFPage />} />
-              <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
               <Route path="/services/graphene-coating" element={<GrapheneCoatingPage />} />
+              <Route path="/services/satin-coating" element={<SatinCoatingPage />} />
+              <Route path="/services/glass-coating" element={<GlassCoatingPage />} />
+              <Route path="/services/car-wash" element={<CarWashPage />} />
+              <Route path="/services/interior-cleaning" element={<InteriorCleaningPage />} />
+              <Route path="/services/ppf" element={<PPFPage />} />
+              <Route path="/services/car-customisation" element={<CarCustomisationPage />} />
+              <Route path="/services/premium-detailing" element={<PremiumDetailingPage />} />
               <Route path="/services/interior-protection" element={<InteriorProtectionPage />} />
               <Route path="/services/maintenance-wash" element={<MaintenanceWashPage />} />
 
@@ -129,7 +137,6 @@ const App: React.FC = () => {
               }
             />
           </Routes>
-        </BookingModalProvider>
       </AuthProvider>
     </Router>
   );

@@ -2,19 +2,22 @@ import React from 'react';
 
 const Gallery: React.FC = () => {
   const galleryImages = [
-    { url: 'https://images.unsplash.com/photo-1619405399517-d7fce0f13302?w=600', title: 'Ceramic Coating' },
-    { url: 'https://images.unsplash.com/photo-1632823469770-0a56d1d9b1e7?w=600', title: 'Paint Protection' },
-    { url: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=600', title: 'Interior Detailing' },
-    { url: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=600', title: 'Polishing' },
-    { url: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600', title: 'PPF Application' },
-    { url: 'https://images.unsplash.com/photo-1617083222379-92a8848d8b67?w=600', title: 'Luxury Cars' },
+    { url: '/hero/07.png', title: 'Exo Armour-Ceramic Coating' },
+    { url: '/hero/08.png', title: 'Nano Graphene' },
+    { url: '/hero/09.png', title: 'Satin Coating' },
+    { url: '/hero/10.png', title: 'Glass Coating' },
+    { url: '/hero/01.png', title: 'Premium Car Wash' },
+    { url: '/hero/04.png', title: 'Interior Deep Cleaning' },
+    { url: '/hero/03.png', title: 'Paint Protection Film' },
+    { url: '/hero/02.png', title: 'Car Customisation' },
+    { url: '/hero/3149677-3840x2160-desktop-hd-pagani-huayra-background-photo.jpg', title: 'Exotic Cars' },
   ];
 
   return (
     <section id="gallery" className="relative py-24 overflow-hidden bg-black">
       <div className="absolute inset-0 bg-gradient-to-b from-brand-dark via-black to-brand-dark" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-brand-bronze/5 rounded-full blur-3xl" />
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-5xl md:text-6xl font-cinzel font-bold mb-6 text-brand-bronze">
@@ -31,7 +34,7 @@ const Gallery: React.FC = () => {
               key={index}
               className="group relative overflow-hidden rounded-2xl border border-brand-bronze/20 hover:border-brand-bronze/50 transition-all duration-300"
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[4/3] overflow-hidden bg-zinc-900">
                 <img
                   src={image.url}
                   alt={image.title}
