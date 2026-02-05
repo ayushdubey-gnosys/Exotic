@@ -2,13 +2,13 @@ import React from 'react';
 
 const Gallery: React.FC = () => {
   const galleryImages = [
-    { url: '/hero/07.png', title: 'Exo Armour-Ceramic Coating' },
-    { url: '/hero/08.png', title: 'Nano Graphene' },
-    { url: '/hero/09.png', title: 'Satin Coating' },
-    { url: '/hero/10.png', title: 'Glass Coating' },
-    { url: '/hero/01.png', title: 'Premium Car Wash' },
-    { url: '/hero/04.png', title: 'Interior Deep Cleaning' },
-    { url: '/hero/03.png', title: 'Paint Protection Film' },
+    { url: '/ProductImages/EXO ARMOUR-CERAMIC COATING/Copy of ARMOUR.png', title: 'Exo Armour-Ceramic Coating' },
+    { url: '/ProductImages/NANO GRAPHENE/NANO GRAPHENE.png', title: 'Nano Graphene' },
+    { url: '/ProductImages/SATIN COATING/Copy of SATIN.png', title: 'Satin Coating' },
+    { url: '/ProductImages/GLASS COATING/Copy of GLASS.png', title: 'Glass Coating' },
+    { url: '/ProductImages/Car Wash/car-wash-detailing-station (2).jpg', title: 'Premium Car Wash' },
+    { url: '/ProductImages/Interior Deep Cleaning/close-up-car-care-process.jpg', title: 'Interior Deep Cleaning' },
+    { url: '/ProductImages/Paint Protection Film/DBHE.png', title: 'Paint Protection Film' },
     { url: '/hero/02.png', title: 'Car Customisation' },
     { url: '/hero/3149677-3840x2160-desktop-hd-pagani-huayra-background-photo.jpg', title: 'Exotic Cars' },
   ];

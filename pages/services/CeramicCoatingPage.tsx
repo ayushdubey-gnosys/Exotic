@@ -55,7 +55,7 @@ const CeramicCoatingPage: React.FC = () => {
             </div>
             <div className="relative">
               <img
-                src="/hero/07.png"
+                src="/ProductImages/EXO ARMOUR-CERAMIC COATING/Copy of ARMOUR.png"
                 alt="Exo Armour-Ceramic Coating"
                 className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
               />

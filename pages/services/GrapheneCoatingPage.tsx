@@ -55,7 +55,7 @@ const GrapheneCoatingPage: React.FC = () => {
             </div>
             <div className="relative">
               <img
-                src="/hero/08.png"
+                src="/ProductImages/NANO GRAPHENE/NANO GRAPHENE.png"
                 alt="Nano Graphene"
                 className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
               />

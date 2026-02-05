@@ -6,28 +6,28 @@ const coatingProducts = [
         name: "EXO ARMOUR-CERAMIC COATING",
         description: "Ultimate multi-layer ceramic protection system with 9H hardness for maximum paint preservation and showroom finish",
         features: ["9H Hardness", "Multi-Layer Protection", "Chemical Resistance", "5-7 Years Durability"],
-        image: "/hero/07.png",
+        image: "/ProductImages/EXO ARMOUR-CERAMIC COATING/Copy of ARMOUR.png",
         category: "Protection Coating"
     },
     {
         name: "NANO GRAPHENE",
         description: "Next-generation graphene-infused coating offering superior heat dissipation, enhanced gloss, and unmatched durability",
         features: ["Enhanced Gloss", "Heat Resistance", "Self-Healing Properties", "5-10 Years Protection"],
-        image: "/hero/08.png",
+        image: "/ProductImages/NANO GRAPHENE/NANO GRAPHENE.png",
         category: "Protection Coating"
     },
     {
         name: "SATIN COATING",
         description: "Premium satin finish coating that provides a unique matte appearance while offering excellent protection",
         features: ["Matte Finish", "Stain Resistant", "Easy Maintenance", "Premium Aesthetics"],
-        image: "/hero/09.png",
+        image: "/ProductImages/SATIN COATING/Copy of SATIN.png",
         category: "Protection Coating"
     },
     {
         name: "GLASS COATING",
         description: "Advanced glass coating technology providing crystal clear protection with hydrophobic properties for lasting shine",
         features: ["Crystal Clear Finish", "Hydrophobic Effect", "UV Protection", "3-5 Years Durability"],
-        image: "/hero/10.png",
+        image: "/ProductImages/GLASS COATING/Copy of GLASS.png",
         category: "Protection Coating"
     }
 ];

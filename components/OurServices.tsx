@@ -9,7 +9,7 @@ const services = [
         description: "Ultimate multi-layer ceramic protection with 9H hardness for maximum paint preservation and showroom finish",
         features: ["9H Hardness", "Multi-Layer Protection", "5-7 Years Durability"],
         link: "/services/ceramic-coating",
-        image: "/hero/07.png"
+        image: "/ProductImages/EXO ARMOUR-CERAMIC COATING/Copy of ARMOUR.png"
     },
     {
         icon: <GrapheneCoatingIcon className="h-16 w-16" />,
@@ -17,7 +17,7 @@ const services = [
         description: "Next-generation graphene-infused coating for superior heat dissipation and enhanced gloss",
         features: ["Heat Resistant", "Self-Healing", "5-10 Years Protection"],
         link: "/services/graphene-coating",
-        image: "/hero/08.png"
+        image: "/ProductImages/NANO GRAPHENE/NANO GRAPHENE.png"
     },
     {
         icon: <CeramicCoatingIcon className="h-16 w-16" />,
@@ -25,7 +25,7 @@ const services = [
         description: "Premium satin finish coating for a unique matte appearance with excellent protection",
         features: ["Matte Finish", "Stain Resistant", "Premium Aesthetics"],
         link: "/services/satin-coating",
-        image: "/hero/09.png"
+        image: "/ProductImages/SATIN COATING/Copy of SATIN.png"
     },
     {
         icon: <CeramicCoatingIcon className="h-16 w-16" />,
@@ -33,7 +33,7 @@ const services = [
         description: "Advanced glass coating technology with crystal clear protection and hydrophobic properties",
         features: ["Crystal Clear", "Hydrophobic", "UV Protection"],
         link: "/services/glass-coating",
-        image: "/hero/10.png"
+        image: "/ProductImages/GLASS COATING/Copy of GLASS.png"
     },
     {
         icon: <CarWashIcon className="h-16 w-16" />,
@@ -41,7 +41,7 @@ const services = [
         description: "Professional car washing with pH balanced formula for safe and scratch-free cleaning",
         features: ["pH Balanced", "Safe Formula", "Scratch-Free"],
         link: "/services/car-wash",
-        image: "/hero/01.png"
+        image: "/ProductImages/Car Wash/car-wash-detailing-station (2).jpg"
     },
     {
         icon: <InteriorCleaningIcon className="h-16 w-16" />,
@@ -49,7 +49,7 @@ const services = [
         description: "Comprehensive interior cleaning including leather care, fabric cleaning, and odor removal",
         features: ["Deep Clean", "Leather Care", "Odor Removal"],
         link: "/services/interior-cleaning",
-        image: "/hero/04.png"
+        image: "/ProductImages/Interior Deep Cleaning/close-up-car-care-process.jpg"
     },
     {
         icon: <PpfIcon className="h-16 w-16" />,
@@ -57,7 +57,7 @@ const services = [
         description: "Self-healing PPF that protects against rock chips, scratches, and environmental damage",
         features: ["Self-Healing", "Invisible Protection", "10 Year Warranty"],
         link: "/services/ppf",
-        image: "/hero/03.png"
+        image: "/ProductImages/Paint Protection Film/DBHE.png"
     },
     {
         icon: <CarDetailingIcon className="h-16 w-16" />,

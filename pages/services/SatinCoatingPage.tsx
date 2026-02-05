@@ -43,7 +43,7 @@ const SatinCoatingPage: React.FC = () => {
               </div>
               <div className="relative">
                 <img
-                  src="/hero/09.png"
+                  src="/ProductImages/SATIN COATING/Copy of SATIN.png"
                   alt="Satin Coating"
                   className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
                 />

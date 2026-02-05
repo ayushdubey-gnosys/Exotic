@@ -42,7 +42,7 @@ const CarWashPage: React.FC = () => {
               </div>
               <div className="relative">
                 <img
-                  src="/hero/01.png"
+                  src="/ProductImages/Car Wash/car-wash-detailing-station (2).jpg"
                   alt="Car Wash"
                   className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
                 />

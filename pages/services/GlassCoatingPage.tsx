@@ -43,7 +43,7 @@ const GlassCoatingPage: React.FC = () => {
               </div>
               <div className="relative">
                 <img
-                  src="/hero/10.png"
+                  src="/ProductImages/GLASS COATING/Copy of GLASS.png"
                   alt="Glass Coating"
                   className="w-full max-w-md mx-auto rounded-2xl shadow-2xl shadow-brand-gold/20"
                 />
